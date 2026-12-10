@@ -12,6 +12,7 @@ import { projects as allProjects } from "@/lib/data";
 import { getDictionary } from "@/lib/dictionary";
 import { projectCovers, projectDisciplines } from "@/lib/editorial";
 import { localePath, type Lang } from "@/lib/i18n";
+import { projectGraph } from "@/lib/seo";
 
 export function generateStaticParams() {
   return allProjects.map((project) => ({ slug: project.slug }));
@@ -22,14 +23,27 @@ export function generateMetadata({ params }: { params: { lang: Lang; slug: strin
   if (!project) return {};
   const path = `/projects/${project.slug}`;
 
+  const en = params.lang === "en";
+  const image = { url: encodeURI(project.image), alt: project.imageAlt };
+
   return {
     title: project.name,
     description: project.summary,
+    keywords: ["Elimane Ba", project.name, ...project.stack, en ? "case study" : "étude de cas", "Dakar"],
     alternates: {
       canonical: localePath(params.lang, path),
       languages: { fr: path, en: localePath("en", path), "x-default": path },
     },
-    openGraph: { title: project.name, description: project.summary, url: localePath(params.lang, path) },
+    openGraph: {
+      type: "article",
+      title: `${project.name} — Elimane Ba`,
+      description: project.summary,
+      url: localePath(params.lang, path),
+      siteName: "Elimane Ba — Portfolio",
+      locale: en ? "en_US" : "fr_FR",
+      images: [image],
+    },
+    twitter: { card: "summary_large_image", title: `${project.name} — Elimane Ba`, description: project.summary, images: [image.url] },
   };
 }
 
@@ -81,6 +95,7 @@ export default function ProjectPage({ params }: { params: { lang: Lang; slug: st
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(projectGraph(lang, project)) }} />
       <Header lang={lang} />
       <main id="main-content" className="pt-[var(--header-h)]">
         <Container className="pt-12 sm:pt-20">

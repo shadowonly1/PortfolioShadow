@@ -1,0 +1,42 @@
+# Elimane Ba — Développeur Full-Stack (Dakar, Sénégal)
+
+> Elimane Ba (alias ShadowOnly) est développeur full-stack Web, Mobile & Backend et designer graphique certifié Adobe, basé à Dakar au Sénégal, avec plus de 6 ans d'expérience. Il conçoit et livre des produits de bout en bout — de l'architecture technique à la mise en production — avec Flutter, Laravel, Next.js, React, Node.js et PostgreSQL. Il travaille à l'APROSI (agence gouvernementale sénégalaise) et a fondé le studio Shadow Design (https://shadow.elimaneba.dev). Il est disponible pour des missions freelance.
+
+Full-stack Web, Mobile & Backend developer and Adobe-certified graphic designer based in Dakar, Senegal. English version: https://www.elimaneba.dev/en
+
+## Contact
+
+- Email : hello@elimaneba.dev
+- Téléphone : +221 77 398 14 94
+- Ville : Dakar, Sénégal
+- Formulaire : https://www.elimaneba.dev/#contact
+
+## Profils officiels
+
+- Portfolio : https://www.elimaneba.dev
+- Studio Shadow Design : https://shadow.elimaneba.dev
+- GitHub : https://github.com/shadowonly1
+- LinkedIn : https://linkedin.com/in/elimane-ba
+- Behance : https://www.behance.net/petitba
+- Instagram : https://www.instagram.com/shadow_design1
+- X : https://x.com/baelimaneba3
+
+## Projets
+
+- [Orbits](https://www.elimaneba.dev/projects/orbitsx) : plateforme VTC complète pour le marché de New York, pensée et livrée de bout en bout.
+- [ChezVous](https://www.elimaneba.dev/projects/chezvous) : plateforme immobilière de confiance pour le Sénégal (web, mobile et back-office).
+- [Kasly](https://www.elimaneba.dev/projects/kasly) : logiciel de caisse (POS) pour boutique — encaissement, stock, ventes et rapports.
+- [APROSI Tickets](https://www.elimaneba.dev/projects/aprosi-tickets) : tickets-restaurant numériques par QR code, deux apps mobiles, back-office et API.
+- [Gestion des matériaux — APROSI](https://www.elimaneba.dev/projects/aprosi-materiaux) : plateforme métier interne sécurisée, en production.
+- [Mairie de Nioro du Rip](https://www.elimaneba.dev/projects/nioro-du-rip) : plateformes municipales, refonte institutionnelle d'une collectivité locale.
+- [Site institutionnel APROSI](https://www.elimaneba.dev/projects/aprosi-site-institutionnel) : site de l'Agence de Promotion des Sites Industriels du Sénégal (aprosi.sn).
+- [SunuRH Pro](https://www.elimaneba.dev/projects/sunurh-pro) : rebranding et localisation d'une solution RH pour l'Afrique de l'Ouest.
+- [FANYRIS Expertise-Conseil](https://www.elimaneba.dev/projects/fanyris) : site vitrine d'un cabinet d'expertise comptable avec espace client.
+- [E.R.GE.C](https://www.elimaneba.dev/projects/ergec) : site vitrine d'une entreprise de génie civil.
+- [Helping Yourself (HYS)](https://www.elimaneba.dev/projects/helping-yourself) : plateforme multi-services à 17 modules (conception et architecture).
+
+## Services
+
+- Développement web (Next.js, React, Laravel) et applications mobiles (Flutter, Android et iOS)
+- Logiciels métier, SaaS, API et back-offices
+- Design UI/UX, identité visuelle et branding

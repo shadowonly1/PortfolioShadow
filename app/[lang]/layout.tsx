@@ -5,9 +5,9 @@ import { Poppins } from "next/font/google";
 import { ConsoleEasterEgg } from "@/components/ConsoleEasterEgg";
 import { CustomCursor } from "@/components/CustomCursor";
 import SmoothScrollProvider from "@/components/SmoothScrollProvider";
-import { profile } from "@/lib/data";
 import { getDictionary } from "@/lib/dictionary";
-import { isLang, locales, localePath, type Lang } from "@/lib/i18n";
+import { isLang, locales, localePath } from "@/lib/i18n";
+import { siteGraph } from "@/lib/seo";
 import { siteUrl } from "@/lib/siteUrl";
 import "../globals.css";
 
@@ -37,18 +37,32 @@ export function generateMetadata({ params }: { params: { lang: string } }): Meta
       canonical: localePath(lang, "/"),
       languages: { fr: "/", en: "/en", "x-default": "/" },
     },
-    keywords: [
-      "Elimane Ba",
-      "Full-Stack Developer",
-      "développeur full-stack Dakar",
-      "développeur web Dakar",
-      "développeur mobile Sénégal",
-      "Flutter developer Senegal",
-      "Laravel developer",
-      "Next.js developer",
-      "web developer Dakar",
-      "ShadowOnly",
-    ],
+    keywords:
+      lang === "en"
+        ? [
+            "Elimane Ba",
+            "full-stack developer Dakar",
+            "web developer Senegal",
+            "mobile app developer Senegal",
+            "Flutter developer Africa",
+            "Laravel developer",
+            "Next.js developer",
+            "freelance developer Dakar",
+            "graphic designer Dakar",
+            "Shadow Design",
+          ]
+        : [
+            "Elimane Ba",
+            "développeur full-stack Dakar",
+            "développeur web Sénégal",
+            "développeur application mobile Sénégal",
+            "développeur Flutter Dakar",
+            "développeur Laravel Sénégal",
+            "création site internet Dakar",
+            "freelance développeur Dakar",
+            "graphiste Dakar",
+            "Shadow Design",
+          ],
     authors: [{ name: "Elimane Ba" }],
     creator: "Elimane Ba",
     openGraph: {
@@ -74,30 +88,24 @@ export function generateMetadata({ params }: { params: { lang: string } }): Meta
       ],
       apple: { url: "/apple-touch-icon.png", sizes: "180x180" },
     },
-    robots: { index: true, follow: true },
+    manifest: "/manifest.webmanifest",
+    category: "technology",
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
+    },
+    // Codes de validation Google Search Console et Bing Webmaster Tools, à renseigner dans Vercel
+    verification: {
+      google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,
+      other: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION
+        ? { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION }
+        : undefined,
+    },
   };
 }
 
 const themeScript = `try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`;
-
-function personJsonLd(lang: Lang) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    name: profile.name,
-    alternateName: "ShadowOnly",
-    jobTitle: "Full-Stack Developer — Web, Mobile & Backend",
-    url: siteUrl + localePath(lang, "/").replace(/^\/$/, ""),
-    email: `mailto:${profile.email}`,
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "Dakar",
-      addressCountry: "SN",
-    },
-    sameAs: [profile.linkedin, profile.github, profile.behance, profile.instagram, profile.twitter],
-    knowsAbout: ["Flutter", "Laravel", "Next.js", "React", "Node.js", lang === "en" ? "Graphic design" : "Design graphique"],
-  };
-}
 
 export default function RootLayout({
   children,
@@ -123,7 +131,7 @@ export default function RootLayout({
       <body className="min-h-screen">
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd(lang)) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(siteGraph(lang)) }}
         />
         <ConsoleEasterEgg />
         <CustomCursor />
