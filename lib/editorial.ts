@@ -92,7 +92,7 @@ export const projectCovers: Record<string, ProjectCover> = {
   kasly: { frame: "landscape", kind: "browser", images: ["/images/kasly-dashboard.jpg"] },
   "shadow-ai": { frame: "landscape", kind: "browser", images: ["/images/shadow-ai-dashboard.jpg"] },
   "galsen-shein": { frame: "landscape", kind: "browser", images: ["/images/galsen-shein-1.jpg"] },
-  ebm: { frame: "portrait", kind: "type", images: [] },
+  ebm: { frame: "portrait", kind: "phones", images: ["/images/ebm-mobile-1.jpg", "/images/ebm-mobile-2.jpg"] },
   "aprosi-billetterie": { frame: "landscape", kind: "browser", images: ["/images/aprosi-billetterie-admin.jpg"] },
   "shadow-design": { frame: "landscape", kind: "type", images: [] },
   "aprosi-tickets": { frame: "portrait", kind: "phones", images: ["/images/aprosi-tickets-2.jpg", "/images/aprosi-tickets-3.jpg"] },

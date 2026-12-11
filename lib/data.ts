@@ -324,13 +324,14 @@ export const projects: Project[] = [
     solution:
       "Une boutique en ligne (catalogue, variantes, panier, commande avec paiement à la livraison) et un back-office qui réunit ventes, stocks, clients, paiements, suivi des réparations, suivi des envois cargo et rapports exportables en Excel et PDF. Les rôles et les permissions sont ajustables sans redéploiement.",
     architecture:
-      "Next.js 16 (App Router), React 19 et TypeScript strict ; Tailwind CSS 4, Framer Motion et Recharts. PostgreSQL via Prisma 7, Auth.js v5 avec contrôle d'accès par rôles stocké en base, validation Zod. Exports avec exceljs et pdf-lib. Déploiement prévu sur Vercel avec PostgreSQL managé, ou Docker Compose (Caddy, application, PostgreSQL) avec sauvegardes.",
+      "Next.js 16 (App Router), React 19 et TypeScript strict ; Tailwind CSS 4, Framer Motion et Recharts. PostgreSQL via Prisma 7, Auth.js v5 avec contrôle d'accès par rôles stocké en base, validation Zod. Exports avec exceljs et pdf-lib. En production sur ebm.sn ; l'application se déploie aussi bien sur Vercel avec PostgreSQL managé qu'en Docker Compose (Caddy, application, PostgreSQL), avec sauvegardes.",
     challenges: [
       "Montants en entiers XOF, sans aucun flottant pour l'argent",
       "Commandes protégées contre les doublons (double clic, réseau instable) et numérotation contiguë même sous concurrence",
       "Lignes de commande figées pour que l'historique et les marges restent exacts quand un produit change",
     ],
     results: [
+      "En ligne sur ebm.sn",
       "Boutique, administration, réparations, cargo, rapports et sécurité terminés",
       "Tests unitaires, d'intégration PostgreSQL et de bout en bout",
       "Paiement Wave, Orange Money et carte prévu uniquement avec vérification serveur du prestataire",
@@ -343,8 +344,12 @@ export const projects: Project[] = [
       "Réparations et cargo suivis à côté des ventes",
       "Rapports exportables en Excel et PDF",
     ],
-    image: "/og.jpg",
-    imageAlt: "E.B.M — boutique en ligne et gestion multiservices",
+    image: "/images/ebm-mobile-1.jpg",
+    imageAlt: "Accueil mobile de la boutique E.B.M : électronique, réparation, nutrition et cargo",
+    screens: ["/images/ebm-mobile-1.jpg", "/images/ebm-mobile-2.jpg"],
+    screenAspect: "498 / 1018",
+    deviceType: "phone",
+    links: [{ label: "Voir le site", href: "https://ebm.sn" }],
   },
   {
     slug: "aprosi-billetterie",

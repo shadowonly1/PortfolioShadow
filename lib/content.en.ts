@@ -221,13 +221,14 @@ export const projectsEn: Record<string, ProjectText> = {
     solution:
       "An online store (catalog, variants, cart, checkout with cash on delivery) and a back office bringing together sales, stock, customers, payments, repair tracking, cargo shipment tracking and reports exportable to Excel and PDF. Roles and permissions can be adjusted without redeploying.",
     architecture:
-      "Next.js 16 (App Router), React 19 and strict TypeScript; Tailwind CSS 4, Framer Motion and Recharts. PostgreSQL through Prisma 7, Auth.js v5 with database-stored role-based access control, Zod validation. Exports with exceljs and pdf-lib. Deployment planned on Vercel with managed PostgreSQL, or Docker Compose (Caddy, app, PostgreSQL) with backups.",
+      "Next.js 16 (App Router), React 19 and strict TypeScript; Tailwind CSS 4, Framer Motion and Recharts. PostgreSQL through Prisma 7, Auth.js v5 with database-stored role-based access control, Zod validation. Exports with exceljs and pdf-lib. In production at ebm.sn; the app deploys either on Vercel with managed PostgreSQL or with Docker Compose (Caddy, app, PostgreSQL), with backups.",
     challenges: [
       "Amounts stored as whole XOF integers, with no floating point for money",
       "Orders protected against duplicates (double clicks, unstable network) and gap-free numbering even under concurrency",
       "Order lines frozen so history and margins stay accurate when a product changes",
     ],
     results: [
+      "Live at ebm.sn",
       "Store, administration, repairs, cargo, reports and security complete",
       "Unit, PostgreSQL integration and end-to-end tests",
       "Wave, Orange Money and card payments planned only with server-side verification by the provider",
@@ -239,7 +240,8 @@ export const projectsEn: Record<string, ProjectText> = {
       "Repairs and cargo tracked alongside sales",
       "Reports exportable to Excel and PDF",
     ],
-    imageAlt: "E.B.M — online store and multi-service management",
+    imageAlt: "E.B.M mobile home page: electronics, repairs, nutrition and cargo",
+    linkLabels: ["Visit the site"],
   },
   "aprosi-billetterie": {
     name: "APROSI Ticketing",
