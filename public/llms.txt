@@ -38,6 +38,7 @@ Full-stack Web, Mobile & Backend developer and Adobe-certified graphic designer 
 - [SunuRH Pro](https://www.elimaneba.dev/projects/sunurh-pro) : rebranding et localisation d'une solution RH pour l'Afrique de l'Ouest.
 - [FANYRIS Expertise-Conseil](https://www.elimaneba.dev/projects/fanyris) : site vitrine d'un cabinet d'expertise comptable avec espace client.
 - [E.R.GE.C](https://www.elimaneba.dev/projects/ergec) : site vitrine d'une entreprise de génie civil.
+- [DAWIKO](https://www.elimaneba.dev/projects/dawiko) : concept de marketplace de location de véhicules au Sénégal — identité, design system, parcours mobile et espace partenaire.
 - [Helping Yourself (HYS)](https://www.elimaneba.dev/projects/helping-yourself) : plateforme multi-services à 17 modules (conception et architecture).
 
 ## Services

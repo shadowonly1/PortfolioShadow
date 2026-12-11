@@ -59,6 +59,7 @@ export const projectCategory: Record<string, string> = {
   "sunurh-pro": "Solution RH",
   fanyris: "Cabinet d'expertise comptable",
   ergec: "Entreprise de génie civil",
+  dawiko: "Location de véhicules — concept UI/UX",
   "helping-yourself": "Plateforme multi-services — concept",
 };
 
@@ -70,6 +71,7 @@ export function projectDisciplines(project: Project): string[] {
   if (has("Flutter", "Dart")) out.push("Mobile");
   if (has("Laravel", "PHP", "Express.js", "PostgreSQL", "MySQL", "Prisma", "Redis", "REST API")) out.push("Backend");
   if (project.stack.includes("Architecture")) out.push("Architecture");
+  if (project.stack.includes("UI/UX")) out.push("UI/UX");
   // Stack non renseignée : un site présenté dans un cadre navigateur relève du web.
   if (out.length === 0 && project.deviceType === "browser") out.push("Web");
   return out;
@@ -100,6 +102,7 @@ export const projectCovers: Record<string, ProjectCover> = {
   "sunurh-pro": { frame: "portrait", kind: "logo", images: ["/images/SunuRH.jpg"] },
   fanyris: { frame: "landscape", kind: "browser", images: ["/images/fanyris-1.jpg"] },
   ergec: { frame: "portrait", kind: "browser", images: ["/images/ergec-1.jpg"] },
+  dawiko: { frame: "landscape", kind: "browser", images: ["/images/dawiko-partner-dashboard.jpg"] },
   "helping-yourself": { frame: "landscape", kind: "type", images: [] },
 };
 

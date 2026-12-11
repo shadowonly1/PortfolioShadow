@@ -132,7 +132,7 @@ export const projects: Project[] = [
       "Portefeuille numérique intégré avec gestion fine des commissions et des retraits",
       "Suivi temps réel et paiements sécurisés en production",
     ],
-    image: "/images/projects/orbitsx.jpg",
+    image: "/images/orbits-rider-header.jpg",
     imageAlt: "Écrans de l'application Orbits : choix du véhicule et suivi de la course",
     screens: [
       "/images/orbits-app-1.jpg",
@@ -141,6 +141,9 @@ export const projects: Project[] = [
       "/images/orbits-app-4.jpg",
     ],
     images: [
+      "/images/orbits-rider-header.jpg",
+      "/images/orbits-pro-header.jpg",
+      "/images/orbits-pro-app-store.jpg",
       "/images/orbits (2).jpeg",
       "/images/orbits (3).jpeg",
       "/images/orbits (1).jpeg",
@@ -301,7 +304,12 @@ export const projects: Project[] = [
     ],
     image: "/images/galsen-shein-brand.jpg",
     imageAlt: "Visuel GALSEN SHEIN by Pathé : vos commandes SHEIN, livrées à Dakar",
-    images: ["/images/galsen-shein-1.jpg", "/images/galsen-shein-2.jpg", "/images/galsen-shein-brand.jpg"],
+    images: [
+      "/images/galsen-shein-1.jpg",
+      "/images/galsen-shein-2.jpg",
+      "/images/galsen-shein-affiche.jpg",
+      "/images/galsen-shein-brand.jpg",
+    ],
     deviceType: "browser",
     links: [{ label: "Voir le site", href: "https://www.galsenshein.com" }],
   },
@@ -608,6 +616,46 @@ export const projects: Project[] = [
     deviceType: "browser",
   },
   {
+    slug: "dawiko",
+    name: "DAWIKO",
+    role: "Direction artistique & design UI/UX — concept",
+    summary:
+      "Marketplace de location de véhicules au Sénégal, « Dakar d'abord » : identité de marque, design system et parcours mobile et partenaire, au stade de concept.",
+    problem:
+      "Louer un véhicule à Dakar passe encore beaucoup par le bouche-à-oreille et WhatsApp : peu de visibilité sur les prix, la disponibilité ou la fiabilité du propriétaire. Il fallait imaginer une expérience claire et rassurante, du premier regard à la réservation confirmée, pour les locataires comme pour les propriétaires.",
+    solution:
+      "Une identité « Dark Motion » (noir profond, vert lime électrique, Sora et Inter) et son design system : couleurs, typographie, boutons, champs, statuts et cartes véhicule. Côté locataire, un parcours mobile en huit écrans : accueil, exploration, fiche véhicule, réservation, choix des dates, options (avec ou sans chauffeur, livraison), récapitulatif de paiement et confirmation. Côté propriétaire, un espace partenaire web : revenus, réservations à valider, taux d'utilisation de la flotte, avis et vérification des documents.",
+    architecture:
+      "Design system pensé pour le développement : palette nommée et codée, échelle typographique (12 à 36), composants réutilisables et états (disponible, avec chauffeur, en attente, confirmé). Les montants, moyens de paiement et confirmations sont prévus pour venir de réponses d'API vérifiées, jamais d'un état affiché par défaut.",
+    challenges: [
+      "Rassurer à chaque étape : propriétaire vérifié, caution remboursable, montant affiché avant de payer",
+      "Un même langage visuel pour l'app locataire et l'espace propriétaire",
+      "Paiement par Mobile Money (Wave, Orange Money) et carte, selon les intégrations disponibles",
+    ],
+    results: [
+      "Brand board, UI kit et 8 écrans du parcours de location livrés",
+      "Tableau de bord partenaire pour les propriétaires de véhicules",
+    ],
+    lessons:
+      "Sur une marketplace de location, la confiance se dessine avant de se coder : vérification, transparence du prix et étapes claires valent plus qu'une animation de plus.",
+    stack: ["UI/UX", "Design system", "Branding"],
+    highlights: [
+      "Identité « Dark Motion » et design system complet",
+      "Parcours mobile de la découverte à la réservation confirmée",
+      "Espace partenaire pour les propriétaires",
+    ],
+    image: "/images/dawiko-brand-board.jpg",
+    imageAlt: "Brand board DAWIKO : logo, palette, typographie et composants",
+    images: [
+      "/images/dawiko-brand-board.jpg",
+      "/images/dawiko-ui-kit.jpg",
+      "/images/dawiko-rental-flow.jpg",
+      "/images/dawiko-partner-dashboard.jpg",
+    ],
+    deviceType: "browser",
+    conceptual: true,
+  },
+  {
     slug: "helping-yourself",
     name: "Helping Yourself (HYS)",
     role: "Conception & architecture — travail conceptuel",
@@ -645,6 +693,8 @@ export const designWorks: DesignWork[] = [
   { src: "/images/logo/d002469b093c36baae1db36c29de46fd.jpg", alt: "Identité visuelle — déclinaisons de marque" },
   { src: "/images/logo/JUMMAH.jpg", alt: "Visuel de communication — Jummah" },
   { src: "/images/logo/391b2e91f6d224fce04482ef2b3b3ac4.jpg", alt: "Identité visuelle — déclinaisons sac, mug, casquette" },
+  { src: "/images/logo/mayma-polo.jpg", alt: "Identité MayMa Transport & Logistique — polos brodés" },
+  { src: "/images/galsen-shein-affiche.jpg", alt: "Affiche de lancement du site GALSEN SHEIN by Pathé" },
   { src: "/images/kasly-brand.jpg", alt: "Identité visuelle Kasly — logo, palette et icône d'app" },
   { src: "/images/logo/kretivm.jpg", alt: "Logo Kre'Tiv'M — « On tourne tu brilles ! »" },
   { src: "/images/logo/fapp.jpg", alt: "Carte de visite — FAPP Fallou American Auto Parts" },

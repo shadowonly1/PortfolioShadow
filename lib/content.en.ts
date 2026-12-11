@@ -449,6 +449,34 @@ export const projectsEn: Record<string, ProjectText> = {
     ],
     imageAlt: "Home page of the E.R.GE.C website",
   },
+  dawiko: {
+    role: "Art direction & UI/UX design — concept",
+    summary:
+      "A vehicle-rental marketplace for Senegal, \"Dakar first\": brand identity, design system, and mobile and partner journeys, at concept stage.",
+    problem:
+      "Renting a vehicle in Dakar still relies heavily on word of mouth and WhatsApp, with little visibility on prices, availability or the owner's reliability. The goal was to imagine a clear, reassuring experience from first glance to confirmed booking, for renters and owners alike.",
+    solution:
+      "A \"Dark Motion\" identity (deep black, electric lime, Sora and Inter) and its design system: colors, typography, buttons, fields, statuses and vehicle cards. For renters, an eight-screen mobile journey: home, explore, vehicle details, booking, date selection, options (with or without driver, delivery), payment summary and confirmation. For owners, a web partner space: revenue, bookings to approve, fleet utilization, reviews and document verification.",
+    architecture:
+      "A design system built for development: named, coded palette, type scale (12 to 36), reusable components and states (available, with driver, pending, confirmed). Amounts, payment methods and confirmations are meant to come from verified API responses, never from a default on-screen state.",
+    challenges: [
+      "Building trust at every step: verified owner, refundable deposit, amount shown before paying",
+      "One visual language for the renter app and the owner space",
+      "Mobile Money (Wave, Orange Money) and card payments, depending on available integrations",
+    ],
+    results: [
+      "Brand board, UI kit and 8 rental-journey screens delivered",
+      "Partner dashboard for vehicle owners",
+    ],
+    lessons:
+      "On a rental marketplace, trust is designed before it is coded: verification, price transparency and clear steps matter more than one more animation.",
+    highlights: [
+      "\"Dark Motion\" identity and complete design system",
+      "Mobile journey from discovery to confirmed booking",
+      "Partner space for vehicle owners",
+    ],
+    imageAlt: "DAWIKO brand board: logo, palette, typography and components",
+  },
   "helping-yourself": {
     role: "Design & architecture — conceptual work",
     summary: "A multi-service platform with 17 modules, at the design/architecture stage.",
@@ -475,6 +503,8 @@ export const projectsEn: Record<string, ProjectText> = {
 
 /** Par fichier image. */
 export const designAltEn: Record<string, string> = {
+  "/images/logo/mayma-polo.jpg": "MayMa Transport & Logistics identity — embroidered polo shirts",
+  "/images/galsen-shein-affiche.jpg": "Launch poster for the GALSEN SHEIN by Pathé website",
   "/images/logo/DESIGN SHADOWONLY.jpg": "ShadowOnly visual identity",
   "/images/logo/3f1cd391042f41bb0f95600a57bcd616.jpg": "Visual identity — stationery and packaging",
   "/images/logo/ramadan design.jpg": "Communication visual — Ramadan",
@@ -565,6 +595,7 @@ export const projectCategoryEn: Record<string, string> = {
   "sunurh-pro": "HR solution",
   fanyris: "Accounting & advisory firm",
   ergec: "Civil engineering company",
+  dawiko: "Vehicle rental — UI/UX concept",
   "helping-yourself": "Multi-service platform — concept",
 };
 
