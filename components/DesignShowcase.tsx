@@ -90,7 +90,7 @@ export function DesignShowcase({ lang }: { lang: Lang }) {
           }
         />
 
-        <div role="tablist" aria-label={t.label} className="mt-14 flex flex-wrap gap-2 sm:mt-20">
+        <div role="tablist" aria-label={t.label} className="no-scrollbar -mx-4 mt-12 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:mt-20 sm:flex-wrap sm:overflow-visible sm:px-0">
           {FILTERS.map((f) => (
             <button
               key={f}
@@ -99,7 +99,7 @@ export function DesignShowcase({ lang }: { lang: Lang }) {
               aria-selected={filter === f}
               onClick={() => setFilter(f)}
               className={cn(
-                "rounded-full border px-4 py-2 text-sm transition-colors duration-300",
+                "shrink-0 whitespace-nowrap rounded-full border px-4 py-2 text-sm transition-colors duration-300",
                 filter === f
                   ? "border-foreground bg-foreground text-background"
                   : "border-line/15 text-muted hover:border-line/40 hover:text-foreground"

@@ -2,6 +2,7 @@ import Image from "next/image";
 import type { Project } from "@/lib/data";
 import { cn } from "@/lib/utils";
 import { ClipReveal } from "./Reveal";
+import { SwipeRow } from "./SwipeRow";
 
 /** Galerie éditoriale : premier visuel pleine largeur, les suivants sur deux colonnes. */
 export function ProjectGallery({ project, visualLabel }: { project: Project; visualLabel: string }) {
@@ -14,8 +15,8 @@ export function ProjectGallery({ project, visualLabel }: { project: Project; vis
     <div className="flex flex-col gap-10 sm:gap-16">
       {screens.length > 0 && (
         <figure>
-          <ClipReveal className="relative overflow-hidden bg-surface px-6 py-10 sm:px-12 sm:py-16">
-            <ul className="grid grid-cols-2 justify-items-center gap-6 sm:gap-10 lg:grid-cols-4">
+          <ClipReveal className="relative overflow-hidden rounded-2xl bg-surface px-4 py-8 sm:rounded-none sm:px-12 sm:py-16">
+            <ul className="grid grid-cols-2 justify-items-center gap-4 sm:gap-10 lg:grid-cols-4">
               {screens.map((src, i) => (
                 <li
                   key={src}
@@ -40,7 +41,19 @@ export function ProjectGallery({ project, visualLabel }: { project: Project; vis
           </figcaption>
         </figure>
       )}
-    <div className="grid gap-4 sm:grid-cols-2 sm:gap-6">
+    {images.length > 0 && (
+      <div className="sm:hidden">
+        <MobileShot project={project} src={images[0]} i={0} visualLabel={visualLabel} />
+        {images.length > 1 && (
+          <SwipeRow className="mt-8" label={project.name}>
+            {images.slice(1).map((src, k) => (
+              <MobileShot key={src} project={project} src={src} i={k + 1} visualLabel={visualLabel} />
+            ))}
+          </SwipeRow>
+        )}
+      </div>
+    )}
+    <div className="hidden gap-4 sm:grid sm:grid-cols-2 sm:gap-6">
       {images.map((src, i) => {
         const wide = i === 0 || (images.length % 2 === 0 && i === images.length - 1 && images.length > 2);
         return (
@@ -67,5 +80,23 @@ export function ProjectGallery({ project, visualLabel }: { project: Project; vis
       })}
     </div>
     </div>
+  );
+}
+
+/** Un visuel en mobile : cadre plus serré, le visuel occupe presque toute la largeur. */
+function MobileShot({ project, src, i, visualLabel }: { project: Project; src: string; i: number; visualLabel: string }) {
+  const phone = project.deviceType === "phone";
+  return (
+    <figure>
+      <div className={cn("relative w-full overflow-hidden rounded-2xl bg-surface", phone ? "aspect-[4/5]" : "aspect-[16/11]")}>
+        <Image
+          src={src}
+          alt={i === 0 ? project.imageAlt : `${project.name} — ${visualLabel} ${i + 1}`}
+          fill
+          sizes="90vw"
+          className="object-contain p-2"
+        />
+      </div>
+    </figure>
   );
 }

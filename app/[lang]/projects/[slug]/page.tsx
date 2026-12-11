@@ -1,3 +1,4 @@
+import { MobileCta } from "@/components/MobileCta";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -310,6 +311,7 @@ export default function ProjectPage({ params }: { params: { lang: Lang; slug: st
         </Container>
       </main>
       <Footer lang={lang} />
+      <MobileCta lang={lang} href={localePath(lang, "/#contact")} />
     </>
   );
 }

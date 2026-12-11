@@ -8,6 +8,7 @@ import { Container } from "./Container";
 import { ProjectCoverStage } from "./ProjectCoverStage";
 import { ClipReveal } from "./Reveal";
 import { SectionIntro } from "./SectionIntro";
+import { ShowMore } from "./ShowMore";
 
 /**
  * Trois projets majeurs en grand format (un écran chacun), puis une liste
@@ -86,9 +87,10 @@ export function SelectedWork({ lang }: { lang: Lang }) {
         {others.length > 0 && (
           <div className="mt-28 sm:mt-36">
             <h3 className="label text-foreground">{t.other}</h3>
-            <ul className="mt-6 border-t">
+            <div className="mt-6 border-t" role="list">
+              <ShowMore limit={6} moreLabel={lang === "fr" ? "Voir les {n} autres projets" : "See {n} more projects"}>
               {others.map((project) => (
-                <li key={project.slug} className="border-b">
+                <div key={project.slug} className="border-b">
                   <Link
                     href={localePath(lang, `/projects/${project.slug}`)}
                     className="group grid grid-cols-12 items-baseline gap-4 py-5 sm:py-6"
@@ -109,9 +111,10 @@ export function SelectedWork({ lang }: { lang: Lang }) {
                       →
                     </span>
                   </Link>
-                </li>
+                </div>
               ))}
-            </ul>
+              </ShowMore>
+            </div>
           </div>
         )}
       </Container>

@@ -16,11 +16,22 @@ export function Skills({ lang }: { lang: Lang }) {
             <h2 className="label text-foreground">{t.label}</h2>
             <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted">{t.aside}</p>
           </div>
-          <div className="grid gap-8 lg:col-span-9">
+          <div className="grid gap-6 sm:gap-8 lg:col-span-9">
             {skillGroups.map((group) => (
               <div key={group.title}>
                 <h3 className="text-xs uppercase tracking-wide text-muted">{group.title}</h3>
-                <ul className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-4 lg:grid-cols-6">
+                <ul className="no-scrollbar -mx-4 mt-3 flex gap-2 overflow-x-auto px-4 sm:hidden">
+                  {group.items.map((item) => {
+                    const { Icon, color } = getTechIcon(item);
+                    return (
+                      <li key={item} className="flex shrink-0 items-center gap-2 rounded-full border border-line/10 bg-surface/60 py-2 pl-2.5 pr-3.5">
+                        <Icon size={18} style={{ color }} aria-hidden />
+                        <span className="whitespace-nowrap text-sm text-foreground">{item}</span>
+                      </li>
+                    );
+                  })}
+                </ul>
+                <ul className="mt-3 hidden grid-cols-3 gap-2 sm:grid sm:grid-cols-4 lg:grid-cols-6">
                   {group.items.map((item) => {
                     const { Icon, color } = getTechIcon(item);
                     return (

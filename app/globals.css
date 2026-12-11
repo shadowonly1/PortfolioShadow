@@ -163,3 +163,18 @@
     -webkit-backdrop-filter: blur(16px);
   }
 }
+
+/* Rangées à faire glisser au doigt : pas de barre de défilement visible. */
+.no-scrollbar {
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Mobile : pas de halo gris au toucher, et le texte garde sa taille en paysage. */
+html {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+}

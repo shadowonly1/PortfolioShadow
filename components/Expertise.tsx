@@ -5,6 +5,7 @@ import type { Lang } from "@/lib/i18n";
 import { Container } from "./Container";
 import { ClipReveal, Hairline, Reveal } from "./Reveal";
 import { SectionIntro } from "./SectionIntro";
+import { SwipeRow } from "./SwipeRow";
 
 /**
  * Services + méthode réunis sur une bande sombre : casse le rythme des sections
@@ -20,7 +21,22 @@ export function Expertise({ lang }: { lang: Lang }) {
       <Container>
         <SectionIntro index="03" label={t.label} title={t.title} aside={t.aside} />
 
-        <ul className="mt-14 grid gap-4 sm:mt-20 sm:grid-cols-2 lg:grid-cols-3">
+        <SwipeRow className="mt-12 sm:hidden" itemClassName="w-[82%] h-full" label={t.label}>
+          {services.map((service) => (
+            <div key={service.title} className="flex h-full flex-col overflow-hidden rounded-2xl border border-line/10 bg-background">
+              <div className="relative aspect-[16/10] w-full overflow-hidden">
+                <Image src={service.image} alt={service.title} fill sizes="82vw" className="object-cover object-top" />
+              </div>
+              <div className="flex flex-1 flex-col p-5">
+                <h3 className="text-xl font-semibold text-foreground">{service.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted">{service.description}</p>
+                <p className="mt-auto pt-4 text-xs text-accent-soft">{service.stack.join(" · ")}</p>
+              </div>
+            </div>
+          ))}
+        </SwipeRow>
+
+        <ul className="mt-14 hidden gap-4 sm:mt-20 sm:grid sm:grid-cols-2 lg:grid-cols-3">
           {services.map((service, i) => (
             <li
               key={service.title}

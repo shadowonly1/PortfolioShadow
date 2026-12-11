@@ -1,5 +1,6 @@
 import { About } from "@/components/About";
 import { ChatBot } from "@/components/ChatBot";
+import { MobileCta } from "@/components/MobileCta";
 import { Contact } from "@/components/Contact";
 import { DesignShowcase } from "@/components/DesignShowcase";
 import { Experience } from "@/components/Experience";
@@ -35,6 +36,7 @@ export default function Home({ params }: { params: { lang: Lang } }) {
         </div>
       </main>
       <Footer lang={lang} />
+      <MobileCta lang={lang} />
       <ChatBot lang={lang} />
     </>
   );
