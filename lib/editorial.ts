@@ -47,6 +47,11 @@ export const projectCategory: Record<string, string> = {
   orbitsx: "Plateforme VTC",
   chezvous: "Plateforme immobilière",
   kasly: "Logiciel de caisse",
+  "shadow-ai": "Plateforme de gestion & agents IA",
+  "galsen-shein": "Site vitrine & back-office",
+  ebm: "E-commerce & gestion multiservices",
+  "aprosi-billetterie": "Billetterie numérique de navettes",
+  "shadow-design": "Site de studio & CMS",
   "aprosi-tickets": "Tickets-restaurant numériques",
   "aprosi-materiaux": "Plateforme métier interne",
   "aprosi-site-institutionnel": "Site institutionnel",
@@ -83,6 +88,11 @@ export const projectCovers: Record<string, ProjectCover> = {
   orbitsx: { frame: "portrait", kind: "phones", images: ["/images/orbits-app-1.jpg", "/images/orbits-app-3.jpg"] },
   chezvous: { frame: "landscape", kind: "phones", images: ["/images/chezvous-1.jpg", "/images/chezvous-3.jpg"] },
   kasly: { frame: "landscape", kind: "browser", images: ["/images/kasly-dashboard.jpg"] },
+  "shadow-ai": { frame: "landscape", kind: "browser", images: ["/images/shadow-ai-dashboard.jpg"] },
+  "galsen-shein": { frame: "landscape", kind: "browser", images: ["/images/galsen-shein-1.jpg"] },
+  ebm: { frame: "portrait", kind: "type", images: [] },
+  "aprosi-billetterie": { frame: "portrait", kind: "type", images: [] },
+  "shadow-design": { frame: "landscape", kind: "type", images: [] },
   "aprosi-tickets": { frame: "portrait", kind: "phones", images: ["/images/aprosi-tickets-2.jpg", "/images/aprosi-tickets-3.jpg"] },
   "aprosi-materiaux": { frame: "landscape", kind: "browser", images: ["/images/aprosi (1).png"] },
   "aprosi-site-institutionnel": { frame: "landscape", kind: "browser", images: ["/images/aprosi-site-1.jpg"] },
@@ -118,6 +128,9 @@ export const majorProjects = ["orbitsx", "aprosi-tickets", "chezvous"];
 
 /** Noms courts pour les titres (les noms complets restent dans les pages projet). */
 export const shortNames: Record<string, string> = {
+  "galsen-shein": "GALSEN SHEIN",
+  ebm: "E.B.M",
+  "shadow-design": "Shadow Design",
   "aprosi-materiaux": "APROSI Matériaux",
   "aprosi-site-institutionnel": "Site APROSI",
   "nioro-du-rip": "Mairie de Nioro du Rip",

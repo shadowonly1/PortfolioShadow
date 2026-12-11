@@ -229,6 +229,182 @@ export const projects: Project[] = [
     links: [{ label: "Voir l'application", href: "https://kasly.odacestudio.com" }],
   },
   {
+    slug: "shadow-ai",
+    name: "SHADOW AI",
+    role: "Conception & développement full-stack",
+    summary:
+      "Le système d'exploitation intelligent de Shadow Design : gestion de l'entreprise et agents IA supervisés, réunis dans une seule plateforme.",
+    problem:
+      "Piloter un studio, c'est jongler entre clients, projets, devis, factures, documents, agenda et réseaux sociaux, éparpillés dans des outils qui ne se parlent pas. Ajouter de l'IA par-dessus n'a de sens que si elle reste sous contrôle : aucune action sensible sans validation humaine, aucune donnée qui sort sans autorisation.",
+    solution:
+      "Une plateforme de 19 modules : tableau de bord quotidien (briefing, priorités, agenda), assistant IA avec conversations persistées, agents IA dont les actions sensibles passent par un circuit d'approbation, CRM et prospects, projets et tâches, devis et factures, documents recherchables et cités par l'IA, automatisations, notifications, rapports, finances, espace personnel (objectifs, habitudes, journal, décisions) et intégrations GitHub, Google et WhatsApp. Une application mobile accompagne la version web.",
+    architecture:
+      "API Laravel 13 (PHP 8.4) découpée en modules, consommée par un frontend Next.js 16 / React 19 (Tailwind CSS 4, Radix UI, Framer Motion, next-intl). PostgreSQL 17 avec pgvector pour la recherche sémantique, Redis pour les files et le cache, stockage S3 (SeaweedFS) en Docker Compose. Fournisseur IA interchangeable (simulé par défaut, OpenAI ou Gemini) ; authentification par cookie de session, droits contrôlés uniquement côté API.",
+    challenges: [
+      "Actions sensibles des agents bloquées tant qu'elles ne sont pas approuvées, et protégées contre l'expiration, le double clic, le rejeu et la modification du contenu",
+      "Journal d'audit en ajout seul, garanti par un trigger PostgreSQL",
+      "Outils IA limités à ce que les droits de l'utilisateur autorisent, vérifié par des tests d'attaque",
+    ],
+    results: [
+      "19 modules construits et testés, en ligne sur shadow.elimaneba.dev (accès privé)",
+      "Parcours de bout en bout testés sous Chromium et WebKit, 0 violation WCAG AA sur les pages auditées",
+      "Tableau de bord et recherche sous 100 ms pour 30 000 tâches",
+    ],
+    lessons:
+      "Une IA utile au quotidien n'est pas celle qui fait tout seule : c'est celle dont chaque action importante passe par une validation, avec une trace qu'on ne peut pas effacer.",
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Laravel", "PHP", "PostgreSQL", "Redis", "Docker"],
+    highlights: [
+      "Agents IA supervisés : rien de sensible sans approbation",
+      "19 modules, de la relation client aux factures",
+      "Recherche sémantique dans les documents avec pgvector",
+    ],
+    image: "/images/shadow-ai-dashboard.jpg",
+    imageAlt: "Tableau de bord de SHADOW AI : briefing du jour, priorités et indicateurs",
+    images: [
+      "/images/shadow-ai-dashboard.jpg",
+      "/images/shadow-ai-assistant.jpg",
+      "/images/shadow-ai-connexion.jpg",
+      "/images/shadow-ai-mobile.jpg",
+    ],
+    deviceType: "browser",
+    links: [{ label: "Voir l'application", href: "https://shadow.elimaneba.dev" }],
+  },
+  {
+    slug: "galsen-shein",
+    name: "GALSEN SHEIN by Pathé",
+    role: "Conception & développement full-stack",
+    summary:
+      "Site vitrine et back-office d'un service de commande SHEIN à Dakar, avec une conversion entièrement tournée vers WhatsApp.",
+    problem:
+      "Un service de commande SHEIN basé à Dakar recevait ses clientes surtout par WhatsApp, sans site pour présenter ses tarifs, ses dates de groupage et sa façon de travailler. Il fallait un site crédible qu'elle puisse mettre à jour seule, sans panier ni paiement en ligne.",
+    solution:
+      "Un site public (services, tarifs et promotions, estimation du panier en francs CFA, calendrier des groupages, comment commander, galerie des colis, témoignages, FAQ, contact) dont chaque bouton ouvre une conversation WhatsApp préremplie. Un back-office permet de tout modifier : informations, tarifs, promotions, galerie, témoignages, FAQ, textes des pages, SEO, administrateurs et historique.",
+    architecture:
+      "Next.js 16 (App Router, Cache Components, Server Actions), React 19 et TypeScript strict ; Tailwind CSS 4 et animations au défilement en CSS pur. PostgreSQL sur Supabase via Prisma 7, validation Zod dans chaque Server Action. Authentification maison : bcrypt, sessions en base dont seul le haché du jeton est stocké. Images converties en WebP par sharp, sans métadonnées EXIF/GPS. Hébergement Vercel.",
+    challenges: [
+      "Pages publiques prérendues et invalidées par tag à chaque modification dans l'admin",
+      "Chaque Server Action suit la même chaîne : authentification, permission, validation, écriture, journal, invalidation du cache",
+      "Photos des clientes nettoyées de leurs données de localisation avant publication",
+    ],
+    results: [
+      "En ligne sur galsenshein.com",
+      "43 scénarios de bout en bout Playwright, plus des tests unitaires et d'intégration",
+      "Identité visuelle et visuels de partage conçus en parallèle",
+    ],
+    lessons:
+      "Quand la cliente vend sur WhatsApp, le meilleur site est celui qui y ramène le plus vite : pas de panier à inventer, juste les bonnes informations et un message déjà rédigé.",
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "PostgreSQL", "Supabase", "Prisma", "Zod", "Vercel"],
+    highlights: [
+      "Conversion WhatsApp, sans panier ni paiement en ligne",
+      "Back-office complet, modifiable sans développeur",
+      "Estimation du panier en francs CFA en direct",
+    ],
+    image: "/images/galsen-shein-brand.jpg",
+    imageAlt: "Visuel GALSEN SHEIN by Pathé : vos commandes SHEIN, livrées à Dakar",
+    images: ["/images/galsen-shein-1.jpg", "/images/galsen-shein-2.jpg", "/images/galsen-shein-brand.jpg"],
+    deviceType: "browser",
+    links: [{ label: "Voir le site", href: "https://www.galsenshein.com" }],
+  },
+  {
+    slug: "ebm",
+    name: "E.B.M — Établissement Baye Multiservices",
+    role: "Conception & développement full-stack",
+    summary:
+      "Boutique en ligne et back-office de gestion multiservices : électronique, nutrition sportive, réparation de téléphones et cargo international.",
+    problem:
+      "Une entreprise aux activités très différentes (vente d'électronique et de nutrition sportive, réparation de téléphones, envoi de colis à l'international) suivait ses ventes, ses stocks, ses clients et ses réparations à la main, sans boutique en ligne.",
+    solution:
+      "Une boutique en ligne (catalogue, variantes, panier, commande avec paiement à la livraison) et un back-office qui réunit ventes, stocks, clients, paiements, suivi des réparations, suivi des envois cargo et rapports exportables en Excel et PDF. Les rôles et les permissions sont ajustables sans redéploiement.",
+    architecture:
+      "Next.js 16 (App Router), React 19 et TypeScript strict ; Tailwind CSS 4, Framer Motion et Recharts. PostgreSQL via Prisma 7, Auth.js v5 avec contrôle d'accès par rôles stocké en base, validation Zod. Exports avec exceljs et pdf-lib. Déploiement prévu sur Vercel avec PostgreSQL managé, ou Docker Compose (Caddy, application, PostgreSQL) avec sauvegardes.",
+    challenges: [
+      "Montants en entiers XOF, sans aucun flottant pour l'argent",
+      "Commandes protégées contre les doublons (double clic, réseau instable) et numérotation contiguë même sous concurrence",
+      "Lignes de commande figées pour que l'historique et les marges restent exacts quand un produit change",
+    ],
+    results: [
+      "Boutique, administration, réparations, cargo, rapports et sécurité terminés",
+      "Tests unitaires, d'intégration PostgreSQL et de bout en bout",
+      "Paiement Wave, Orange Money et carte prévu uniquement avec vérification serveur du prestataire",
+    ],
+    lessons:
+      "Plusieurs métiers dans une même entreprise, c'est un seul client et un seul stock vus sous des angles différents : séparer « client » et « compte en ligne » a tout simplifié.",
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "PostgreSQL", "Prisma", "Zod", "Vercel"],
+    highlights: [
+      "Boutique en ligne et back-office sur une seule base",
+      "Réparations et cargo suivis à côté des ventes",
+      "Rapports exportables en Excel et PDF",
+    ],
+    image: "/og.jpg",
+    imageAlt: "E.B.M — boutique en ligne et gestion multiservices",
+  },
+  {
+    slug: "aprosi-billetterie",
+    name: "APROSI Billetterie",
+    role: "Conception & développement full-stack",
+    summary:
+      "Billetterie numérique des navettes APROSI entre la gare TER de Diamniadio et la P2ID : application receveur, tableau de bord et API.",
+    problem:
+      "Les navettes de l'APROSI entre la gare TER de Diamniadio et la Plateforme industrielle de Diamniadio (P2ID) avaient besoin d'une vente de tickets traçable et d'un suivi fiable des recettes, y compris dans un bus sans réseau.",
+    solution:
+      "Une application Android pour le receveur (ouverture de service, choix du trajet et du tarif, passagers, mode de paiement, ticket avec QR code imprimé sur imprimante thermique Bluetooth, clôture de service avec écart de caisse) et un tableau de bord web : ventes, bus, trajets et tarifs, receveurs et affectations, clôtures de caisse, rapports et statistiques, imprimantes, exports CSV et PDF.",
+    architecture:
+      "Monorepo : API Laravel 12 (PHP 8.4, Sanctum, Spatie Permission) sur PostgreSQL 17, tableau de bord Next.js 16 (TypeScript, Tailwind CSS 4, shadcn/ui), application Flutter Android avec file d'attente SQLite hors-ligne et impression ESC/POS. Exports générés côté serveur en flux, à mémoire constante quel que soit le volume.",
+    challenges: [
+      "Mode hors-ligne : ventes mises en file locale et synchronisées au retour du réseau, reçu provisoire sans faux code de contrôle",
+      "Tarifs jamais modifiés : chaque changement crée une nouvelle entrée datée et tracée par auteur",
+      "Aucune décision métier inventée : tarifs, horaires et arrêts restent paramétrables tant que l'APROSI ne les a pas validés",
+    ],
+    results: [
+      "Backend, tableau de bord et application receveur terminés",
+      "61 tests backend et 7 tests mobiles, vérifiés sur PostgreSQL",
+      "Rapprochement Wave et Orange Money prêt, connecteurs à activer avec les identifiants officiels",
+    ],
+    lessons:
+      "Dans un bus, le réseau est une hypothèse, pas une garantie : concevoir la vente hors-ligne d'abord a rendu tout le reste plus simple.",
+    stack: ["Laravel", "PHP", "PostgreSQL", "Next.js", "TypeScript", "Tailwind CSS", "Flutter", "Dart"],
+    highlights: [
+      "Ticket QR imprimé en Bluetooth, même sans réseau",
+      "Clôtures de caisse avec écart calculé",
+      "Recettes par bus, trajet, receveur et mode de paiement",
+    ],
+    image: "/og.jpg",
+    imageAlt: "APROSI Billetterie — vente de tickets des navettes et suivi des recettes",
+  },
+  {
+    slug: "shadow-design",
+    name: "Shadow Design — site & Shadow CMS",
+    role: "Direction artistique & développement full-stack",
+    summary:
+      "Site officiel bilingue du studio Shadow Design et Shadow CMS, son espace d'administration privé.",
+    problem:
+      "Le studio avait besoin d'un site à la hauteur de ses réalisations, en français et en anglais, et d'un outil pour publier projets, articles et services et suivre les demandes de projet sans repasser par le code.",
+    solution:
+      "Un site cinématique (accueil, studio, six services détaillés, portfolio filtrable avec études de cas, journal, contact avec formulaire de projet) et Shadow CMS : tableau de bord, projets, services, articles en Markdown avec publication programmée, prospects avec statuts et export CSV, témoignages, médias, traductions, SEO, utilisateurs et rôles, paramètres et journal d'activité.",
+    architecture:
+      "Next.js 16, React 19 et TypeScript ; Tailwind CSS 4, Framer Motion, GSAP, Lenis et Three.js pour le motion design. PostgreSQL via Drizzle ORM, Auth.js v5, validation Zod, médias sur Cloudinary et emails avec Resend. URL localisées avec hreflang et données structurées.",
+    challenges: [
+      "Formulaire de projet protégé : pot de miel, délai minimal, limitation de fréquence et pièces jointes vérifiées jusqu'à leur signature binaire",
+      "Permissions vérifiées côté serveur sur chaque page, action et route",
+      "Témoignages publiables uniquement avec l'accord écrit du client, horodaté",
+    ],
+    results: [
+      "Site public et Shadow CMS terminés, en français et en anglais",
+      "Toutes les animations désactivées quand l'utilisateur demande moins de mouvement",
+      "Mesure d'audience sans cookie, ou GA4 seulement après consentement",
+    ],
+    lessons:
+      "Pour un studio, le site est la première réalisation que voit un client : la direction artistique et la rigueur technique doivent s'y voir autant l'une que l'autre.",
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "PostgreSQL", "Zod", "Vercel"],
+    highlights: [
+      "Site bilingue avec URL et contenus traduits",
+      "CMS complet : projets, articles, prospects, SEO",
+      "Motion design soigné, respectueux de prefers-reduced-motion",
+    ],
+    image: "/og.jpg",
+    imageAlt: "Shadow Design — We Design. We Build. We Innovate.",
+  },
+  {
     slug: "aprosi-tickets",
     name: "APROSI Tickets",
     role: "Conception & développement full-stack",
@@ -507,7 +683,7 @@ export const education = [
 ];
 
 /** Chiffres clés (fournis par Elimane) : tous ses projets livrés ne sont pas présentés ici. */
-export const stats = { years: "6+", deliveredProjects: 14 };
+export const stats = { years: "6+", deliveredProjects: 19 };
 
 export const certifications = [
   {

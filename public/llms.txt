@@ -26,6 +26,11 @@ Full-stack Web, Mobile & Backend developer and Adobe-certified graphic designer 
 - [Orbits](https://www.elimaneba.dev/projects/orbitsx) : plateforme VTC complète pour le marché de New York, pensée et livrée de bout en bout.
 - [ChezVous](https://www.elimaneba.dev/projects/chezvous) : plateforme immobilière de confiance pour le Sénégal (web, mobile et back-office).
 - [Kasly](https://www.elimaneba.dev/projects/kasly) : logiciel de caisse (POS) pour boutique — encaissement, stock, ventes et rapports.
+- [SHADOW AI](https://www.elimaneba.dev/projects/shadow-ai) : plateforme de gestion de Shadow Design avec agents IA supervisés (19 modules).
+- [GALSEN SHEIN by Pathé](https://www.elimaneba.dev/projects/galsen-shein) : site vitrine et back-office d'un service de commande SHEIN à Dakar, conversion WhatsApp.
+- [E.B.M](https://www.elimaneba.dev/projects/ebm) : boutique en ligne et back-office multiservices (ventes, stocks, réparations, cargo).
+- [APROSI Billetterie](https://www.elimaneba.dev/projects/aprosi-billetterie) : billetterie numérique des navettes APROSI, application receveur hors-ligne et tableau de bord.
+- [Shadow Design](https://www.elimaneba.dev/projects/shadow-design) : site officiel bilingue du studio et Shadow CMS.
 - [APROSI Tickets](https://www.elimaneba.dev/projects/aprosi-tickets) : tickets-restaurant numériques par QR code, deux apps mobiles, back-office et API.
 - [Gestion des matériaux — APROSI](https://www.elimaneba.dev/projects/aprosi-materiaux) : plateforme métier interne sécurisée, en production.
 - [Mairie de Nioro du Rip](https://www.elimaneba.dev/projects/nioro-du-rip) : plateformes municipales, refonte institutionnelle d'une collectivité locale.
