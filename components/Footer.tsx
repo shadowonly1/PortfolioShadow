@@ -23,7 +23,7 @@ export function Footer({ lang }: { lang: Lang }) {
             <span className="text-foreground">{profile.name}</span>
             <span>{t.role}</span>
             {/* Lien croisé avec le studio : les deux sites se renforcent dans Google */}
-            <a href="https://shadow.elimaneba.dev" target="_blank" rel="noopener" className="link-underline w-fit pb-0.5 text-foreground">
+            <a href="https://design.elimaneba.dev" target="_blank" rel="noopener" className="link-underline w-fit pb-0.5 text-foreground">
               {t.studio} ↗
             </a>
           </div>

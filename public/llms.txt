@@ -1,6 +1,6 @@
 # Elimane Ba — Développeur Full-Stack (Dakar, Sénégal)
 
-> Elimane Ba (alias ShadowOnly) est développeur full-stack Web, Mobile & Backend et designer graphique certifié Adobe, basé à Dakar au Sénégal, avec plus de 6 ans d'expérience. Il conçoit et livre des produits de bout en bout — de l'architecture technique à la mise en production — avec Flutter, Laravel, Next.js, React, Node.js et PostgreSQL. Il travaille à l'APROSI (agence gouvernementale sénégalaise) et a fondé le studio Shadow Design (https://shadow.elimaneba.dev). Il est disponible pour des missions freelance.
+> Elimane Ba (alias ShadowOnly) est développeur full-stack Web, Mobile & Backend et designer graphique certifié Adobe, basé à Dakar au Sénégal, avec plus de 6 ans d'expérience. Il conçoit et livre des produits de bout en bout — de l'architecture technique à la mise en production — avec Flutter, Laravel, Next.js, React, Node.js et PostgreSQL. Il travaille à l'APROSI (agence gouvernementale sénégalaise) et a fondé le studio Shadow Design (https://design.elimaneba.dev). Il est disponible pour des missions freelance.
 
 Full-stack Web, Mobile & Backend developer and Adobe-certified graphic designer based in Dakar, Senegal. English version: https://www.elimaneba.dev/en
 
@@ -14,7 +14,8 @@ Full-stack Web, Mobile & Backend developer and Adobe-certified graphic designer 
 ## Profils officiels
 
 - Portfolio : https://www.elimaneba.dev
-- Studio Shadow Design : https://shadow.elimaneba.dev
+- Studio Shadow Design : https://design.elimaneba.dev
+- SHADOW AI : https://shadow.elimaneba.dev
 - GitHub : https://github.com/shadowonly1
 - LinkedIn : https://linkedin.com/in/elimane-ba
 - Behance : https://www.behance.net/petitba

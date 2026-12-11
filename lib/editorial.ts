@@ -94,7 +94,7 @@ export const projectCovers: Record<string, ProjectCover> = {
   "galsen-shein": { frame: "landscape", kind: "browser", images: ["/images/galsen-shein-1.jpg"] },
   ebm: { frame: "portrait", kind: "phones", images: ["/images/ebm-mobile-1.jpg", "/images/ebm-mobile-2.jpg"] },
   "aprosi-billetterie": { frame: "landscape", kind: "browser", images: ["/images/aprosi-billetterie-admin.jpg"] },
-  "shadow-design": { frame: "landscape", kind: "type", images: [] },
+  "shadow-design": { frame: "landscape", kind: "browser", images: ["/images/shadow-design-1.jpg"] },
   "aprosi-tickets": { frame: "portrait", kind: "phones", images: ["/images/aprosi-tickets-2.jpg", "/images/aprosi-tickets-3.jpg"] },
   "aprosi-materiaux": { frame: "landscape", kind: "browser", images: ["/images/aprosi (1).png"] },
   "aprosi-site-institutionnel": { frame: "landscape", kind: "browser", images: ["/images/aprosi-site-1.jpg"] },

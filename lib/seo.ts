@@ -23,7 +23,7 @@ export const sameAs = [
   profile.behance,
   "https://www.instagram.com/shadow_design1",
   "https://x.com/baelimaneba3",
-  "https://shadow.elimaneba.dev",
+  "https://design.elimaneba.dev",
 ];
 
 export function siteGraph(lang: Lang) {
@@ -94,7 +94,7 @@ export function siteGraph(lang: Lang) {
         "@type": "Organization",
         "@id": ids.shadow,
         name: "Shadow Design",
-        url: "https://shadow.elimaneba.dev",
+        url: "https://design.elimaneba.dev",
         slogan: "Born in the dark. Built to create.",
         founder: { "@id": ids.person },
         address: { "@type": "PostalAddress", addressLocality: "Dakar", addressCountry: "SN" },

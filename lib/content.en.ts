@@ -289,6 +289,7 @@ export const projectsEn: Record<string, ProjectText> = {
       "Testimonials publishable only with the client's written, timestamped consent",
     ],
     results: [
+      "Live at design.elimaneba.dev",
       "Public site and Shadow CMS complete, in French and English",
       "All animations turned off when the user asks for reduced motion",
       "Cookie-free analytics, or GA4 only after consent",
@@ -300,7 +301,8 @@ export const projectsEn: Record<string, ProjectText> = {
       "Full CMS: projects, articles, leads, SEO",
       "Polished motion design that respects prefers-reduced-motion",
     ],
-    imageAlt: "Shadow Design — We Design. We Build. We Innovate.",
+    imageAlt: "Shadow Design home page: \"Shadow Design. Branding · Print · UI/UX\"",
+    linkLabels: ["Visit the site"],
   },
   "aprosi-tickets": {
     role: "Full-stack design & development",

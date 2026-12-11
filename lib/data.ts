@@ -412,6 +412,7 @@ export const projects: Project[] = [
       "Témoignages publiables uniquement avec l'accord écrit du client, horodaté",
     ],
     results: [
+      "En ligne sur design.elimaneba.dev",
       "Site public et Shadow CMS terminés, en français et en anglais",
       "Toutes les animations désactivées quand l'utilisateur demande moins de mouvement",
       "Mesure d'audience sans cookie, ou GA4 seulement après consentement",
@@ -424,8 +425,17 @@ export const projects: Project[] = [
       "CMS complet : projets, articles, prospects, SEO",
       "Motion design soigné, respectueux de prefers-reduced-motion",
     ],
-    image: "/og.jpg",
-    imageAlt: "Shadow Design — We Design. We Build. We Innovate.",
+    image: "/images/shadow-design-1.jpg",
+    imageAlt: "Accueil du site Shadow Design : « Shadow Design. Branding · Print · UI/UX »",
+    images: [
+      "/images/shadow-design-1.jpg",
+      "/images/shadow-design-2.jpg",
+      "/images/shadow-design-3.jpg",
+      "/images/shadow-design-4.jpg",
+      "/images/shadow-design-5.jpg",
+    ],
+    deviceType: "browser",
+    links: [{ label: "Voir le site", href: "https://design.elimaneba.dev" }],
   },
   {
     slug: "aprosi-tickets",
