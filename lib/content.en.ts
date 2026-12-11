@@ -269,7 +269,7 @@ export const projectsEn: Record<string, ProjectText> = {
       "Cash closings with computed discrepancy",
       "Revenue by bus, route, conductor and payment method",
     ],
-    imageAlt: "APROSI Ticketing — shuttle ticket sales and revenue tracking",
+    imageAlt: "Presentation of the APROSI shuttle digital ticketing system",
   },
   "shadow-design": {
     name: "Shadow Design — website & Shadow CMS",

@@ -376,8 +376,15 @@ export const projects: Project[] = [
       "Clôtures de caisse avec écart calculé",
       "Recettes par bus, trajet, receveur et mode de paiement",
     ],
-    image: "/og.jpg",
-    imageAlt: "APROSI Billetterie — vente de tickets des navettes et suivi des recettes",
+    image: "/images/aprosi-billetterie-1.jpg",
+    imageAlt: "Présentation du système numérique de billetterie des navettes APROSI",
+    images: [
+      "/images/aprosi-billetterie-1.jpg",
+      "/images/aprosi-billetterie-2.jpg",
+      "/images/aprosi-billetterie-3.jpg",
+      "/images/aprosi-billetterie-4.jpg",
+    ],
+    deviceType: "browser",
   },
   {
     slug: "shadow-design",
