@@ -93,7 +93,7 @@ export const projectCovers: Record<string, ProjectCover> = {
   "shadow-ai": { frame: "landscape", kind: "browser", images: ["/images/shadow-ai-dashboard.jpg"] },
   "galsen-shein": { frame: "landscape", kind: "browser", images: ["/images/galsen-shein-1.jpg"] },
   ebm: { frame: "portrait", kind: "type", images: [] },
-  "aprosi-billetterie": { frame: "landscape", kind: "browser", images: ["/images/aprosi-billetterie-1.jpg"] },
+  "aprosi-billetterie": { frame: "landscape", kind: "browser", images: ["/images/aprosi-billetterie-admin.jpg"] },
   "shadow-design": { frame: "landscape", kind: "type", images: [] },
   "aprosi-tickets": { frame: "portrait", kind: "phones", images: ["/images/aprosi-tickets-2.jpg", "/images/aprosi-tickets-3.jpg"] },
   "aprosi-materiaux": { frame: "landscape", kind: "browser", images: ["/images/aprosi (1).png"] },

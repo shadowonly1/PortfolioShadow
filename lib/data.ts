@@ -378,7 +378,10 @@ export const projects: Project[] = [
     ],
     image: "/images/aprosi-billetterie-1.jpg",
     imageAlt: "Présentation du système numérique de billetterie des navettes APROSI",
+    screens: ["/images/aprosi-billetterie-mobile.jpg"],
+    screenAspect: "330 / 756",
     images: [
+      "/images/aprosi-billetterie-admin.jpg",
       "/images/aprosi-billetterie-1.jpg",
       "/images/aprosi-billetterie-2.jpg",
       "/images/aprosi-billetterie-3.jpg",
