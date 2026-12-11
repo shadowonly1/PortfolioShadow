@@ -22,6 +22,10 @@ export function Footer({ lang }: { lang: Lang }) {
           <div className="flex flex-col gap-1">
             <span className="text-foreground">{profile.name}</span>
             <span>{t.role}</span>
+            {/* Lien croisé avec le studio : les deux sites se renforcent dans Google */}
+            <a href="https://shadow.elimaneba.dev" target="_blank" rel="noopener" className="link-underline w-fit pb-0.5 text-foreground">
+              {t.studio} ↗
+            </a>
           </div>
           <div className="flex flex-col gap-1">
             <span className="text-foreground">{location}</span>

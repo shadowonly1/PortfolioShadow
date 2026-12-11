@@ -118,7 +118,7 @@ const fr = {
     errSend: "Une erreur est survenue. Réessaie ou écris directement par email.",
     honey: "Ne pas remplir",
   },
-  footer: { role: "Développeur Full-Stack", top: "Haut de page ↑" },
+  footer: { role: "Développeur Full-Stack", top: "Haut de page ↑", studio: "Fondateur de Shadow Design" },
   project: {
     back: "← Projets",
     caseStudy: "Étude de cas",
@@ -288,7 +288,7 @@ const en: Dictionary = {
     errSend: "Something went wrong. Please try again or email me directly.",
     honey: "Do not fill",
   },
-  footer: { role: "Full-Stack Developer", top: "Back to top ↑" },
+  footer: { role: "Full-Stack Developer", top: "Back to top ↑", studio: "Founder of Shadow Design" },
   project: {
     back: "← Work",
     caseStudy: "Case study",
