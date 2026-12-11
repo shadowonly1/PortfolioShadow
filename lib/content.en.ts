@@ -158,7 +158,7 @@ export const projectsEn: Record<string, ProjectText> = {
     problem:
       "Running a studio means juggling clients, projects, quotes, invoices, documents, calendar and social media, scattered across tools that don't talk to each other. Adding AI on top only makes sense if it stays under control: no sensitive action without human approval, no data leaving without permission.",
     solution:
-      "A 19-module platform: daily dashboard (briefing, priorities, agenda), AI assistant with saved conversations, AI agents whose sensitive actions go through an approval flow, CRM and leads, projects and tasks, quotes and invoices, searchable documents cited by the AI, automations, notifications, reports, finances, a personal space (goals, habits, journal, decisions) and GitHub, Google and WhatsApp integrations. A mobile app accompanies the web version.",
+      "A 19-module platform: daily dashboard (briefing, priorities, agenda), AI assistant with saved conversations, AI agents whose sensitive actions go through an approval flow, CRM and leads, projects and tasks, quotes and invoices, searchable documents cited by the AI, automations, notifications, reports, finances, a personal space (goals, habits, journal, decisions) and GitHub, Google and WhatsApp integrations. SHADOW also drafts Facebook and Instagram posts, scheduled once approved, and can be driven by voice in French or Wolof. A mobile app accompanies the web version.",
     architecture:
       "Modular Laravel 13 API (PHP 8.4) consumed by a Next.js 16 / React 19 frontend (Tailwind CSS 4, Radix UI, Framer Motion, next-intl). PostgreSQL 17 with pgvector for semantic search, Redis for queues and cache, S3 storage (SeaweedFS) under Docker Compose. Swappable AI provider (simulated by default, OpenAI or Gemini); session-cookie authentication, with permissions enforced only by the API.",
     challenges: [
@@ -177,8 +177,9 @@ export const projectsEn: Record<string, ProjectText> = {
       "Supervised AI agents: nothing sensitive without approval",
       "19 modules, from client relations to invoices",
       "Semantic document search with pgvector",
+      "Voice conversation in French and Wolof",
     ],
-    imageAlt: "SHADOW AI dashboard: today's briefing, priorities and indicators",
+    imageAlt: "SHADOW AI dashboard: today's briefing, projects, tasks and documents",
     linkLabels: ["Open the app"],
   },
   "galsen-shein": {
@@ -240,7 +241,7 @@ export const projectsEn: Record<string, ProjectText> = {
       "Repairs and cargo tracked alongside sales",
       "Reports exportable to Excel and PDF",
     ],
-    imageAlt: "E.B.M mobile home page: electronics, repairs, nutrition and cargo",
+    imageAlt: "E.B.M store home page: \"Technology, fitness and your shipments, in one place\"",
     linkLabels: ["Visit the site"],
   },
   "aprosi-billetterie": {

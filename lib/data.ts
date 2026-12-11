@@ -240,7 +240,7 @@ export const projects: Project[] = [
     problem:
       "Piloter un studio, c'est jongler entre clients, projets, devis, factures, documents, agenda et réseaux sociaux, éparpillés dans des outils qui ne se parlent pas. Ajouter de l'IA par-dessus n'a de sens que si elle reste sous contrôle : aucune action sensible sans validation humaine, aucune donnée qui sort sans autorisation.",
     solution:
-      "Une plateforme de 19 modules : tableau de bord quotidien (briefing, priorités, agenda), assistant IA avec conversations persistées, agents IA dont les actions sensibles passent par un circuit d'approbation, CRM et prospects, projets et tâches, devis et factures, documents recherchables et cités par l'IA, automatisations, notifications, rapports, finances, espace personnel (objectifs, habitudes, journal, décisions) et intégrations GitHub, Google et WhatsApp. Une application mobile accompagne la version web.",
+      "Une plateforme de 19 modules : tableau de bord quotidien (briefing, priorités, agenda), assistant IA avec conversations persistées, agents IA dont les actions sensibles passent par un circuit d'approbation, CRM et prospects, projets et tâches, devis et factures, documents recherchables et cités par l'IA, automatisations, notifications, rapports, finances, espace personnel (objectifs, habitudes, journal, décisions) et intégrations GitHub, Google et WhatsApp. SHADOW rédige aussi les publications Facebook et Instagram, programmées après approbation, et se pilote à la voix en français ou en wolof. Une application mobile accompagne la version web.",
     architecture:
       "API Laravel 13 (PHP 8.4) découpée en modules, consommée par un frontend Next.js 16 / React 19 (Tailwind CSS 4, Radix UI, Framer Motion, next-intl). PostgreSQL 17 avec pgvector pour la recherche sémantique, Redis pour les files et le cache, stockage S3 (SeaweedFS) en Docker Compose. Fournisseur IA interchangeable (simulé par défaut, OpenAI ou Gemini) ; authentification par cookie de session, droits contrôlés uniquement côté API.",
     challenges: [
@@ -260,13 +260,16 @@ export const projects: Project[] = [
       "Agents IA supervisés : rien de sensible sans approbation",
       "19 modules, de la relation client aux factures",
       "Recherche sémantique dans les documents avec pgvector",
+      "Conversation vocale en français et en wolof",
     ],
-    image: "/images/shadow-ai-dashboard.jpg",
-    imageAlt: "Tableau de bord de SHADOW AI : briefing du jour, priorités et indicateurs",
+    image: "/images/shadow-ai-live-1.jpg",
+    imageAlt: "Tableau de bord de SHADOW AI : briefing du jour, projets, tâches et documents",
     images: [
-      "/images/shadow-ai-dashboard.jpg",
-      "/images/shadow-ai-assistant.jpg",
-      "/images/shadow-ai-connexion.jpg",
+      "/images/shadow-ai-live-1.jpg",
+      "/images/shadow-ai-live-2.jpg",
+      "/images/shadow-ai-live-3.jpg",
+      "/images/shadow-ai-live-4.jpg",
+      "/images/shadow-ai-live-5.jpg",
       "/images/shadow-ai-mobile.jpg",
     ],
     deviceType: "browser",
@@ -344,11 +347,18 @@ export const projects: Project[] = [
       "Réparations et cargo suivis à côté des ventes",
       "Rapports exportables en Excel et PDF",
     ],
-    image: "/images/ebm-mobile-1.jpg",
-    imageAlt: "Accueil mobile de la boutique E.B.M : électronique, réparation, nutrition et cargo",
+    image: "/images/ebm-desktop-1.jpg",
+    imageAlt: "Accueil de la boutique E.B.M : « La technologie, la forme et vos envois, au même endroit »",
+    images: [
+      "/images/ebm-desktop-1.jpg",
+      "/images/ebm-desktop-2.jpg",
+      "/images/ebm-desktop-3.jpg",
+      "/images/ebm-desktop-4.jpg",
+      "/images/ebm-desktop-5.jpg",
+    ],
     screens: ["/images/ebm-mobile-1.jpg", "/images/ebm-mobile-2.jpg"],
     screenAspect: "498 / 1018",
-    deviceType: "phone",
+    deviceType: "browser",
     links: [{ label: "Voir le site", href: "https://ebm.sn" }],
   },
   {
