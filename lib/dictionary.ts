@@ -10,7 +10,7 @@ const fr = {
     siteName: "Elimane Ba — Portfolio",
   },
   skip: "Aller au contenu principal",
-  nav: { work: "Projets", about: "À propos", experience: "Parcours", contact: "Contact" },
+  nav: { work: "Projets", about: "À propos", experience: "Parcours", articles: "Articles", contact: "Contact" },
   header: {
     role: "Développeur",
     menu: "Menu",
@@ -119,6 +119,23 @@ const fr = {
     honey: "Ne pas remplir",
   },
   footer: { role: "Développeur Full-Stack", top: "Haut de page ↑", studio: "Fondateur de Shadow Design" },
+  articles: {
+    label: "Articles",
+    title: "Études de cas techniques",
+    intro:
+      "Comment je résous les problèmes concrets de mes projets : hors-ligne, paiements, sécurité, performance. Le code et les choix, expliqués simplement.",
+    metaTitle: "Articles — études de cas techniques",
+    metaDescription:
+      "Études de cas techniques d'Elimane Ba, développeur full-stack à Dakar : Flutter hors-ligne, Laravel, Next.js, PostgreSQL et les choix derrière chaque projet.",
+    back: "← Articles",
+    read: "Lire l'article →",
+    minutes: (n: number) => `${n} min de lecture`,
+    project: "Projet",
+    seeProject: "Voir le projet →",
+    caseStudy: "Lire l'étude de cas technique →",
+    more: "Autres articles",
+    by: "Par Elimane Ba",
+  },
   project: {
     back: "← Projets",
     caseStudy: "Étude de cas",
@@ -180,7 +197,7 @@ const en: Dictionary = {
     siteName: "Elimane Ba — Portfolio",
   },
   skip: "Skip to main content",
-  nav: { work: "Work", about: "About", experience: "Experience", contact: "Contact" },
+  nav: { work: "Work", about: "About", experience: "Experience", articles: "Articles", contact: "Contact" },
   header: {
     role: "Developer",
     menu: "Menu",
@@ -289,6 +306,23 @@ const en: Dictionary = {
     honey: "Do not fill",
   },
   footer: { role: "Full-Stack Developer", top: "Back to top ↑", studio: "Founder of Shadow Design" },
+  articles: {
+    label: "Articles",
+    title: "Technical case studies",
+    intro:
+      "How I solve the concrete problems in my projects: offline, payments, security, performance. The code and the decisions, explained plainly.",
+    metaTitle: "Articles — technical case studies",
+    metaDescription:
+      "Technical case studies by Elimane Ba, full-stack developer in Dakar: offline Flutter, Laravel, Next.js, PostgreSQL and the decisions behind each project.",
+    back: "← Articles",
+    read: "Read the article →",
+    minutes: (n: number) => `${n} min read`,
+    project: "Project",
+    seeProject: "See the project →",
+    caseStudy: "Read the technical case study →",
+    more: "More articles",
+    by: "By Elimane Ba",
+  },
   project: {
     back: "← Work",
     caseStudy: "Case study",

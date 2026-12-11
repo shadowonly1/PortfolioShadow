@@ -12,7 +12,7 @@ import { EASE, Plus } from "./Reveal";
 import { LangSwitch } from "./LangSwitch";
 import { ThemeToggle } from "./ThemeToggle";
 
-const sectionIds = ["work", "about", "experience", "contact"] as const;
+const sectionIds = ["work", "about", "experience", "articles", "contact"] as const;
 
 /**
  * @param home true sur l'accueil (ancres locales), false sur les sous-pages.
@@ -49,7 +49,9 @@ export function Header({ lang, home = false }: { lang: Lang; home?: boolean }) {
     };
   }, [open]);
 
-  const href = (id: string) => (home ? `#${id}` : localePath(lang, `/#${id}`));
+  // « Articles » est une page à part ; les autres liens sont des ancres de l'accueil.
+  const href = (id: string) =>
+    id === "articles" ? localePath(lang, "/articles") : home ? `#${id}` : localePath(lang, `/#${id}`);
 
   return (
     <>

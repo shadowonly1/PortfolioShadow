@@ -8,6 +8,7 @@ import { Header } from "@/components/Header";
 import { ProjectGallery } from "@/components/ProjectGallery";
 import { ClipReveal, Hairline, Plus, Reveal, RevealText } from "@/components/Reveal";
 import { getContent } from "@/lib/content";
+import { articlesForProject } from "@/lib/articles";
 import { projects as allProjects } from "@/lib/data";
 import { getDictionary } from "@/lib/dictionary";
 import { projectCovers, projectDisciplines } from "@/lib/editorial";
@@ -89,6 +90,7 @@ export default function ProjectPage({ params }: { params: { lang: Lang; slug: st
   const title = shortNames[project.slug] ?? project.name;
   const facts = keyFacts[project.slug] ?? [];
   const outcome = project.results?.[0];
+  const caseStudies = articlesForProject(project.slug);
 
   let section = 0;
   const nextIndex = () => String(++section).padStart(2, "0");
@@ -121,6 +123,15 @@ export default function ProjectPage({ params }: { params: { lang: Lang; slug: st
               <Reveal immediate delay={0.4} className="mt-6 max-w-2xl">
                 <p className="text-xl font-medium text-foreground sm:text-2xl">{projectCategory[project.slug]}</p>
                 <p className="mt-4 text-lg leading-relaxed text-muted">{project.summary}</p>
+                {caseStudies.map((article) => (
+                  <Link
+                    key={article.slug}
+                    href={localePath(lang, `/articles/${article.slug}`)}
+                    className="link-underline mt-6 inline-block pb-0.5 font-mono text-label uppercase text-foreground"
+                  >
+                    {getDictionary(lang).articles.caseStudy}
+                  </Link>
+                ))}
               </Reveal>
               {(outcome || facts.length > 0) && (
                 <Reveal immediate delay={0.5} className="mt-10 grid gap-8 border-t pt-8 lg:grid-cols-12">

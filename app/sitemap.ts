@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { articles } from "@/lib/articles";
 import { projects } from "@/lib/data";
 import { localePath, locales } from "@/lib/i18n";
 import { siteUrl } from "@/lib/siteUrl";
@@ -11,6 +12,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       path: `/projects/${p.slug}`,
       changeFrequency: "yearly" as const,
       priority: p.featured ? 0.8 : 0.6,
+    })),
+    { path: "/articles", changeFrequency: "weekly" as const, priority: 0.7 },
+    ...articles.map((a) => ({
+      path: `/articles/${a.slug}`,
+      changeFrequency: "yearly" as const,
+      priority: 0.7,
     })),
   ];
 

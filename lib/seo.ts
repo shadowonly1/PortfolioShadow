@@ -1,4 +1,5 @@
 import { profile, type Project } from "@/lib/data";
+import type { Article } from "@/lib/articles";
 import { localePath, type Lang } from "@/lib/i18n";
 import { siteUrl } from "@/lib/siteUrl";
 
@@ -132,6 +133,44 @@ export function projectGraph(lang: Lang, project: Project) {
           { "@type": "ListItem", position: 1, name: "Elimane Ba", item: abs(lang) },
           { "@type": "ListItem", position: 2, name: en ? "Work" : "Projets", item: `${abs(lang)}#work` },
           { "@type": "ListItem", position: 3, name: project.name, item: url },
+        ],
+      },
+    ],
+  };
+}
+
+/** Une page article : l'article (BlogPosting), son auteur et son fil d'Ariane. */
+export function articleGraph(lang: Lang, article: Article) {
+  const path = `/articles/${article.slug}`;
+  const url = abs(lang, path);
+  const en = lang === "en";
+  const text = article[lang];
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "@id": `${url}#article`,
+        url,
+        headline: text.title,
+        description: text.description,
+        image: siteUrl + encodeURI(article.image),
+        datePublished: article.date,
+        dateModified: article.date,
+        inLanguage: en ? "en-US" : "fr-FR",
+        keywords: text.keywords.join(", "),
+        author: { "@id": ids.person },
+        publisher: { "@id": ids.person },
+        mainEntityOfPage: url,
+        isPartOf: { "@id": ids.website },
+        about: { "@id": `${abs(lang, `/projects/${article.projectSlug}`)}#work` },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Elimane Ba", item: abs(lang) },
+          { "@type": "ListItem", position: 2, name: "Articles", item: abs(lang, "/articles") },
+          { "@type": "ListItem", position: 3, name: text.title, item: url },
         ],
       },
     ],
