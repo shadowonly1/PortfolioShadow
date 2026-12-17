@@ -5,6 +5,7 @@ import { getDictionary } from "@/lib/dictionary";
 import type { Lang } from "@/lib/i18n";
 import { Container } from "./Container";
 import { Reveal, RevealText } from "./Reveal";
+import { LoopVideo } from "./LoopVideo";
 import { SwipeRow } from "./SwipeRow";
 
 const cvLinks = [
@@ -12,6 +13,7 @@ const cvLinks = [
   { lang: "en", href: "/cv/CV_Elimane_BA_EN.pdf", label: "CV — English ↓" },
 ];
 const practiceIcons = [Monitor, Smartphone, PenTool];
+const practiceVideos = ["web", "mobile", "design"];
 
 /**
  * À propos : une phrase-manifeste en trois temps, le profil à droite, puis les trois disciplines
@@ -37,16 +39,11 @@ export function About({ lang }: { lang: Lang }) {
           <span className="font-mono text-[0.65rem] text-muted">0{i + 1}</span>
           <Icon aria-hidden className="size-4 text-muted" strokeWidth={1.5} />
         </div>
-        <h3 className="mt-8 text-xl font-medium uppercase tracking-[-0.02em]">{p.title}</h3>
+        <div className="mt-4 aspect-[4/3] overflow-hidden rounded-xl bg-surface">
+          <LoopVideo src={`/videos/${practiceVideos[i]}.mp4`} poster={`/videos/${practiceVideos[i]}.jpg`} label={p.title} />
+        </div>
+        <h3 className="mt-5 text-xl font-medium uppercase tracking-[-0.02em]">{p.title}</h3>
         <p className="mt-1 text-sm leading-snug text-muted">{p.sub}</p>
-        <ul className="mt-6 border-t">
-          {p.points.map((point) => (
-            <li key={point} className="flex items-center gap-2.5 border-b py-2.5 text-sm">
-              <span aria-hidden className="size-1 rounded-full bg-muted" />
-              {point}
-            </li>
-          ))}
-        </ul>
         <Link href={p.href} className="group mt-auto flex items-center justify-between pt-6">
           <span className="font-mono text-[0.62rem] uppercase tracking-[0.22em] text-muted transition-colors group-hover:text-foreground">
             {p.cta}
@@ -80,7 +77,7 @@ export function About({ lang }: { lang: Lang }) {
 
         <div className="mt-12 grid gap-10 lg:mt-16 lg:grid-cols-12">
           <div className="flex flex-col gap-5 lg:col-span-5 lg:col-start-6">
-            {about.paragraphs.map((p, i) => (
+            {about.paragraphs.slice(0, 1).map((p, i) => (
               <Reveal key={i} delay={i * 0.08} as="p" className={i === 0 ? "text-[0.98rem] leading-relaxed text-foreground/90" : "text-[0.95rem] leading-relaxed text-muted"}>
                 {p}
               </Reveal>
