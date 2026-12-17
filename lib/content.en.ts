@@ -396,6 +396,7 @@ export const projectsEn: Record<string, ProjectText> = {
       "Built in HTML, CSS and JavaScript on Bootstrap, with dynamic PHP pages (company directory), AOS animations, Swiper carousels, a GLightbox gallery and a Botpress chat assistant, hosted on an Apache server.",
     results: [
       "Website in production at www.aprosi.sn",
+      "Complete visual and technical redesign in December 2026: menu grouped into 6 sections, duplicate pages merged",
       "About fifty pages covering the agency's offer, procedures and news",
       "Chat assistant available from every page",
     ],

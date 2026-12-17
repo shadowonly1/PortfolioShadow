@@ -569,6 +569,7 @@ export const projects: Project[] = [
       "Site en HTML, CSS et JavaScript sur Bootstrap, pages dynamiques en PHP (annuaire des entreprises), animations AOS, carrousels Swiper, galerie GLightbox et assistant conversationnel Botpress, hébergé sur serveur Apache.",
     results: [
       "Site en production sur www.aprosi.sn",
+      "Refonte graphique et technique complète en décembre 2026 : menu regroupé en 6 rubriques, pages en doublon fusionnées",
       "Une cinquantaine de pages couvrant l'offre, les démarches et l'actualité de l'agence",
       "Assistant conversationnel accessible depuis toutes les pages",
     ],
@@ -580,7 +581,7 @@ export const projects: Project[] = [
     ],
     image: "/images/aprosi-site-1.jpg",
     imageAlt: "Page d'accueil du site institutionnel de l'APROSI",
-    images: ["/images/aprosi-site-1.jpg", "/images/aprosi-site-2.jpg"],
+    images: ["/images/aprosi-site-1.jpg", "/images/aprosi-site-2.jpg", "/images/aprosi-site-3.jpg"],
     deviceType: "browser",
     links: [{ label: "Voir le site", href: "https://www.aprosi.sn" }],
   },
