@@ -8,6 +8,8 @@ const securityHeaders = [
   { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
 ];
 
+const CANONICAL_ORIGIN = "https://www.elimaneba.dev";
+
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
@@ -16,6 +18,21 @@ const nextConfig = {
   },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
+  },
+  async redirects() {
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "elimaneba.dev" }],
+        destination: `${CANONICAL_ORIGIN}/:path*`,
+        permanent: true,
+      },
+      { source: "/projects/scan-tickets", destination: "/projects/aprosi-tickets", permanent: true },
+      { source: "/en/projects/scan-tickets", destination: "/en/projects/aprosi-tickets", permanent: true },
+      { source: "/fr/projects/scan-tickets", destination: "/projects/aprosi-tickets", permanent: true },
+      { source: "/opengraph-image", destination: "/og.jpg", permanent: true },
+      { source: "/opengraph-image/:path*", destination: "/og.jpg", permanent: true },
+    ];
   },
 };
 
