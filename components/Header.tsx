@@ -99,12 +99,10 @@ export function Header({ lang, home = false }: { lang: Lang; home?: boolean }) {
             <Link
               href={home ? "#top" : localePath(lang, "/")}
               onClick={() => setOpen(false)}
-              aria-label={profile.name}
-              className="flex h-8 items-center gap-2 rounded-lg bg-[#f2f2f0] px-2 font-display text-[0.8rem] font-semibold tracking-tight text-[#0a0a0a]"
+              className="flex h-8 items-center px-2 font-mono text-[0.62rem] uppercase tracking-[0.18em] text-white/80 md:hidden"
             >
-              EB
+              {profile.name}
             </Link>
-            <span className="px-2 font-mono text-[0.62rem] uppercase tracking-[0.18em] text-white/80 md:hidden">{profile.name}</span>
             <ul className="hidden items-center gap-1 md:flex">
               {links.map((link) => {
                 const Icon = icons[link.id];
