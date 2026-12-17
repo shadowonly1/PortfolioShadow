@@ -26,12 +26,12 @@ export function Expertise({ lang }: { lang: Lang }) {
 
         <div className="mt-16 grid gap-8 sm:mt-24 lg:grid-cols-4 lg:gap-0">
           <p className="kicker pt-1">{t.how}</p>
-          <ol className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:col-span-3 lg:grid-cols-3">
+          <ol className="grid grid-cols-2 gap-x-6 gap-y-8 sm:gap-x-8 sm:gap-y-10 lg:col-span-3 lg:grid-cols-3">
             {processSteps.map((step, i) => (
               <Reveal as="li" key={step.step} delay={(i % 3) * 0.06} className="lg:pr-8">
                 <span className="font-mono text-[0.65rem] text-muted">{step.step}</span>
                 <h3 className="mt-2 text-lg font-medium text-foreground">{step.title}</h3>
-                <p className="mt-2 text-[0.92rem] leading-relaxed text-muted">{step.description}</p>
+                <p className="mt-1 text-[0.92rem] text-muted">{step.subtitle}</p>
               </Reveal>
             ))}
           </ol>
@@ -44,7 +44,6 @@ export function Expertise({ lang }: { lang: Lang }) {
               <Reveal as="li" key={service.title} delay={(i % 3) * 0.06} className="lg:pr-8">
                 <span className="font-mono text-[0.62rem] uppercase tracking-[0.2em] text-muted">{service.stack.slice(0, 2).join(" · ")}</span>
                 <h3 className="mt-2 text-[1.65rem] font-light leading-tight tracking-[-0.03em] text-foreground">{service.title}</h3>
-                <p className="mt-2 text-[0.92rem] leading-relaxed text-muted">{service.description}</p>
               </Reveal>
             ))}
           </ul>
