@@ -11,19 +11,19 @@ export function Experience({ lang }: { lang: Lang }) {
   const training = [...education, ...certifications];
 
   return (
-    <section id="experience" className="section">
+    <section id="experience" data-theme="paper" className="section grid-lines">
       <Container>
-        <SectionIntro size="md" index="04" label={t.label} title={t.title} />
+        <SectionIntro size="md" index="04" label={t.label} title={t.title} meta={`${String(experiences.length + earlierExperiences.length).padStart(2, "0")} ${lang === "fr" ? "postes" : "roles"} · ${String(training.length).padStart(2, "0")} ${lang === "fr" ? "diplômes" : "credentials"}`} />
 
         <ol className="mt-14 border-t sm:mt-20">
           {experiences.map((exp) => (
             <li key={exp.company} className="grid gap-3 border-b py-8 lg:grid-cols-12 lg:gap-8 lg:py-10">
-              <p className="text-sm text-muted lg:col-span-3">
+              <p className="font-mono text-[0.68rem] uppercase tracking-[0.16em] text-muted lg:col-span-3">
                 {exp.period}
                 {exp.current && <span className="ml-2 inline-block h-1.5 w-1.5 rounded-full bg-accent align-middle" aria-hidden />}
               </p>
               <div className="lg:col-span-9">
-                <h3 className="text-2xl font-semibold text-foreground">{exp.company}</h3>
+                <h3 className="text-[clamp(1.6rem,2.6vw,2.2rem)] font-light tracking-[-0.035em] text-foreground">{exp.company}</h3>
                 <p className="mt-1 text-base text-foreground/80">{exp.role}</p>
                 <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted">{exp.description}</p>
               </div>
@@ -33,7 +33,7 @@ export function Experience({ lang }: { lang: Lang }) {
 
         <div className="mt-12 grid gap-10 lg:grid-cols-2 lg:gap-16">
           <div>
-            <h3 className="label text-foreground">{t.earlier}</h3>
+            <h3 className="kicker text-foreground">{t.earlier}</h3>
             <ul className="mt-4 border-t">
               {earlierExperiences.map((e) => (
                 <li key={e.company} className="flex items-baseline justify-between gap-4 border-b py-3">
@@ -47,7 +47,7 @@ export function Experience({ lang }: { lang: Lang }) {
             </ul>
           </div>
           <div id="certifications">
-            <h3 className="label text-foreground">{t.training}</h3>
+            <h3 className="kicker text-foreground">{t.training}</h3>
             <ul className="mt-4 border-t">
               {training.map((e) => (
                 <li key={e.name} className="border-b py-3">

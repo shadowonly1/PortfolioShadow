@@ -19,7 +19,7 @@ export function ShowMore({ children, limit, moreLabel }: { children: ReactNode; 
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="mt-6 flex w-full items-center justify-center gap-2 rounded-full border border-line/20 py-4 text-sm font-medium text-foreground transition-colors active:bg-surface sm:hidden"
+          className="mt-6 flex w-full items-center justify-center gap-2 rounded-full border border-line/20 py-4 font-mono text-[0.68rem] uppercase tracking-[0.18em] text-foreground transition-colors active:bg-surface sm:hidden"
         >
           {moreLabel.replace("{n}", String(hidden))}
           <span aria-hidden>+</span>

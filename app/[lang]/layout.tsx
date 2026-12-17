@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Analytics } from "@vercel/analytics/next";
-import { Poppins } from "next/font/google";
+import { Inter, JetBrains_Mono, Poppins } from "next/font/google";
 import { ConsoleEasterEgg } from "@/components/ConsoleEasterEgg";
 import { CustomCursor } from "@/components/CustomCursor";
 import SmoothScrollProvider from "@/components/SmoothScrollProvider";
@@ -11,11 +11,24 @@ import { siteGraph } from "@/lib/seo";
 import { siteUrl } from "@/lib/siteUrl";
 import "../globals.css";
 
+// Poppins reste celle du hero ; Inter et JetBrains Mono habillent le reste du site.
 const poppins = Poppins({
   subsets: ["latin", "latin-ext"],
-  variable: "--font-sans",
+  variable: "--font-poppins",
   display: "swap",
   weight: ["400", "500", "600", "700"],
+});
+const inter = Inter({
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-inter",
+  display: "swap",
+  weight: ["300", "400", "500", "600"],
+});
+const mono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-jb",
+  display: "swap",
+  weight: ["400", "500"],
 });
 
 // Seules les langues connues existent ; toute autre valeur donne une 404.
@@ -105,8 +118,6 @@ export function generateMetadata({ params }: { params: { lang: string } }): Meta
   };
 }
 
-const themeScript = `try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`;
-
 export default function RootLayout({
   children,
   params,
@@ -122,12 +133,8 @@ export default function RootLayout({
       lang={lang}
       data-theme="light"
       suppressHydrationWarning
-      className={poppins.variable}
+      className={`${poppins.variable} ${inter.variable} ${mono.variable}`}
     >
-      <head>
-        {/* Applique le thème mémorisé avant l'affichage (évite un flash de couleur). */}
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-      </head>
       <body className="min-h-screen">
         <script
           type="application/ld+json"

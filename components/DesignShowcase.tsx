@@ -10,7 +10,7 @@ import { getDictionary } from "@/lib/dictionary";
 import type { Lang } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { Container } from "./Container";
-import { EASE, Hairline, Plus, Reveal } from "./Reveal";
+import { EASE, Reveal } from "./Reveal";
 
 // Les PNG détourés sont des logos : présentés sur fond, sans recadrage.
 const isLogo = (src: string) => src.toLowerCase().endsWith(".png");
@@ -129,21 +129,20 @@ export function DesignShowcase({ lang }: { lang: Lang }) {
   };
 
   return (
-    <section id="design" className="section overflow-hidden">
+    <section id="design" data-theme="paper" className="section grid-lines overflow-hidden">
       <Container>
-        <div className="flex items-center gap-4">
-          <span className="label whitespace-nowrap">
-            <span className="text-foreground">05</span> / {t.label}
+        <div className="flex items-baseline justify-between gap-4">
+          <span className="kicker whitespace-nowrap">
+            <span className="text-foreground">05</span> — {t.label}
           </span>
-          <Hairline className="flex-1" />
-          <Plus />
+          <span className="kicker hidden sm:block">{t.pieces(n)}</span>
         </div>
 
         <div className="mt-10 grid gap-10 sm:mt-14 lg:grid-cols-12 lg:gap-8">
           {/* Titre, texte et catégories */}
           <div className="flex min-w-0 flex-col lg:col-span-4">
             <Reveal>
-              <h2 className="text-[clamp(2.6rem,6vw,4.6rem)] font-semibold uppercase leading-[0.92] tracking-[-0.045em] text-foreground">
+              <h2 className="text-[clamp(2.6rem,6vw,4.6rem)] font-medium uppercase leading-[0.92] tracking-[-0.055em] text-foreground">
                 {t.title[0]}
                 <br />
                 <span className="whitespace-nowrap pl-[0.5em]">

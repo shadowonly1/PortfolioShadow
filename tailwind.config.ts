@@ -31,11 +31,11 @@ const config: Config = {
         DEFAULT: "rgb(var(--line) / 0.10)",
       },
       fontFamily: {
-        // Une seule police sur tout le site : Poppins.
+        // Inter pour le site, JetBrains Mono pour les libellés (le hero garde Poppins, voir globals.css).
         display: ["var(--font-sans)", "system-ui", "sans-serif"],
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],
         serif: ["var(--font-sans)", "system-ui", "sans-serif"],
-        mono: ["var(--font-sans)", "system-ui", "sans-serif"],
+        mono: ["var(--font-mono)", "ui-monospace", "monospace"],
       },
       fontSize: {
         // Échelle display : fluide entre mobile et 1920px.
@@ -55,8 +55,13 @@ const config: Config = {
       animation: {
         blink: "blink 1s step-end infinite",
         "pulse-glow": "pulse-glow 3s ease-in-out infinite",
+        marquee: "marquee var(--marquee-duration, 40s) linear infinite",
       },
       keyframes: {
+        marquee: {
+          from: { transform: "translateX(0)" },
+          to: { transform: "translateX(-50%)" },
+        },
         blink: {
           "0%, 100%": { opacity: "1" },
           "50%": { opacity: "0" },

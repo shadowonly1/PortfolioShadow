@@ -7,7 +7,6 @@ import { getDictionary } from "@/lib/dictionary";
 import type { Lang } from "@/lib/i18n";
 import { useReducedMotion } from "@/lib/useReducedMotion";
 import { Container } from "./Container";
-import { Plus } from "./Reveal";
 
 /**
  * Statement typographique : chaque mot s'allume au fil du scroll,
@@ -25,15 +24,15 @@ export function Statement({ lang }: { lang: Lang }) {
   const full = `${statement.first.join(" ")} ${statement.second.join(" ")}`;
 
   return (
-    <section aria-label={t.label} className="relative overflow-hidden border-t py-20 sm:py-28">
+    <section aria-label={t.label} data-theme="ink" className="grid-lines relative overflow-hidden bg-background py-24 text-foreground sm:py-32">
       <Container>
-        <div className="flex items-center justify-between font-mono text-label uppercase text-muted">
-          <span>{t.label}</span>
-          <Plus />
+        <div className="flex items-center justify-between">
+          <span className="kicker">{t.label}</span>
+          <span className="kicker">Dakar · 14.69°N</span>
         </div>
         <div ref={ref} className="mt-8 sm:mt-10">
           <p className="sr-only">{full}</p>
-          <p aria-hidden className="display text-[clamp(1.875rem,4.5vw,4.5rem)] leading-[1.12] tracking-[-0.025em]">
+          <p aria-hidden className="font-display text-[clamp(2rem,5vw,4.8rem)] font-light leading-[1.06] tracking-[-0.045em]">
             {lines.map((line, li) => (
               <span key={li} className={li === statement.first.length ? "mt-[0.35em] block" : "block"}>
                 {line.split(" ").map((word, wi) => {
@@ -53,7 +52,7 @@ export function Statement({ lang }: { lang: Lang }) {
             ))}
           </p>
         </div>
-        <p className="mt-8 font-mono text-label uppercase text-muted">— Elimane Ba, Dakar</p>
+        <p className="kicker mt-10">— Elimane Ba, Dakar</p>
       </Container>
     </section>
   );
@@ -80,7 +79,7 @@ function Word({
   return (
     <motion.span
       style={still ? undefined : { opacity }}
-      className={`mr-[0.22em] inline-block ${accent ? "text-accent-soft" : "text-foreground"}`}
+      className={`mr-[0.22em] inline-block ${accent ? "text-muted" : "text-foreground"}`}
     >
       {word}
     </motion.span>

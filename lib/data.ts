@@ -722,7 +722,6 @@ export type DesignWork = { src: string; alt: string };
 
 export const designWorks: DesignWork[] = [
   // Les 9 premières sont affichées d'emblée : visuels pleine image, cohérents entre eux.
-  { src: "/images/logo/DESIGN SHADOWONLY.jpg", alt: "Identité visuelle ShadowOnly" },
   { src: "/images/logo/3f1cd391042f41bb0f95600a57bcd616.jpg", alt: "Identité visuelle — papeterie et packaging" },
   { src: "/images/logo/ramadan design.jpg", alt: "Visuel de communication — Ramadan" },
   { src: "/images/logo/d002469b093c36baae1db36c29de46fd.jpg", alt: "Identité visuelle — déclinaisons de marque" },
