@@ -8,6 +8,7 @@ import { Experience } from "@/components/Experience";
 import { Expertise } from "@/components/Expertise";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { TechBand } from "@/components/TechBand";
 import { Hero } from "@/components/Hero";
 import { SelectedWork } from "@/components/SelectedWork";
 import { Showreel } from "@/components/Showreel";
@@ -23,8 +24,9 @@ export default function Home({ params }: { params: { lang: Lang } }) {
       <Header lang={lang} home />
       <main id="main-content">
         <Hero lang={lang} />
+      <TechBand lang={lang} />
         {/* Le reste de la page glisse sur le hero comme une feuille aux coins arrondis. */}
-        <div data-theme="ink" className="relative z-10 -mt-10 overflow-hidden rounded-t-[2rem] bg-background sm:-mt-12 sm:rounded-t-[2.5rem]">
+        <div data-theme="ink" className="relative z-10 overflow-hidden bg-background">
           <About lang={lang} />
           <Showreel lang={lang} />
           <SelectedWork lang={lang} />
