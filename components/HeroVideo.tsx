@@ -6,7 +6,7 @@ import { useReducedMotion } from "@/lib/useReducedMotion";
 import { EASE } from "./Reveal";
 
 const VIDEO_SRC = "/images/hero.mp4";
-// Même résolution, compression plus forte (1,3 Mo au lieu de 2,4 Mo) pour la 4G.
+// Version 720 px plus légère (1 Mo) pour la 4G.
 const VIDEO_MOBILE_SRC = "/images/hero-mobile.mp4";
 // Première image de la vidéo elle-même : affichée tant que la lecture n'a pas démarré
 // (Safari en économie d'énergie bloque la lecture automatique jusqu'au premier geste).
