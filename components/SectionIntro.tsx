@@ -31,7 +31,7 @@ export function SectionIntro({
     <div className={cn("relative", className)}>
       <div className="flex items-baseline justify-between gap-6">
         <span className="kicker whitespace-nowrap">
-          <span className="text-foreground">{index}</span> — {label}
+          <span className="text-accent-soft">{index}</span> — {label}
         </span>
         {meta && <span className="kicker hidden text-right sm:block">{meta}</span>}
       </div>
@@ -39,7 +39,7 @@ export function SectionIntro({
       <div className="mt-10 grid gap-8 sm:mt-14 lg:grid-cols-12 lg:items-end">
         <RevealText
           lines={title.map((line, i) => (
-            <span key={i} className={i % 2 === 1 ? "text-muted" : undefined}>
+            <span key={i} className={i % 2 === 1 ? "text-accent-soft" : undefined}>
               {line}
             </span>
           ))}

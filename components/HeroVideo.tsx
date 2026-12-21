@@ -85,18 +85,16 @@ export function HeroVideo() {
 
   return (
     <div aria-hidden className="absolute inset-0 overflow-hidden bg-background">
-      {/* Cadre aux proportions exactes du film : sur un écran plus large, il reste centré et ses bords sont fondus dans le fond. */}
-      <div className="relative mx-auto h-full w-full landscape:max-w-[177.78svh] portrait:max-w-[56.25svh] [mask-image:linear-gradient(to_right,transparent,#000_4%,#000_96%,transparent)]">
       {/* eslint-disable @next/next/no-img-element */}
-      <img src="/videos/hero-landscape.jpg" alt="" fetchPriority="high" decoding="async" className="absolute inset-0 hidden h-full w-full object-contain landscape:block" />
-      <img src="/videos/hero-portrait.jpg" alt="" fetchPriority="high" decoding="async" className="absolute inset-0 hidden h-full w-full object-contain portrait:block" />
+      <img src="/videos/hero-landscape.jpg" alt="" fetchPriority="high" decoding="async" className="absolute inset-0 hidden h-full w-full object-cover object-[50%_80%] landscape:block" />
+      <img src="/videos/hero-portrait.jpg" alt="" fetchPriority="high" decoding="async" className="absolute inset-0 hidden h-full w-full object-cover object-[50%_60%] portrait:block" />
       {/* eslint-enable @next/next/no-img-element */}
       {!prefersReduced && variant && (
         <video
           key={variant}
           ref={videoRef}
           src={SRC[variant]}
-          className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-700 ${playing ? "opacity-100" : "opacity-0"}`}
+          className={`absolute inset-0 h-full w-full object-cover transition-opacity ${variant !== "portrait" ? "object-[50%_80%]" : "object-[50%_60%]"} duration-700 ${playing ? "opacity-100" : "opacity-0"}`}
           autoPlay
           muted
           loop
@@ -107,7 +105,6 @@ export function HeroVideo() {
           onPlaying={() => setPlaying(true)}
         />
       )}
-      </div>
     </div>
   );
 }

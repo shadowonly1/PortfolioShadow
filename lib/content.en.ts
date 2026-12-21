@@ -11,7 +11,7 @@ export const profileEn = {
 
 export const aboutEn = {
   paragraphs: [
-    "A Web, Mobile & Backend developer for more than 6 years, I work across the whole chain — from technical architecture to production. My main playground: Flutter, Laravel and the JavaScript/TypeScript ecosystem.",
+    "Web, Mobile & Backend developer for 6+ years: from architecture to production, with Flutter, Laravel and Next.js.",
     "Today at APROSI, a Senegalese government agency, I don't just ship code: I also lead the agency's visual communication and branding from end to end. A rare dual skill set, backed by an Adobe certification in graphic design — the kind of detail that shows in the execution, not just in the pitch.",
   ],
 };
@@ -34,13 +34,13 @@ export const experiencesEn: Record<string, { role: string; period: string; descr
     role: "Full-Stack Developer & Graphic Designer",
     period: "November 2022 — Present",
     description:
-      "Leads the agency's visual communication and branding. Designs and deploys business web platforms (materials management: Next.js, Express, PostgreSQL, Redis, JWT/RBAC). Builds the institutional website and a WordPress ERP platform. Manages network, servers and security.",
+      "Agency branding, business web platforms (Next.js, PostgreSQL), institutional site, network and security.",
   },
   "Yulcom Technologie": {
     role: "Developer Intern (Canada, remote)",
     period: "May — August 2023",
     description:
-      "Modified the Openclinic GA medical application in Java. Wrote technical and financial proposals for tenders.",
+      "Extended the Openclinic GA medical app (Java) and wrote tender proposals.",
   },
 };
 

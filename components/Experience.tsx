@@ -13,7 +13,7 @@ export function Experience({ lang }: { lang: Lang }) {
   return (
     <section id="experience" data-theme="paper" className="section grid-lines">
       <Container>
-        <SectionIntro size="md" index="04" label={t.label} title={t.title} meta={`${String(experiences.length + earlierExperiences.length).padStart(2, "0")} ${lang === "fr" ? "postes" : "roles"} · ${String(training.length).padStart(2, "0")} ${lang === "fr" ? "diplômes" : "credentials"}`} />
+        <SectionIntro size="md" index="04" label={t.label} title={t.title} />
 
         <ol className="mt-14 border-t sm:mt-20">
           {experiences.map((exp) => (

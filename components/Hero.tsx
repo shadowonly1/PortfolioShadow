@@ -22,8 +22,8 @@ export function Hero({ lang }: { lang: Lang }) {
       <h1 className="sr-only">
         {profile.name} — {t.h1}
       </h1>
-      {/* La hauteur suit le format de la vidéo (16:9 en paysage, 9:16 en portrait), sans dépasser l'écran. */}
-      <div className="relative h-[min(100svh,56.25vw)] w-full portrait:h-[min(100svh,177.78vw)]">
+      {/* Le film remplit tout l'écran (desktop et mobile) ; les titres incrustés gardent des marges de sécurité. */}
+      <div className="relative h-[100svh] min-h-[32rem] w-full">
         <HeroVideo />
       </div>
     </section>

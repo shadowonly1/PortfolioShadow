@@ -11,9 +11,8 @@ export function Showreel({ lang }: { lang: Lang }) {
       <Container>
         <div className="flex items-baseline justify-between gap-6 pb-5">
           <span className="kicker">Showreel</span>
-          <span className="kicker">{lang === "fr" ? "06 projets · 12 s" : "06 projects · 12 s"}</span>
         </div>
-        <ClipReveal className="relative aspect-video w-full overflow-hidden rounded-2xl border border-line/10 bg-surface">
+        <ClipReveal className="relative aspect-video w-full overflow-hidden rounded-2xl border border-accent/25 bg-surface shadow-[0_40px_120px_-40px_rgb(var(--accent)/0.7)]">
           <LoopVideo src="/videos/reel.mp4" poster="/videos/reel.jpg" label={label} />
         </ClipReveal>
       </Container>

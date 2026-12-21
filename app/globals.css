@@ -3,21 +3,20 @@
 @tailwind utilities;
 
 @layer base {
-  /* Mode sombre (valeurs de base). Le site s'ouvre en mode clair (data-theme="light"
-     sur <html>) ; [data-theme="dark"] garde aussi le hero sombre dans les deux modes. */
+  /* Thème « lumière bleue » : tout le site est sombre, éclairé par un bleu électrique
+     (celui du film du hero). Les variables sont des triplets RVB ; --line teinte
+     filets, bordures et quadrillage en bleu pâle. */
   :root,
   [data-theme="dark"] {
-    --background: 8 9 13; /* #08090D */
-    --surface: 15 17 23; /* #0F1117 */
-    --surface-raised: 20 22 30;
-    --foreground: 242 243 247; /* #F2F3F7 */
-    --muted: 168 170 180; /* #A8AAB4 */
-    --line: 255 255 255;
-    /* Couleurs de la marque ShadowOnly : jaune (aplats, repères) et vert pétrole
-       (textes d'accent). --accent-ink : couleur du texte posé sur un aplat jaune. */
-    --accent: 232 194 0; /* #E8C200 */
-    --accent-soft: 111 180 196; /* #6FB4C4 — pétrole éclairci, lisible sur noir */
-    --accent-ink: 12 13 18;
+    --background: 4 7 16; /* #040710 */
+    --surface: 10 16 32;
+    --surface-raised: 14 22 44;
+    --foreground: 234 240 255; /* #EAF0FF */
+    --muted: 132 147 180; /* #8493B4 */
+    --line: 130 170 255;
+    --accent: 47 107 255; /* #2F6BFF — aplats, boutons, repères */
+    --accent-soft: 138 176 255; /* #8AB0FF — textes d'accent, lisibles sur fond sombre */
+    --accent-ink: 255 255 255; /* texte posé sur un aplat bleu */
     color-scheme: dark;
   }
 
@@ -33,62 +32,46 @@
     --font-mono: var(--font-poppins);
   }
 
-  /* Encre : sections sombres (noir quasi pur, texte papier, cartes claires). */
+  /* Encre : sections principales (noir bleuté). */
   [data-theme="ink"] {
-    --background: 10 10 10; /* #0A0A0A */
-    --surface: 22 22 22;
-    --surface-raised: 242 242 240;
-    --foreground: 242 242 240; /* #F2F2F0 */
-    --muted: 128 128 124;
-    --line: 255 255 255;
-    --accent: 232 194 0;
-    --accent-soft: 232 194 0;
-    --accent-ink: 10 10 10;
+    --background: 4 7 16;
+    --surface: 10 16 32;
+    --surface-raised: 14 22 44;
+    --foreground: 234 240 255;
+    --muted: 132 147 180;
+    --line: 130 170 255;
+    --accent: 47 107 255;
+    --accent-soft: 138 176 255;
+    --accent-ink: 255 255 255;
     color-scheme: dark;
   }
 
-  /* Papier : sections claires. */
+  /* Nuit : cartes et sections un cran plus claires (bleu nuit), pour créer du relief. */
   [data-theme="paper"] {
-    --background: 242 242 240; /* #F2F2F0 */
-    --surface: 228 228 224;
-    --surface-raised: 255 255 255;
-    --foreground: 10 10 10;
-    --muted: 112 112 108;
-    --line: 0 0 0;
-    --accent: 214 172 0;
-    --accent-soft: 29 90 107;
-    --accent-ink: 10 10 10;
-    color-scheme: light;
+    --background: 8 13 28;
+    --surface: 14 22 44;
+    --surface-raised: 20 31 60;
+    --foreground: 234 240 255;
+    --muted: 136 151 184;
+    --line: 130 170 255;
+    --accent: 47 107 255;
+    --accent-soft: 138 176 255;
+    --accent-ink: 255 255 255;
+    color-scheme: dark;
   }
 
-  /* Aplat de marque (section Contact) : jaune ShadowOnly, texte quasi noir. */
+  /* Aplat de marque : bleu électrique, texte blanc. */
   [data-theme="brand"] {
-    --background: 232 194 0; /* #E8C200 */
-    --surface: 220 182 0;
-    --surface-raised: 244 210 40;
-    --foreground: 12 13 18;
-    --muted: 58 52 20;
-    --line: 0 0 0;
-    --accent: 12 13 18;
-    --accent-soft: 12 13 18;
-    --accent-ink: 232 194 0;
-    color-scheme: light;
-  }
-
-  /* Mode clair : fond presque blanc et cartes nettement plus foncées pour que les
-     visuels se détachent ; le jaune est un peu approfondi, le pétrole garde un
-     contraste AA pour les petits textes. */
-  :root[data-theme="light"] {
-    --background: 242 242 240; /* #F2F2F0 */
-    --surface: 228 228 224;
-    --surface-raised: 255 255 255;
-    --foreground: 10 10 10;
-    --muted: 112 112 108;
-    --line: 0 0 0;
-    --accent: 214 172 0; /* #D6AC00 */
-    --accent-soft: 29 90 107; /* #1D5A6B */
-    --accent-ink: 12 13 18;
-    color-scheme: light;
+    --background: 37 99 235; /* #2563EB */
+    --surface: 29 78 216;
+    --surface-raised: 59 130 246;
+    --foreground: 255 255 255;
+    --muted: 226 236 255;
+    --line: 255 255 255;
+    --accent: 255 255 255;
+    --accent-soft: 255 255 255;
+    --accent-ink: 37 99 235;
+    color-scheme: dark;
   }
 
   * {
@@ -157,9 +140,37 @@
     @apply font-mono text-[0.68rem] uppercase tracking-[0.28em] text-muted;
   }
 
+
+  /* Carte « verre bleu » : dégradé nuit, filet lumineux et halo bleu au survol. */
+  .card-glow {
+    position: relative;
+    background: linear-gradient(180deg, rgb(var(--surface-raised) / 0.92), rgb(var(--background) / 0.96));
+    border: 1px solid rgb(var(--line) / 0.14);
+    box-shadow:
+      inset 0 1px 0 rgb(var(--line) / 0.12),
+      0 30px 70px -40px rgb(var(--accent) / 0.55);
+    transition: border-color 0.6s ease, box-shadow 0.6s ease, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .card-glow:hover,
+  .card-glow:focus-within {
+    border-color: rgb(var(--accent-soft) / 0.5);
+    box-shadow:
+      inset 0 1px 0 rgb(var(--line) / 0.2),
+      0 0 0 1px rgb(var(--accent) / 0.25),
+      0 30px 90px -30px rgb(var(--accent) / 0.75);
+  }
+
+  /* Nombre ou mot éclairé : dégradé blanc → bleu clair. */
+  .text-glow {
+    background-image: linear-gradient(180deg, rgb(var(--foreground)) 30%, rgb(var(--accent-soft)));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
   /* Bouton rond (flèche) */
   .round-btn {
-    @apply inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-foreground text-background transition-transform duration-500 ease-editorial;
+    @apply inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-accent text-accent-ink shadow-[0_0_28px_-4px_rgb(var(--accent)/0.85)] transition-transform duration-500 ease-editorial;
   }
 
   /* Le curseur natif s'efface uniquement quand la pastille « VIEW + » le remplace */
@@ -194,7 +205,7 @@
 
   /* Quatre filets verticaux fixes, comme une grille d'architecte, derrière les sections. */
   .grid-lines {
-    background-image: linear-gradient(to right, rgb(var(--line) / 0.06) 1px, transparent 1px);
+    background-image: linear-gradient(to right, rgb(var(--line) / 0.07) 1px, transparent 1px);
     background-size: 25% 100%;
     background-position: 0 0;
   }
@@ -230,4 +241,33 @@
 html {
   -webkit-tap-highlight-color: transparent;
   -webkit-text-size-adjust: 100%;
+}
+
+/* Lumière bleue : chaque section reçoit un halo en haut à droite et en bas à gauche,
+   et un filet lumineux en haut. Le hero (#top) a sa propre lumière, celle du film. */
+main section:not(#top),
+footer {
+  position: relative;
+  isolation: isolate;
+}
+main section:not(#top)::before,
+footer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 42% at 100% 0%, rgb(var(--accent) / 0.2), transparent 70%),
+    radial-gradient(48% 38% at 0% 100%, rgb(var(--accent) / 0.12), transparent 70%);
+}
+main section:not(#top)::after,
+footer::after {
+  content: "";
+  position: absolute;
+  inset: 0 8% auto 8%;
+  height: 1px;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgb(var(--accent-soft) / 0.55), transparent);
 }

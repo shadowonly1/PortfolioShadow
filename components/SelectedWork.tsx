@@ -30,8 +30,6 @@ export function SelectedWork({ lang }: { lang: Lang }) {
           index="02"
           label={t.label}
           title={t.title}
-          aside={t.aside(String(stats.deliveredProjects))}
-          meta={`${String(stats.deliveredProjects).padStart(2, "0")} ${lang === "fr" ? "projets livrés" : "projects delivered"}`}
         />
 
         {/* Trois projets phares : cartes claires, décalées en hauteur */}
@@ -50,7 +48,7 @@ export function SelectedWork({ lang }: { lang: Lang }) {
                     href={localePath(lang, `/projects/${project.slug}`)}
                     data-cursor={t.view}
                     data-theme="paper"
-                    className="group flex flex-col rounded-2xl bg-background p-3 text-foreground shadow-[0_30px_70px_-35px_rgba(0,0,0,0.7)] transition-transform duration-700 ease-editorial hover:-translate-y-1.5"
+                    className="group card-glow flex flex-col rounded-2xl p-3 text-foreground hover:-translate-y-1.5"
                   >
                     <div className="flex items-center justify-between px-2 pb-3 pt-1 font-mono text-[0.62rem] uppercase tracking-[0.2em] text-muted">
                       <span>
@@ -90,8 +88,7 @@ export function SelectedWork({ lang }: { lang: Lang }) {
         {others.length > 0 && (
           <div className="mt-28 sm:mt-36">
             <div className="flex items-baseline justify-between">
-              <h3 className="kicker text-foreground">{t.other}</h3>
-              <span className="kicker">{String(others.length).padStart(2, "0")}</span>
+              <h3 className="kicker text-accent-soft">{t.other}</h3>
             </div>
             <div className="mt-6 border-t" role="list">
               <ShowMore limit={6} moreLabel={lang === "fr" ? "Voir les {n} autres projets" : "See {n} more projects"}>
@@ -99,7 +96,7 @@ export function SelectedWork({ lang }: { lang: Lang }) {
                   <div key={project.slug} className="border-b">
                     <Link
                       href={localePath(lang, `/projects/${project.slug}`)}
-                      className="group grid grid-cols-12 items-baseline gap-4 py-5 sm:py-6"
+                      className="group -mx-3 grid grid-cols-12 items-baseline gap-4 rounded-xl px-3 py-5 transition-colors duration-500 hover:bg-accent/[0.07] sm:py-6"
                     >
                       <span className="col-span-2 hidden font-mono text-[0.65rem] text-muted sm:block sm:col-span-1">
                         {String(i + 4).padStart(2, "0")}
@@ -114,7 +111,7 @@ export function SelectedWork({ lang }: { lang: Lang }) {
                         {projectDisciplines(project).join(" · ")}
                       </span>
                       <span aria-hidden className="col-span-4 flex justify-end sm:col-span-1">
-                        <span className="flex size-8 items-center justify-center rounded-full border border-line/20 text-muted transition-colors duration-500 group-hover:border-foreground group-hover:bg-foreground group-hover:text-background">
+                        <span className="flex size-8 items-center justify-center rounded-full border border-line/20 text-muted transition-colors duration-500 group-hover:border-accent group-hover:bg-accent group-hover:text-accent-ink">
                           <ArrowUpRight className="size-3.5" strokeWidth={1.6} />
                         </span>
                       </span>

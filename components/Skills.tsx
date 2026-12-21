@@ -34,9 +34,6 @@ export function Skills({ lang }: { lang: Lang }) {
       <Container>
         <div className="flex items-baseline justify-between gap-6">
           <h2 className="kicker">{t.label}</h2>
-          <span className="kicker hidden sm:block">
-            {items.length} technologies · {String(skillGroups.length).padStart(2, "0")} {t.families}
-          </span>
         </div>
         <RevealText
           lines={t.headline.map((line, i) => (
@@ -46,7 +43,6 @@ export function Skills({ lang }: { lang: Lang }) {
           ))}
           className="mt-10 font-display text-[clamp(2.1rem,4.4vw,3.9rem)] font-light leading-[1.04] tracking-[-0.045em] text-foreground sm:mt-14"
         />
-        <p className="mt-6 max-w-md text-[0.95rem] leading-relaxed text-muted">{t.aside}</p>
       </Container>
 
       <div className="mt-14 flex flex-col gap-6 sm:mt-20">

@@ -34,10 +34,10 @@ export function About({ lang }: { lang: Lang }) {
   const card = (p: (typeof t.practices)[number], i: number) => {
     const Icon = practiceIcons[i];
     return (
-      <div data-theme="paper" className="flex h-full flex-col rounded-2xl bg-background p-5 text-foreground shadow-[0_30px_60px_-30px_rgba(0,0,0,0.6)] sm:p-6">
+      <div data-theme="paper" className="card-glow flex h-full flex-col rounded-2xl p-5 text-foreground sm:p-6">
         <div className="flex items-center justify-between">
-          <span className="font-mono text-[0.65rem] text-muted">0{i + 1}</span>
-          <Icon aria-hidden className="size-4 text-muted" strokeWidth={1.5} />
+          <span className="font-mono text-[0.65rem] text-accent-soft">0{i + 1}</span>
+          <Icon aria-hidden className="size-4 text-accent-soft" strokeWidth={1.5} />
         </div>
         <div className="mt-4 aspect-[4/3] overflow-hidden rounded-xl bg-surface">
           <LoopVideo src={`/videos/${practiceVideos[i]}.mp4`} poster={`/videos/${practiceVideos[i]}.jpg`} label={p.title} />
@@ -61,9 +61,8 @@ export function About({ lang }: { lang: Lang }) {
       <Container>
         <div className="flex items-baseline justify-between gap-6">
           <span className="kicker">
-            <span className="text-foreground">01</span> — {t.label}
+            <span className="text-accent-soft">01</span> — {t.label}
           </span>
-          <span className="kicker hidden text-right md:block">{t.meta}</span>
         </div>
 
         <RevealText
@@ -94,7 +93,7 @@ export function About({ lang }: { lang: Lang }) {
 
         {/* Les trois disciplines, reliées comme un organigramme */}
         <div className="relative mt-24 hidden md:block">
-          <svg aria-hidden viewBox="0 0 1200 120" preserveAspectRatio="none" className="absolute inset-x-0 -top-24 h-24 w-full text-white/25">
+          <svg aria-hidden viewBox="0 0 1200 120" preserveAspectRatio="none" className="absolute inset-x-0 -top-24 h-24 w-full text-accent/40">
             <path d="M600 0 V40 C600 80 200 60 200 120" fill="none" stroke="currentColor" strokeWidth="1" vectorEffect="non-scaling-stroke" />
             <path d="M600 0 V120" fill="none" stroke="currentColor" strokeWidth="1" vectorEffect="non-scaling-stroke" />
             <path d="M600 0 V40 C600 80 1000 60 1000 120" fill="none" stroke="currentColor" strokeWidth="1" vectorEffect="non-scaling-stroke" />
@@ -123,7 +122,7 @@ export function About({ lang }: { lang: Lang }) {
               className="flex flex-col gap-3 border-b py-8 pr-4 odd:border-r even:pl-6 lg:border-b-0 lg:border-r lg:pl-6 lg:first:pl-0 lg:last:border-r-0"
             >
               <dt className="kicker order-2">{stat.label}</dt>
-              <dd className="order-1 font-display text-[clamp(2.4rem,4.4vw,3.8rem)] font-light leading-none tracking-[-0.05em] text-foreground">{stat.value}</dd>
+              <dd className="text-glow order-1 font-display text-[clamp(2.4rem,4.4vw,3.8rem)] font-light leading-none tracking-[-0.05em]">{stat.value}</dd>
             </Reveal>
           ))}
         </dl>

@@ -27,9 +27,8 @@ export function Clients({ lang }: { lang: Lang }) {
       <Container>
         <div className="flex items-baseline justify-between gap-6">
           <span className="kicker">
-            <span className="text-foreground">06</span> — {t.label}
+            <span className="text-accent-soft">06</span> — {t.label}
           </span>
-          <span className="kicker hidden sm:block">{t.meta(CLIENTS.length)}</span>
         </div>
         <RevealText
           lines={t.title.map((line, i) => (

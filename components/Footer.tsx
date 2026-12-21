@@ -26,7 +26,7 @@ export function Footer({ lang }: { lang: Lang }) {
       <Container>
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0">
           <div>
-            <span className="flex size-10 items-center justify-center rounded-lg bg-foreground font-display text-sm font-semibold tracking-tight text-background">
+            <span className="flex size-10 items-center justify-center rounded-lg bg-accent font-display text-sm font-semibold tracking-tight text-accent-ink shadow-[0_0_30px_-4px_rgb(var(--accent)/0.9)]">
               EB
             </span>
           </div>
@@ -42,7 +42,6 @@ export function Footer({ lang }: { lang: Lang }) {
           <div className="flex flex-col gap-1.5 font-mono text-[0.68rem] uppercase tracking-[0.2em] text-muted">
             <span className="text-foreground">{location}</span>
             <span>{t.role}</span>
-            <span>14.69° N / 17.44° W</span>
             {/* Lien croisé avec le studio : les deux sites se renforcent dans Google */}
             <a href="https://design.elimaneba.dev" target="_blank" rel="noopener" className="link-underline mt-2 w-fit pb-0.5 text-foreground">
               {t.studio} ↗
@@ -71,7 +70,7 @@ export function Footer({ lang }: { lang: Lang }) {
       {/* Signature géante, coupée par le bas de page */}
       <p
         aria-hidden
-        className="pointer-events-none mt-16 select-none whitespace-nowrap px-4 pb-24 font-display text-[clamp(4rem,15.5vw,15rem)] font-medium uppercase leading-[0.7] tracking-[-0.06em] text-foreground/[0.06] sm:px-8 sm:pb-0 lg:px-12"
+        className="pointer-events-none mt-16 select-none whitespace-nowrap px-4 pb-24 font-display text-[clamp(4rem,15.5vw,15rem)] font-medium uppercase leading-[0.7] tracking-[-0.06em] text-accent-soft/[0.14] [text-shadow:0_0_80px_rgb(47_107_255/0.45)] sm:px-8 sm:pb-0 lg:px-12"
       >
         Elimane Ba
       </p>

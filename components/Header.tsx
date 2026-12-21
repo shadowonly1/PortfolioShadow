@@ -92,7 +92,7 @@ export function Header({ lang, home = false }: { lang: Lang; home?: boolean }) {
           <nav
             aria-label={t.header.mainNav}
             className={cn(
-              "pointer-events-auto relative z-[70] flex items-center gap-1 rounded-xl border border-white/10 bg-[#111]/80 p-1 shadow-[0_10px_40px_-12px_rgba(0,0,0,0.6)] backdrop-blur-xl transition-transform duration-500 ease-editorial",
+              "pointer-events-auto relative z-[70] flex items-center gap-1 rounded-xl border border-accent-soft/20 bg-[#050a18]/75 p-1 shadow-[0_10px_40px_-12px_rgb(47_107_255/0.55)] backdrop-blur-xl transition-transform duration-500 ease-editorial",
               scrolled && "md:scale-[0.98]"
             )}
           >
@@ -115,9 +115,9 @@ export function Header({ lang, home = false }: { lang: Lang; home?: boolean }) {
                       className={cn(
                         "flex h-8 items-center gap-1.5 rounded-lg px-3 font-mono text-[0.62rem] uppercase tracking-[0.16em] transition-colors duration-300",
                         on
-                          ? "bg-[#f2f2f0] text-[#0a0a0a]"
+                          ? "bg-accent text-white shadow-[0_0_22px_-4px_rgb(47_107_255/0.9)]"
                           : link.id === "contact"
-                            ? "bg-white/10 text-white hover:bg-white/15"
+                            ? "bg-accent/15 text-white hover:bg-accent/25"
                             : "text-white/55 hover:text-white"
                       )}
                     >
@@ -133,7 +133,7 @@ export function Header({ lang, home = false }: { lang: Lang; home?: boolean }) {
             </ul>
           </nav>
 
-          <div className="pointer-events-auto flex items-center gap-1 rounded-xl border border-white/10 bg-[#111]/80 p-1 backdrop-blur-xl md:hidden">
+          <div className="pointer-events-auto flex items-center gap-1 rounded-xl border border-accent-soft/20 bg-[#050a18]/75 p-1 backdrop-blur-xl md:hidden">
             <LangSwitch lang={lang} className="h-8 rounded-lg border-0 px-2.5 text-[0.62rem] tracking-[0.16em] text-white" />
             <button
               ref={toggleRef}
@@ -141,7 +141,7 @@ export function Header({ lang, home = false }: { lang: Lang; home?: boolean }) {
               onClick={() => setOpen((v) => !v)}
               aria-expanded={open}
               aria-controls="mobile-menu"
-              className="relative z-[70] flex h-8 items-center gap-2.5 rounded-lg bg-[#f2f2f0] px-3 font-mono text-[0.62rem] uppercase tracking-[0.16em] text-[#0a0a0a]"
+              className="relative z-[70] flex h-8 items-center gap-2.5 rounded-lg bg-accent px-3 font-mono text-[0.62rem] uppercase tracking-[0.16em] text-white"
             >
               <span>{open ? t.header.close : t.header.menu}</span>
               <span aria-hidden className="relative block h-2 w-3.5">

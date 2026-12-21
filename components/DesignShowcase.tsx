@@ -303,7 +303,7 @@ export function DesignShowcase({ lang }: { lang: Lang }) {
                 type="button"
                 onClick={() => go(1)}
                 aria-label={t.following}
-                className="flex size-11 items-center justify-center rounded-full bg-foreground text-background transition-transform hover:scale-105"
+                className="flex size-11 items-center justify-center rounded-full bg-accent text-accent-ink shadow-[0_0_24px_-4px_rgb(var(--accent)/0.9)] transition-transform hover:scale-105"
               >
                 <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M3 8h10m-4-4 4 4-4 4" /></svg>
               </button>

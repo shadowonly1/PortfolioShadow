@@ -131,7 +131,7 @@ export default function RootLayout({
   return (
     <html
       lang={lang}
-      data-theme="light"
+      data-theme="dark"
       suppressHydrationWarning
       className={`${poppins.variable} ${inter.variable} ${mono.variable}`}
     >

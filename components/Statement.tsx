@@ -28,7 +28,6 @@ export function Statement({ lang }: { lang: Lang }) {
       <Container>
         <div className="flex items-center justify-between">
           <span className="kicker">{t.label}</span>
-          <span className="kicker">Dakar · 14.69°N</span>
         </div>
         <div ref={ref} className="mt-8 sm:mt-10">
           <p className="sr-only">{full}</p>
@@ -52,7 +51,6 @@ export function Statement({ lang }: { lang: Lang }) {
             ))}
           </p>
         </div>
-        <p className="kicker mt-10">— Elimane Ba, Dakar</p>
       </Container>
     </section>
   );

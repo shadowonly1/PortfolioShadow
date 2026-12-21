@@ -17,7 +17,7 @@ export const profile = {
 
 export const about = {
   paragraphs: [
-    "Développeur Web, Mobile & Backend depuis plus de 6 ans, j'interviens sur toute la chaîne — de l'architecture technique jusqu'à la mise en production. Mon terrain de jeu principal : Flutter, Laravel, et l'écosystème JavaScript/TypeScript.",
+    "Développeur Web, Mobile & Backend depuis plus de 6 ans : de l'architecture à la mise en production, avec Flutter, Laravel et Next.js.",
     "Aujourd'hui chez APROSI, une agence gouvernementale sénégalaise, je ne me contente pas de livrer du code : je pilote aussi, de bout en bout, la communication visuelle et le branding de la structure. Une double compétence rare, entretenue par une certification Adobe en design graphique — le genre de détail qui se voit à l'exécution, pas seulement à l'annonce.",
   ],
 };
@@ -59,7 +59,7 @@ export const experiences: Experience[] = [
     role: "Développeur Full-Stack & Designer Graphique",
     period: "Novembre 2022 — Aujourd'hui",
     description:
-      "Pilote la communication visuelle et le branding de l'agence. Conçoit et déploie des plateformes web métier (gestion des matériaux : Next.js, Express, PostgreSQL, Redis, JWT/RBAC). Développe le site institutionnel et une plateforme ERP WordPress. Administre réseau, serveurs et sécurité.",
+      "Branding de l'agence, plateformes web métier (Next.js, PostgreSQL), site institutionnel, réseau et sécurité.",
     current: true,
   },
   {
@@ -67,7 +67,7 @@ export const experiences: Experience[] = [
     role: "Stagiaire Développeur (Canada, télétravail)",
     period: "Mai — Août 2023",
     description:
-      "Modification en Java de l'application médicale Openclinic GA. Rédaction de propositions techniques et financières pour appels d'offres.",
+      "Évolution de l'application médicale Openclinic GA (Java) et propositions pour appels d'offres.",
   },
 ];
 

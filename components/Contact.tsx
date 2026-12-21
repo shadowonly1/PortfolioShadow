@@ -99,7 +99,7 @@ export function Contact({ lang }: { lang: Lang }) {
           <a
             href={`mailto:${profile.email}`}
             data-cursor={t.write}
-            className="group inline-flex items-center gap-5 rounded-full border border-foreground/80 py-1.5 pl-6 pr-1.5 font-mono text-[0.7rem] uppercase tracking-[0.2em] text-foreground transition-colors duration-500 hover:bg-foreground hover:text-background"
+            className="group inline-flex items-center gap-5 rounded-full border border-accent-soft/50 bg-accent/10 py-1.5 pl-6 pr-1.5 font-mono text-[0.7rem] uppercase tracking-[0.2em] text-foreground shadow-[0_0_40px_-10px_rgb(var(--accent)/0.8)] transition-all duration-500 hover:border-accent hover:bg-accent hover:text-accent-ink"
           >
             {t.cta}
             <span className="round-btn group-hover:-rotate-45 group-hover:bg-accent group-hover:text-accent-ink">

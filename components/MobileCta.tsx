@@ -40,7 +40,7 @@ export function MobileCta({ lang, href = "#contact" }: { lang: Lang; href?: stri
       <div className="flex items-center gap-2">
         <a
           href={href}
-          className="flex h-11 flex-1 items-center justify-center gap-2 rounded-full bg-accent text-sm font-semibold text-black shadow-lg shadow-black/25 active:scale-[0.98]"
+          className="flex h-11 flex-1 items-center justify-center gap-2 rounded-full bg-accent text-sm font-semibold text-white shadow-lg shadow-accent/40 active:scale-[0.98]"
         >
           {lang === "fr" ? "Démarrer un projet" : "Start a project"}
           <span aria-hidden>→</span>

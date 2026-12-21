@@ -21,7 +21,6 @@ export function Expertise({ lang }: { lang: Lang }) {
           index="03"
           label={t.label}
           title={t.title}
-          meta={`${String(processSteps.length).padStart(2, "0")} ${lang === "fr" ? "étapes" : "steps"} · ${String(services.length).padStart(2, "0")} services`}
         />
 
         <div className="mt-16 grid gap-8 sm:mt-24 lg:grid-cols-4 lg:gap-0">
@@ -53,7 +52,7 @@ export function Expertise({ lang }: { lang: Lang }) {
       {/* Mot géant en filigrane, coupé par le bas de la section */}
       <p
         aria-hidden
-        className="pointer-events-none mt-16 select-none whitespace-nowrap px-4 font-display text-[clamp(5rem,19vw,17rem)] font-medium uppercase leading-[0.72] tracking-[-0.06em] text-foreground/[0.05] sm:px-8 lg:px-12"
+        className="pointer-events-none mt-16 select-none whitespace-nowrap px-4 font-display text-[clamp(5rem,19vw,17rem)] font-medium uppercase leading-[0.72] tracking-[-0.06em] text-accent-soft/[0.12] [text-shadow:0_0_80px_rgb(47_107_255/0.4)] sm:px-8 lg:px-12"
       >
         {t.word}
       </p>
