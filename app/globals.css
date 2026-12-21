@@ -271,3 +271,31 @@ footer::after {
   pointer-events: none;
   background: linear-gradient(90deg, transparent, rgb(var(--accent-soft) / 0.55), transparent);
 }
+
+/* Animations de texte (voir TextFx) : montée douce, flou qui se dissipe, décalage entre voisins. */
+@media (prefers-reduced-motion: no-preference) {
+  .fx {
+    opacity: 0;
+    transform: translateY(22px);
+    filter: blur(8px);
+    transition:
+      opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1) var(--fx-d, 0ms),
+      transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) var(--fx-d, 0ms),
+      filter 0.9s cubic-bezier(0.16, 1, 0.3, 1) var(--fx-d, 0ms);
+    will-change: opacity, transform, filter;
+  }
+  .fx.fx-in {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+  /* Reflet qui balaie les chiffres et mots éclairés. */
+  .text-glow {
+    background-size: 100% 220%;
+    animation: glow-shift 5s ease-in-out infinite alternate;
+  }
+  @keyframes glow-shift {
+    from { background-position: 0 0; }
+    to { background-position: 0 100%; }
+  }
+}
