@@ -1,40 +1,53 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import { motion, type MotionValue } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "@/lib/useReducedMotion";
-import { EASE } from "./Reveal";
 
-const VIDEO_SRC = "/images/hero.mp4";
-// Version 720 px plus légère (1 Mo) pour la 4G.
-const VIDEO_MOBILE_SRC = "/images/hero-mobile.mp4";
-// Première image de la vidéo elle-même : affichée tant que la lecture n'a pas démarré
-// (Safari en économie d'énergie bloque la lecture automatique jusqu'au premier geste).
-const POSTER_SRC = "/images/hero-frame.jpg";
+const SRC = {
+  desktop: "/videos/hero-landscape.mp4", // 1920×1080, titres inclus
+  compact: "/videos/hero-landscape-720.mp4", // même film en 1280×720 (petits écrans en paysage)
+  portrait: "/videos/hero-portrait.mp4", // version verticale 720×1280, recadrée sur le visage, titres centrés
+} as const;
+
+type Variant = keyof typeof SRC;
+
+function pickVariant(): Variant {
+  if (window.matchMedia("(orientation: portrait)").matches) return "portrait";
+  return window.innerWidth < 1100 ? "compact" : "desktop";
+}
 
 /**
- * Vidéo portrait du hero, fondue dans le fond par un masque radial :
- * elle fait partie de la composition, pas d'une carte posée dessus.
+ * Film du hero : les titres sont dans la vidéo elle-même (pas de texte HTML par-dessus).
+ * Deux images fixes (paysage / portrait) s'affichent tout de suite et restent pour les personnes
+ * qui ont réduit les animations ; la vidéo ne démarre que lorsqu'elle est visible.
  */
-export function HeroVideo({
-  y,
-  scale,
-  opacity,
-}: {
-  y?: MotionValue<number>;
-  scale?: MotionValue<number>;
-  opacity?: MotionValue<number>;
-}) {
+export function HeroVideo() {
   const prefersReduced = useReducedMotion();
   const videoRef = useRef<HTMLVideoElement>(null);
+  const [variant, setVariant] = useState<Variant | null>(null);
+  const [playing, setPlaying] = useState(false);
+
+  // Choix de la version selon l'orientation et la largeur, y compris au changement d'orientation.
+  useEffect(() => {
+    if (prefersReduced) return;
+    const update = () => setVariant((prev) => {
+      const next = pickVariant();
+      if (prev !== next) setPlaying(false);
+      return next;
+    });
+    update();
+    const portrait = window.matchMedia("(orientation: portrait)");
+    portrait.addEventListener("change", update);
+    window.addEventListener("resize", update);
+    return () => {
+      portrait.removeEventListener("change", update);
+      window.removeEventListener("resize", update);
+    };
+  }, [prefersReduced]);
 
   useEffect(() => {
     const video = videoRef.current;
-    if (!video) return;
-    if (prefersReduced) {
-      video.pause();
-      return;
-    }
+    if (!video || prefersReduced || !variant) return;
 
     // React n'écrit pas l'attribut `muted` dans le HTML serveur : on le force,
     // sinon Safari refuse la lecture automatique.
@@ -52,10 +65,9 @@ export function HeroVideo({
         .play()
         .then(removeGestures)
         // Lecture bloquée (économie d'énergie, réglages du navigateur) : on réessaie
-        // au premier geste de l'utilisateur, ce que tous les navigateurs autorisent.
+        // au premier geste de l'utilisateur ; en attendant, l'image fixe reste affichée.
         .catch(() => gestures.forEach((g) => window.addEventListener(g, retryOnGesture, { passive: true })));
 
-    // Lecture seulement quand la vidéo est visible (économie CPU / batterie).
     const observer = new IntersectionObserver(
       ([entry]) => {
         visible = entry.isIntersecting;
@@ -69,41 +81,33 @@ export function HeroVideo({
       observer.disconnect();
       removeGestures();
     };
-  }, [prefersReduced]);
+  }, [prefersReduced, variant]);
 
   return (
-    <motion.div
-      aria-hidden
-      // Remplit son conteneur, quelle que soit sa hauteur (plein écran sur mobile).
-      className="absolute inset-0"
-      style={prefersReduced ? undefined : { y, scale, opacity }}
-    >
-      <motion.div
-        className="relative h-full w-full"
-        initial={prefersReduced ? false : { opacity: 0, scale: 1.12 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 1.8, ease: EASE, delay: 0.1 }}
-        style={{
-          maskImage: "radial-gradient(closest-side at 50% 46%, #000 62%, transparent 100%)",
-          WebkitMaskImage: "radial-gradient(closest-side at 50% 46%, #000 62%, transparent 100%)",
-        }}
-      >
+    <div aria-hidden className="absolute inset-0 overflow-hidden bg-background">
+      {/* Cadre aux proportions exactes du film : sur un écran plus large, il reste centré et ses bords sont fondus dans le fond. */}
+      <div className="relative mx-auto h-full w-full landscape:max-w-[177.78svh] portrait:max-w-[56.25svh] [mask-image:linear-gradient(to_right,transparent,#000_4%,#000_96%,transparent)]">
+      {/* eslint-disable @next/next/no-img-element */}
+      <img src="/videos/hero-landscape.jpg" alt="" fetchPriority="high" decoding="async" className="absolute inset-0 hidden h-full w-full object-contain landscape:block" />
+      <img src="/videos/hero-portrait.jpg" alt="" fetchPriority="high" decoding="async" className="absolute inset-0 hidden h-full w-full object-contain portrait:block" />
+      {/* eslint-enable @next/next/no-img-element */}
+      {!prefersReduced && variant && (
         <video
+          key={variant}
           ref={videoRef}
-          className="h-full w-full object-cover object-[50%_30%]"
-          autoPlay={!prefersReduced}
+          src={SRC[variant]}
+          className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-700 ${playing ? "opacity-100" : "opacity-0"}`}
+          autoPlay
           muted
           loop
           playsInline
           preload="auto"
-          poster={POSTER_SRC}
           tabIndex={-1}
           disablePictureInPicture
-        >
-          <source src={VIDEO_MOBILE_SRC} type="video/mp4" media="(max-width: 767px)" />
-          <source src={VIDEO_SRC} type="video/mp4" />
-        </video>
-      </motion.div>
-    </motion.div>
+          onPlaying={() => setPlaying(true)}
+        />
+      )}
+      </div>
+    </div>
   );
 }

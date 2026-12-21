@@ -19,7 +19,7 @@ filets fins, labels monospace numérotés, indigo utilisé avec parcimonie.
 
 - **Tokens** : variables CSS dans `app/globals.css` (`--background`, `--surface`, `--foreground`, `--muted`, `--accent`, `--accent-soft`), exposées dans `tailwind.config.ts`. Échelle `text-display-{xl,lg,md,sm}` + `text-label`.
 - **Typographies** : Bebas Neue (display), Inter (texte), JetBrains Mono (labels), Instrument Serif italique (accents éditoriaux ponctuels).
-- **Hero** : vidéo portrait (`public/images/video.MP4`) fondue dans le fond par un masque radial, texte géant d'arrière-plan, léger parallaxe au scroll (`components/Hero.tsx`, `HeroVideo.tsx`).
+- **Hero** : film plein cadre avec titres incrustés (`public/videos/hero-landscape.mp4`, `hero-landscape-720.mp4`, `hero-portrait.mp4` + images fixes `.jpg`), choisi selon l’orientation de l’écran (`components/Hero.tsx`, `HeroVideo.tsx`).
 - **Motion** : primitives dans `components/Reveal.tsx` (`RevealText`, `Reveal`, `Hairline`, `ClipReveal`). Toutes respectent `prefers-reduced-motion`.
 - **Curseur** : pastille « VIEW + » sur les éléments `data-cursor="…"` (desktop uniquement).
 
