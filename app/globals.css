@@ -254,23 +254,6 @@ html {
   background-repeat: no-repeat;
 }
 
-/* Schémas techniques de l'expertise : les traits se dessinent quand le panneau s'ouvre. */
-.schema [data-draw] {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  transition: stroke-dashoffset 1.6s var(--ease-cinematic) var(--d, 0s);
-}
-.schema[data-on="true"] [data-draw] {
-  stroke-dashoffset: 0;
-}
-.schema [data-pop] {
-  opacity: 0;
-  transition: opacity 0.8s ease var(--d, 0s);
-}
-.schema[data-on="true"] [data-pop] {
-  opacity: 1;
-}
-
 /* Animations de texte (voir TextFx) : montée douce, décalée entre voisins. */
 @media (prefers-reduced-motion: no-preference) {
   .fx {
