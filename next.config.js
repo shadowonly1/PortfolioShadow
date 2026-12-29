@@ -34,6 +34,8 @@ const nextConfig = {
       { source: "/fr/projects/scan-tickets", destination: "/projects/aprosi-tickets", permanent: true },
       { source: "/opengraph-image", destination: "/og.jpg", permanent: true },
       { source: "/opengraph-image/:path*", destination: "/og.jpg", permanent: true },
+      //    Ancienne photo « À propos », retirée le 29 décembre 2026 (citée jusque-là dans les données structurées).
+      { source: "/images/portrait-about.jpg", destination: "/images/portrait-bureau.jpg", permanent: true },
     ];
   },
 };
