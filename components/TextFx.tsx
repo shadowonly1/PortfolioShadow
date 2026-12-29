@@ -4,7 +4,7 @@ import { useEffect } from "react";
 
 /**
  * Animations de texte sur tout le site, sans toucher aux composants :
- * - titres de cartes, paragraphes, libellés, listes : apparition douce (montée + flou qui se dissipe),
+ * - titres de cartes, paragraphes, libellés, listes : apparition douce (montée légère),
  *   décalée entre éléments voisins ;
  * - chiffres clés : compteur qui monte jusqu'à la valeur.
  * Les titres principaux (h1/h2) ont déjà leur révélation ligne par ligne (RevealText).
@@ -34,7 +34,7 @@ export function TextFx() {
     const reveal = (el: HTMLElement) => {
       el.classList.add("fx-in");
       const done = (ev: TransitionEvent) => {
-        if (ev.target !== el || ev.propertyName !== "filter") return;
+        if (ev.target !== el || ev.propertyName !== "opacity") return;
         el.classList.remove("fx", "fx-in");
         el.removeEventListener("transitionend", done);
       };
@@ -63,7 +63,7 @@ export function TextFx() {
     }
 
     // Compteurs des chiffres clés (« 6+ », « 19 », « 22+ », « 01 »).
-    const counters = Array.from(document.querySelectorAll<HTMLElement>("dd.text-glow"));
+    const counters = Array.from(document.querySelectorAll<HTMLElement>("[data-count]"));
     const co = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {

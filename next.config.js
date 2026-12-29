@@ -14,7 +14,9 @@ const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   images: {
-    formats: ["image/avif", "image/webp"],
+    // WebP seul : l'encodage AVIF à froid prend plusieurs secondes sur les grandes captures,
+    // le premier visiteur verrait des cadres vides dans la galerie de projets.
+    formats: ["image/webp"],
   },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];

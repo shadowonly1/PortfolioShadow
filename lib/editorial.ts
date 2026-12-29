@@ -106,29 +106,6 @@ export const projectCovers: Record<string, ProjectCover> = {
   "helping-yourself": { frame: "landscape", kind: "type", images: [] },
 };
 
-/**
- * Technologies mises en avant dans la section Stack (affichées en grand).
- * Les autres compétences de data.ts restent listées, en plus petit.
- */
-export const coreSkills = new Set([
-  "JavaScript",
-  "TypeScript",
-  "PHP",
-  "Dart",
-  "Laravel",
-  "Next.js",
-  "React",
-  "Flutter",
-  "Express.js",
-  "PostgreSQL",
-  "MySQL",
-  "Adobe Photoshop",
-  "Adobe Illustrator",
-]);
-
-/** Les trois projets mis en avant en grand format ; les autres sont listés en compact. */
-export const majorProjects = ["orbitsx", "aprosi-tickets", "chezvous"];
-
 /** Noms courts pour les titres (les noms complets restent dans les pages projet). */
 export const shortNames: Record<string, string> = {
   "galsen-shein": "GALSEN SHEIN",

@@ -1,12 +1,13 @@
 "use client";
 
-import { FormEvent, useEffect, useState } from "react";
-import { ArrowUpRight } from "lucide-react";
+import { FormEvent, useState } from "react";
+import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { getContent } from "@/lib/content";
 import { profile } from "@/lib/data";
 import { getDictionary } from "@/lib/dictionary";
 import type { Lang } from "@/lib/i18n";
+import { ChapterLabel } from "./ChapterIntro";
 import { Container } from "./Container";
 import { FloatingInput, FloatingTextarea } from "./FloatingField";
 import { EASE, Reveal, RevealText } from "./Reveal";
@@ -81,41 +82,37 @@ export function Contact({ lang }: { lang: Lang }) {
   }
 
   return (
-    <section id="contact" data-theme="paper" className="section grid-lines overflow-hidden pb-16 sm:pb-20">
-      <Container>
-        <div className="flex items-baseline justify-between gap-6">
-          <span className="kicker">
-            <span className="text-foreground">07</span> — {t.label}
-          </span>
-          <DakarClock />
-        </div>
+    <section id="contact" data-theme="ink" className="relative overflow-hidden bg-background pb-20 text-foreground">
+      {/* Scène finale : la visière allumée, seule lumière dans le noir. */}
+      <div className="relative flex min-h-[100svh] flex-col justify-end">
+        <motion.div
+          aria-hidden
+          initial={{ opacity: 0, scale: 1.08 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 2.2, ease: EASE }}
+          className="absolute inset-0 lg:left-[30%] lg:right-[-14%]"
+        >
+          <Image src="/videos/visor.jpg" alt="" fill sizes="100vw" quality={85} className="object-cover object-[62%_20%] max-lg:object-[74%_0%]" />
+        </motion.div>
+        <div aria-hidden className="absolute inset-0 bg-[linear-gradient(to_top,rgb(var(--background))_8%,rgb(var(--background)/0.8)_42%,transparent_74%),linear-gradient(to_bottom,rgb(var(--background)),transparent_30%)] lg:bg-[linear-gradient(to_top,rgb(var(--background)),transparent_48%),linear-gradient(to_right,rgb(var(--background))_30%,rgb(var(--background)/0.35)_52%,transparent_66%),linear-gradient(to_bottom,rgb(var(--background)),transparent_30%)]" />
 
-        <RevealText
-          lines={[t.title[0], <span key="s" className="text-muted">{t.title[1]}</span>]}
-          className="mt-12 font-display text-[clamp(2.8rem,8.2vw,7.4rem)] font-light leading-[0.98] tracking-[-0.055em] text-foreground sm:mt-16"
-        />
+        <Container className="relative pb-14 pt-[60svh] lg:pb-20 lg:pt-40">
+          <ChapterLabel lang={lang} n={7} label={t.label} />
+          <RevealText lines={t.title} className="headline mt-6 text-[clamp(2.4rem,11.4vw,4.6rem)] md:text-[clamp(4rem,min(8.6vw,16svh),10rem)]" />
+          <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-5">
+            <a href={`mailto:${profile.email}`} data-cursor={t.write} className="btn btn-solid">
+              {t.cta} <span aria-hidden>→</span>
+            </a>
+            <p className="text-[0.95rem] text-foreground/75">
+              {t.available}, {location}
+            </p>
+          </div>
+        </Container>
+      </div>
 
-        <Reveal delay={0.2} className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-5">
-          <a
-            href={`mailto:${profile.email}`}
-            data-cursor={t.write}
-            className="group inline-flex items-center gap-5 rounded-full border border-accent-soft/50 bg-accent/10 py-1.5 pl-6 pr-1.5 font-mono text-[0.7rem] uppercase tracking-[0.2em] text-foreground shadow-[0_0_40px_-10px_rgb(var(--accent)/0.8)] transition-all duration-500 hover:border-accent hover:bg-accent hover:text-accent-ink"
-          >
-            {t.cta}
-            <span className="round-btn group-hover:-rotate-45 group-hover:bg-accent group-hover:text-accent-ink">
-              <ArrowUpRight aria-hidden className="size-4" strokeWidth={1.6} />
-            </span>
-          </a>
-          <p className="kicker flex items-center gap-3 text-foreground">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full rounded-full bg-accent opacity-60 motion-safe:animate-pulse-glow" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
-            </span>
-            {t.available} — {location}
-          </p>
-        </Reveal>
-
-        <div className="mt-20 grid gap-8 border-t pt-8 sm:mt-28 lg:grid-cols-4 lg:gap-0">
+      <Container className="pt-6">
+        <div className="grid gap-8 border-t pt-8 lg:grid-cols-4 lg:gap-0">
           <p className="kicker pt-1">{t.reach}</p>
           <ul className="grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:col-span-3 lg:grid-cols-4">
             {channels.map((c, i) => (
@@ -148,7 +145,7 @@ export function Contact({ lang }: { lang: Lang }) {
                     role="status"
                     className="absolute inset-0 z-10 flex flex-col items-start justify-center gap-4 bg-background"
                   >
-                    <p className="font-display text-display-sm font-light">
+                    <p className="font-display text-display-sm font-medium">
                       {t.sent}<span className="text-accent">.</span>
                     </p>
                     <p className="text-sm text-muted">{t.thanks}</p>
@@ -184,7 +181,7 @@ export function Contact({ lang }: { lang: Lang }) {
               <button
                 type="submit"
                 disabled={status === "submitting"}
-                className="group mt-2 flex items-center justify-between border-b border-foreground pb-3 font-display text-2xl font-light tracking-[-0.03em] text-foreground transition-colors duration-500 hover:border-accent hover:text-accent-soft disabled:cursor-not-allowed disabled:opacity-50"
+                className="group mt-2 flex items-center justify-between border-b border-foreground pb-3 font-display text-2xl font-medium tracking-[-0.03em] text-foreground transition-colors duration-500 hover:border-accent hover:text-accent-soft disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {status === "submitting" ? t.sending : t.send}
                 <span aria-hidden className="transition-transform duration-500 ease-editorial group-hover:translate-x-2">
@@ -196,22 +193,5 @@ export function Contact({ lang }: { lang: Lang }) {
         </div>
       </Container>
     </section>
-  );
-}
-
-/** Heure locale de Dakar (GMT), mise à jour chaque minute. */
-function DakarClock() {
-  const [time, setTime] = useState<string | null>(null);
-  useEffect(() => {
-    const tick = () =>
-      setTime(new Intl.DateTimeFormat("fr-FR", { hour: "2-digit", minute: "2-digit", timeZone: "Africa/Dakar" }).format(new Date()));
-    tick();
-    const id = window.setInterval(tick, 30_000);
-    return () => window.clearInterval(id);
-  }, []);
-  return (
-    <span className="kicker" suppressHydrationWarning>
-      Dakar <span className="text-foreground">{time ?? "--:--"}</span> GMT
-    </span>
   );
 }

@@ -9,6 +9,7 @@ import { designSizes } from "@/lib/designSizes";
 import { getDictionary } from "@/lib/dictionary";
 import type { Lang } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
+import { ChapterLabel } from "./ChapterIntro";
 import { Container } from "./Container";
 import { EASE, Reveal } from "./Reveal";
 
@@ -129,12 +130,10 @@ export function DesignShowcase({ lang }: { lang: Lang }) {
   };
 
   return (
-    <section id="design" data-theme="paper" className="section grid-lines overflow-hidden">
+    <section id="design" data-theme="paper" className="section overflow-hidden">
       <Container>
         <div className="flex items-baseline justify-between gap-4">
-          <span className="kicker whitespace-nowrap">
-            <span className="text-foreground">05</span> — {t.label}
-          </span>
+          <ChapterLabel lang={lang} n={6} label={t.label} />
           <span className="kicker hidden sm:block">{t.pieces(n)}</span>
         </div>
 
@@ -142,7 +141,7 @@ export function DesignShowcase({ lang }: { lang: Lang }) {
           {/* Titre, texte et catégories */}
           <div className="flex min-w-0 flex-col lg:col-span-4">
             <Reveal>
-              <h2 className="text-[clamp(2.6rem,6vw,4.6rem)] font-medium uppercase leading-[0.92] tracking-[-0.055em] text-foreground">
+              <h2 className="headline text-[clamp(2.6rem,5.4vw,5rem)]">
                 {t.title[0]}
                 <br />
                 <span className="whitespace-nowrap pl-[0.5em]">

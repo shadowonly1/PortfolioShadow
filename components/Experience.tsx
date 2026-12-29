@@ -1,66 +1,37 @@
 import { getContent } from "@/lib/content";
 import { getDictionary } from "@/lib/dictionary";
 import type { Lang } from "@/lib/i18n";
+import { ChapterIntro } from "./ChapterIntro";
 import { Container } from "./Container";
-import { SectionIntro } from "./SectionIntro";
+import { Timeline, type TimelineItem } from "./Timeline";
 
-/** Parcours compact : postes, expériences antérieures et formation dans une seule frise. */
+/** Année de début, lue dans la période affichée (« Novembre 2022 — Aujourd'hui » → 2022). */
+const yearOf = (period = "") => period.match(/\d{4}/)?.[0] ?? "";
+
+/** Chapitre 4 : le parcours raconté dans l'ordre, une année géante par épisode. */
 export function Experience({ lang }: { lang: Lang }) {
   const t = getDictionary(lang).experience;
   const { earlierExperiences, experiences, education, certifications } = getContent(lang);
-  const training = [...education, ...certifications];
+  const [first, ...undated] = [...earlierExperiences].sort((a, b) => Number(Boolean(b.period)) - Number(Boolean(a.period)));
+
+  const items: TimelineItem[] = [
+    ...education.map((e) => ({ year: yearOf(e.date), period: e.date, title: e.name, role: e.issuer })),
+    {
+      year: yearOf(first.period),
+      period: first.period ?? "",
+      title: first.company,
+      role: first.role,
+      also: { label: t.earlier, names: undated.map((e) => e.company) },
+    },
+    ...experiences.map((e) => ({ year: yearOf(e.period), period: e.period, title: e.company, role: e.role, text: e.description, current: e.current })),
+    ...certifications.map((c) => ({ year: yearOf(c.date), period: c.date, title: c.name, role: c.issuer })),
+  ].sort((a, b) => Number(a.year) - Number(b.year));
 
   return (
-    <section id="experience" data-theme="paper" className="section grid-lines">
+    <section id="experience" data-theme="ink" className="section">
       <Container>
-        <SectionIntro size="md" index="04" label={t.label} title={t.title} />
-
-        <ol className="mt-14 border-t sm:mt-20">
-          {experiences.map((exp) => (
-            <li key={exp.company} className="grid gap-3 border-b py-8 lg:grid-cols-12 lg:gap-8 lg:py-10">
-              <p className="font-mono text-[0.68rem] uppercase tracking-[0.16em] text-muted lg:col-span-3">
-                {exp.period}
-                {exp.current && <span className="ml-2 inline-block h-1.5 w-1.5 rounded-full bg-accent align-middle" aria-hidden />}
-              </p>
-              <div className="lg:col-span-9">
-                <h3 className="text-[clamp(1.6rem,2.6vw,2.2rem)] font-light tracking-[-0.035em] text-foreground">{exp.company}</h3>
-                <p className="mt-1 text-base text-foreground/80">{exp.role}</p>
-                <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted">{exp.description}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
-
-        <div className="mt-12 grid gap-10 lg:grid-cols-2 lg:gap-16">
-          <div>
-            <h3 className="kicker text-foreground">{t.earlier}</h3>
-            <ul className="mt-4 border-t">
-              {earlierExperiences.map((e) => (
-                <li key={e.company} className="flex items-baseline justify-between gap-4 border-b py-3">
-                  <span className="font-medium text-foreground">{e.company}</span>
-                  <span className="text-sm text-muted">
-                    {e.role}
-                    {e.period && ` · ${e.period}`}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div id="certifications">
-            <h3 className="kicker text-foreground">{t.training}</h3>
-            <ul className="mt-4 border-t">
-              {training.map((e) => (
-                <li key={e.name} className="border-b py-3">
-                  <div className="flex items-baseline justify-between gap-4">
-                    <span className="font-medium text-foreground">{e.name}</span>
-                    <span className="shrink-0 text-sm text-muted">{e.date}</span>
-                  </div>
-                  <p className="mt-0.5 text-sm text-muted">{e.issuer}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
+        <ChapterIntro lang={lang} n={4} label={t.label} title={t.title} />
+        <Timeline items={items} />
       </Container>
     </section>
   );

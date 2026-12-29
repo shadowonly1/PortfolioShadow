@@ -51,11 +51,11 @@ export function RevealText({
       {...(immediate ? { animate: "show" } : { whileInView: "show", viewport: VIEWPORT })}
     >
       {lines.map((line, i) => (
-        <span key={i} className="-mt-[0.18em] block overflow-hidden pb-[0.04em] pt-[0.18em]">
+        <span key={i} className="line-mask">
           <motion.span
             className={cn("block", lineClassName)}
             variants={{
-              hidden: { y: "105%" },
+              hidden: { y: "130%" },
               show: { y: "0%", transition: { duration: 1.1, ease: EASE, delay: delay + i * 0.09 } },
             }}
           >

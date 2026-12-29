@@ -3,29 +3,34 @@
 import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "@/lib/useReducedMotion";
 
-const SRC = {
-  desktop: "/videos/hero-landscape.mp4", // 1920×1080, titres inclus
-  compact: "/videos/hero-landscape-720.mp4", // même film en 1280×720 (petits écrans en paysage)
-  portrait: "/videos/hero-portrait.mp4", // version verticale 720×1280, recadrée sur le visage, titres centrés
-} as const;
-
-type Variant = keyof typeof SRC;
+type Variant = "1080" | "720" | "portrait";
 
 function pickVariant(): Variant {
   if (window.matchMedia("(orientation: portrait)").matches) return "portrait";
-  return window.innerWidth < 1100 ? "compact" : "desktop";
+  return window.innerWidth < 1100 ? "720" : "1080";
 }
 
 /**
- * Film du hero : les titres sont dans la vidéo elle-même (pas de texte HTML par-dessus).
- * Deux images fixes (paysage / portrait) s'affichent tout de suite et restent pour les personnes
- * qui ont réduit les animations ; la vidéo ne démarre que lorsqu'elle est visible.
+ * Film plein cadre, sans son et sans texte incrusté (les titres sont en HTML, donc bilingues).
+ * film1 : Elimane met le casque (hero). film2 : il manipule les hologrammes (à propos).
+ * Une image fixe (paysage / portrait) s'affiche tout de suite et reste pour les personnes qui ont
+ * réduit les animations ; la vidéo ne se charge et ne joue que lorsqu'elle est proche de l'écran.
  */
-export function HeroVideo() {
+export function Film({ name, priority = false }: { name: "film1" | "film2"; priority?: boolean }) {
   const prefersReduced = useReducedMotion();
   const videoRef = useRef<HTMLVideoElement>(null);
   const [variant, setVariant] = useState<Variant | null>(null);
   const [playing, setPlaying] = useState(false);
+  const [near, setNear] = useState(priority);
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  // Le film secondaire ne se télécharge qu'à l'approche de sa section.
+  useEffect(() => {
+    if (near || !rootRef.current) return;
+    const io = new IntersectionObserver(([e]) => e.isIntersecting && setNear(true), { rootMargin: "100% 0px" });
+    io.observe(rootRef.current);
+    return () => io.disconnect();
+  }, [near]);
 
   // Choix de la version selon l'orientation et la largeur, y compris au changement d'orientation.
   useEffect(() => {
@@ -81,28 +86,28 @@ export function HeroVideo() {
       observer.disconnect();
       removeGestures();
     };
-  }, [prefersReduced, variant]);
+  }, [prefersReduced, variant, near]);
 
+  const loading = priority ? ({ fetchPriority: "high" } as const) : ({ loading: "lazy" } as const);
   return (
-    <div aria-hidden className="absolute inset-0 overflow-hidden bg-background">
+    <div ref={rootRef} aria-hidden className="absolute inset-0 overflow-hidden bg-background">
       {/* eslint-disable @next/next/no-img-element */}
-      <img src="/videos/hero-landscape.jpg" alt="" fetchPriority="high" decoding="async" className="absolute inset-0 hidden h-full w-full object-cover object-[50%_80%] landscape:block" />
-      <img src="/videos/hero-portrait.jpg" alt="" fetchPriority="high" decoding="async" className="absolute inset-0 hidden h-full w-full object-cover object-[50%_60%] portrait:block" />
+      <picture>
+        <source media="(orientation: portrait)" srcSet={`/videos/${name}-portrait.jpg`} />
+        <img src={`/videos/${name}-landscape.jpg`} alt="" decoding="async" {...loading} className="absolute inset-0 h-full w-full object-cover object-[50%_30%]" />
+      </picture>
       {/* eslint-enable @next/next/no-img-element */}
-      {!prefersReduced && variant && (
+      {!prefersReduced && variant && near && (
         <video
           key={variant}
           ref={videoRef}
-          src={SRC[variant]}
-          className={`absolute inset-0 h-full w-full object-cover transition-opacity ${variant !== "portrait" ? "object-[50%_80%]" : "object-[50%_60%]"} duration-700 ${playing ? "opacity-100" : "opacity-0"}`}
-          autoPlay
+          src={`/videos/${name}-${variant}.mp4`}
           muted
           loop
           playsInline
           preload="auto"
-          tabIndex={-1}
-          disablePictureInPicture
           onPlaying={() => setPlaying(true)}
+          className={`absolute inset-0 h-full w-full object-cover object-[50%_30%] transition-opacity duration-700 ${playing ? "opacity-100" : "opacity-0"}`}
         />
       )}
     </div>

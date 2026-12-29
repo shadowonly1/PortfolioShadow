@@ -31,7 +31,7 @@ const config: Config = {
         DEFAULT: "rgb(var(--line) / 0.10)",
       },
       fontFamily: {
-        // Inter pour le site, JetBrains Mono pour les libellés (le hero garde Poppins, voir globals.css).
+        // Space Grotesk pour tout le site, JetBrains Mono pour les libellés techniques.
         display: ["var(--font-sans)", "system-ui", "sans-serif"],
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],
         serif: ["var(--font-sans)", "system-ui", "sans-serif"],
@@ -46,11 +46,11 @@ const config: Config = {
         label: ["0.75rem", { lineHeight: "1.1rem", letterSpacing: "0.08em" }],
       },
       maxWidth: {
-        content: "90rem",
+        content: "112rem",
         prose: "38rem",
       },
       transitionTimingFunction: {
-        editorial: "cubic-bezier(0.16, 1, 0.3, 1)",
+        editorial: "cubic-bezier(0.22, 1, 0.36, 1)",
       },
       animation: {
         blink: "blink 1s step-end infinite",

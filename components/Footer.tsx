@@ -16,19 +16,21 @@ export function Footer({ lang }: { lang: Lang }) {
   const dict = getDictionary(lang);
   const t = dict.footer;
   const { location } = getContent(lang).profile;
-  const nav = (["about", "work", "experience", "articles", "contact"] as const).map((id) => ({
+  const nav = (["about", "work", "services", "experience", "articles", "contact"] as const).map((id) => ({
     label: dict.nav[id],
     href: id === "articles" ? localePath(lang, "/articles") : localePath(lang, `/#${id}`),
   }));
 
   return (
-    <footer data-theme="paper" className="grid-lines relative overflow-hidden border-t bg-background pt-12 text-foreground">
+    <footer data-theme="ink" className="relative overflow-hidden border-t bg-background pt-14 text-foreground">
       <Container>
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0">
-          <div>
-            <span className="flex size-10 items-center justify-center rounded-lg bg-accent font-display text-sm font-semibold tracking-tight text-accent-ink shadow-[0_0_30px_-4px_rgb(var(--accent)/0.9)]">
-              EB
-            </span>
+          <div className="lg:pr-10">
+            {/* L'esprit du studio (« Born in the dark. Built to create. »), à la première personne */}
+            <p className="text-2xl font-medium leading-[1.08] tracking-[-0.04em]">
+              <span className="block text-foreground/45">{dict.contact.signature[0]}</span>
+              <span className="block">{dict.contact.signature[1]}</span>
+            </p>
           </div>
           <ul className="flex flex-col gap-1.5">
             {nav.map((n) => (
@@ -70,7 +72,7 @@ export function Footer({ lang }: { lang: Lang }) {
       {/* Signature géante, coupée par le bas de page */}
       <p
         aria-hidden
-        className="pointer-events-none mt-16 select-none whitespace-nowrap px-4 pb-24 font-display text-[clamp(4rem,15.5vw,15rem)] font-medium uppercase leading-[0.7] tracking-[-0.06em] text-accent-soft/[0.14] [text-shadow:0_0_80px_rgb(47_107_255/0.45)] sm:px-8 sm:pb-0 lg:px-12"
+        className="pointer-events-none mt-16 select-none whitespace-nowrap px-4 pb-20 font-display text-[clamp(3.6rem,17.6vw,19rem)] font-medium uppercase leading-[0.72] tracking-[-0.07em] text-surfaceRaised sm:px-8 sm:pb-0 lg:px-12"
       >
         Elimane Ba
       </p>
