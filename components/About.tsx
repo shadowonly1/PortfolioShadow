@@ -53,7 +53,9 @@ export function About({ lang }: { lang: Lang }) {
         <div className="mt-20 grid gap-12 lg:mt-36 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-4">
             <ClipReveal className="relative aspect-[4/5] w-4/5 overflow-hidden bg-surface sm:w-1/2 lg:w-full">
-              <Image src="/images/portrait-about.jpg" alt={`${t.portraitAlt} ${profile.name}`} fill sizes="(min-width: 1024px) 30vw, 80vw" className="object-cover object-top" />
+              <Image src="/images/portrait-bureau.jpg" alt={`${t.portraitAlt} ${profile.name}`} fill sizes="(min-width: 1024px) 30vw, 80vw" className="object-cover object-top brightness-[0.84] contrast-[1.08] saturate-[0.85]" />
+              {/* Fondu vers le noir du site, sous le visage */}
+              <span aria-hidden className="absolute inset-0 bg-[linear-gradient(to_top,rgb(var(--background)/0.85),transparent_45%)]" />
             </ClipReveal>
             <p className="mt-6 max-w-sm text-[0.98rem] leading-relaxed text-foreground/75">{about.paragraphs[0]}</p>
             <div className="mt-6 flex flex-wrap gap-x-8 gap-y-3">

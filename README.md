@@ -20,7 +20,7 @@ filets fins, labels monospace numérotés, indigo utilisé avec parcimonie.
 - **Tokens** : variables CSS dans `app/globals.css` (`--background`, `--surface`, `--foreground`, `--muted`, `--accent`, `--accent-soft`), exposées dans `tailwind.config.ts`. Échelle `text-display-{xl,lg,md,sm}` + `text-label`.
 - **Direction artistique** : univers Shadow Design (noir presque neutre, une seule lumière), en bleu électrique `#315CFF`. Jetons dans `app/globals.css`.
 - **Typographies** : Space Grotesk (titres et texte), JetBrains Mono (libellés), hébergées dans `app/fonts/`.
-- **Films** : `public/videos/film1-*` (hero, le casque) et `film2-*` (à propos, les hologrammes), en 1080, 720 et portrait, sans texte incrusté (`components/Film.tsx`).
+- **Films** : `public/videos/film1-*` (hero, le casque « WELCOME ») et `film2-*` (à propos, les hologrammes), en 1080, 720 et portrait, sans texte incrusté (`components/Film.tsx`).
 - **Projets en scènes** : lumière et mise en page de chaque projet phare dans `lib/scenes.ts`.
 - **Motion** : primitives dans `components/Reveal.tsx` (`RevealText`, `Reveal`, `Hairline`, `ClipReveal`). Toutes respectent `prefers-reduced-motion`.
 - **Curseur** : pastille « VIEW + » sur les éléments `data-cursor="…"` (desktop uniquement).

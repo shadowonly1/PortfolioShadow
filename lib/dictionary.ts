@@ -24,11 +24,11 @@ const fr = {
   hero: {
     aria: "Présentation",
     h1: "Développeur Full-Stack, Web, Mobile & Backend",
-    lines: ["Je conçois.", "J'ingénie.", "Je donne vie", "à l'inédit."],
-    roles: ["Développeur Full-Stack", "Designer de produits numériques", "Creative Technologist"],
-    pitch: "Des produits numériques construits par le code, le design et l'innovation.",
-    cta: "Découvrir mes projets",
-    cta2: "Construisons ensemble",
+    lines: ["Ingénierie", "logicielle."],
+    role: "Développeur full-stack",
+    pitch: "Web, mobile et backend, de l'architecture à la production.",
+    cta: "Voir les projets",
+    cta2: "Me contacter",
   },
   about: {
     label: "L'esprit derrière le code",
@@ -241,11 +241,11 @@ const en: Dictionary = {
   hero: {
     aria: "Introduction",
     h1: "Full-Stack Developer, Web, Mobile & Backend",
-    lines: ["I design.", "I engineer.", "I create", "what's next."],
-    roles: ["Full-Stack Developer", "Digital Product Designer", "Creative Technologist"],
-    pitch: "Engineering digital products through code, design and innovation.",
-    cta: "Explore my work",
-    cta2: "Let's build something",
+    lines: ["Software", "engineering."],
+    role: "Full-stack developer",
+    pitch: "Web, mobile and backend, from architecture to production.",
+    cta: "View projects",
+    cta2: "Get in touch",
   },
   about: {
     label: "The mind behind the code",

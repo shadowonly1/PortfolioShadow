@@ -10,7 +10,8 @@ import { Container } from "./Container";
 import { Film } from "./Film";
 
 /**
- * Ouverture. Le film occupe tout l'écran, Elimane à droite, le titre à gauche dans l'ombre.
+ * Ouverture. Le film est cadré au centre : en paysage on le décale vers la droite pour laisser
+ * toute la colonne de gauche au texte, qui ne passe jamais sur le visage.
  * Au défilement, la caméra plonge vers la visière du casque : l'image grossit, la lumière bleue
  * envahit le cadre puis s'éteint sur le noir, et le chapitre suivant commence « à l'intérieur ».
  */
@@ -30,53 +31,44 @@ export function Hero({ lang }: { lang: Lang }) {
   return (
     <section ref={ref} id="top" aria-label={t.aria} data-theme="dark" data-nofx className="relative h-[190svh] bg-background text-foreground motion-reduce:h-[100svh]">
       <div className="sticky top-0 h-[100svh] min-h-[34rem] overflow-hidden">
-        <motion.div style={{ scale: still ? 1 : scale }} className="absolute inset-0 origin-[55%_24%] will-change-transform landscape:origin-[68%_26%]">
-          <Film name="film1" priority />
+        <motion.div style={{ scale: still ? 1 : scale }} className="absolute inset-0 origin-[50%_33%] will-change-transform landscape:origin-[68%_38%]">
+          <div className="absolute inset-0 portrait:-translate-y-[4%] landscape:translate-x-[18%]">
+            <Film name="film1" priority />
+          </div>
         </motion.div>
 
-        {/* Ombres de cadrage : le texte repose sur du noir, jamais sur le visage. */}
-        <div aria-hidden className="absolute inset-0 bg-[linear-gradient(to_top,rgb(var(--background))_4%,rgb(var(--background)/0.88)_38%,transparent_66%)] landscape:bg-[linear-gradient(to_top,rgb(var(--background))_0%,transparent_38%),linear-gradient(to_right,rgb(var(--background)/0.8),transparent_58%)]" />
-        <div aria-hidden className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-background/80 to-transparent" />
-        <motion.div aria-hidden style={still ? { opacity: 0 } : { opacity: light }} className="absolute inset-0 bg-[radial-gradient(circle_at_55%_24%,rgb(var(--accent-soft)),rgb(var(--accent)/0.75)_22%,transparent_62%)] landscape:bg-[radial-gradient(circle_at_68%_26%,rgb(var(--accent-soft)),rgb(var(--accent)/0.75)_22%,transparent_62%)]" />
+        {/* Lumière bleue rasante sur le bord droit, puis ombres de cadrage sous le texte. */}
+        <div aria-hidden className="absolute inset-0 hidden bg-[radial-gradient(48%_95%_at_108%_50%,rgb(var(--accent)/0.24),rgb(var(--accent)/0.07)_55%,transparent)] landscape:block" />
+        <div aria-hidden className="absolute inset-0 bg-[linear-gradient(to_top,rgb(var(--background))_24%,rgb(var(--background)/0.75)_40%,transparent_56%)] landscape:bg-[linear-gradient(to_right,rgb(var(--background))_18%,rgb(var(--background)/0.75)_38%,transparent_54%),linear-gradient(to_top,rgb(var(--background)),transparent_22%)]" />
+        <motion.div aria-hidden style={still ? { opacity: 0 } : { opacity: light }} className="absolute inset-0 bg-[radial-gradient(circle_at_50%_33%,rgb(var(--accent-soft)),rgb(var(--accent)/0.75)_22%,transparent_62%)] landscape:bg-[radial-gradient(circle_at_68%_38%,rgb(var(--accent-soft)),rgb(var(--accent)/0.75)_22%,transparent_62%)]" />
         <motion.div aria-hidden style={still ? { opacity: 0 } : { opacity: dark }} className="absolute inset-0 bg-background" />
 
         <motion.div style={still ? { y: 0, opacity: 1 } : { y: textY, opacity: textOpacity }} className="absolute inset-0">
           <div aria-hidden className="viewfinder absolute inset-x-4 bottom-4 top-[var(--header-h)] hidden sm:inset-x-8 sm:bottom-8 md:block" />
           <Container className="flex h-full flex-col justify-end pb-8 sm:pb-20 md:pb-[clamp(3.5rem,9svh,6rem)]">
-            <div className="grid items-end gap-7 md:px-6 lg:grid-cols-12">
-              <div className="lg:col-span-8">
-                <p className="fade-in flex flex-wrap items-baseline gap-x-4 gap-y-1 [--d:0.5s]">
-                  <span className="text-lg font-medium tracking-[-0.02em] sm:text-xl">{profile.name}</span>
-                  <span className="kicker text-accent-soft lg:hidden">{t.roles[0]}</span>
-                </p>
-                <h1 className="headline mt-4 text-[clamp(2.3rem,11.2vw,4.4rem)] md:text-[clamp(3.4rem,min(6.7vw,13svh),8rem)]">
-                  <span className="sr-only">
-                    {profile.name}, {t.h1}.{" "}
-                  </span>
-                  {t.lines.map((line, i) => (
-                    <span key={line} className="line-mask">
-                      <span className="line-in" style={{ "--d": `${0.55 + i * 0.12}s` } as React.CSSProperties}>
-                        {line}{" "}
-                      </span>
+            <div className="md:px-6 landscape:max-w-[46rem] landscape:lg:max-w-[52vw]">
+              <p className="fade-in kicker text-accent-soft [--d:0.5s]">
+                {profile.name} — {t.role}
+              </p>
+              <h1 className="headline mt-5 text-[clamp(2.6rem,13.2vw,5.4rem)] md:text-[clamp(2.8rem,min(6.6vw,14svh),7.4rem)]">
+                <span className="sr-only">
+                  {profile.name}, {t.h1}.{" "}
+                </span>
+                {t.lines.map((line, i) => (
+                  <span key={line} className="line-mask">
+                    <span className="line-in" style={{ "--d": `${0.55 + i * 0.12}s` } as React.CSSProperties}>
+                      {line}{" "}
                     </span>
-                  ))}
-                </h1>
-              </div>
-
-              <div className="fade-in flex flex-col gap-6 [--d:1.2s] lg:col-span-4 lg:pb-2">
-                <ul className="hidden flex-col gap-2 border-l border-accent pl-4 lg:flex">
-                  {t.roles.map((r) => (
-                    <li key={r} className="kicker text-foreground">
-                      {r}
-                    </li>
-                  ))}
-                </ul>
-                <p className="max-w-sm text-[0.98rem] leading-relaxed text-foreground/80">{t.pitch}</p>
-                <div className="flex flex-wrap gap-3">
-                  <a href="#work" className="btn btn-solid max-sm:flex-1">
+                  </span>
+                ))}
+              </h1>
+              <div className="fade-in mt-6 [--d:1.2s] sm:mt-[clamp(1rem,3.4svh,2rem)]">
+                <p className="max-w-lg text-[0.98rem] leading-relaxed text-foreground/80 sm:text-[1.05rem]">{t.pitch}</p>
+                <div className="mt-6 flex gap-3 sm:mt-[clamp(1rem,3.4svh,2rem)]">
+                  <a href="#work" className="btn btn-solid max-sm:flex-1 max-sm:px-3">
                     {t.cta} <span aria-hidden>→</span>
                   </a>
-                  <a href="#contact" className="btn btn-line max-sm:flex-1">
+                  <a href="#contact" className="btn btn-line max-sm:flex-1 max-sm:px-3">
                     {t.cta2}
                   </a>
                 </div>
