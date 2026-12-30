@@ -73,9 +73,9 @@ export const projectsEn: Record<string, ProjectText> = {
     architecture:
       "A Laravel backend exposing a REST API consumed by two Flutter apps (Rider, Driver) and an admin panel. MySQL for persistence, Firebase (FCM) for real-time notifications, Stripe for payments, Google Maps Platform for geolocation and ride tracking.",
     results: [
-      "Two separate mobile apps published (Rider and Driver)",
-      "Payment system and digital wallet running in production",
-      "Admin panel for real-time tracking of rides, drivers and payments",
+      "Riders and drivers each have their own app, published for the New York market",
+      "Riders pay in the app; drivers track earnings and request payouts from their wallet",
+      "The team sees rides, drivers and payments in real time, on one screen",
     ],
     lessons:
       "Designing for two user profiles from the architecture stage — not as an afterthought — avoids heavy technical debt on a multi-app product. A clear separation of roles in the API was the most structuring decision of the project.",
@@ -109,9 +109,9 @@ export const projectsEn: Record<string, ProjectText> = {
       "Fast geographic map search with PostGIS",
     ],
     results: [
-      "Web, mobile app, API and back office in a single repository",
-      "Property Passport, map of listings, publishing, moderation and account verification",
-      "Interface designed in Figma, in light and dark mode, with an accessibility review",
+      "Every property has a “passport”: owner identity, location, photos and availability, checked and dated",
+      "Tenants search on a map and see whether a listing is still current",
+      "Website, mobile app and admin area share the same rules",
     ],
     lessons:
       "On a trust platform, data quality matters more than volume: the whole model was built around verification and freshness, not the number of listings.",
@@ -137,9 +137,10 @@ export const projectsEn: Record<string, ProjectText> = {
       "Database isolation inside a shared Supabase project, with non-superuser PostgreSQL roles",
     ],
     results: [
-      "In production at kasly.odacestudio.com since October 17, 2026",
-      "Integration tests on a temporary PostgreSQL database and an end-to-end test in production",
-      "Brand identity designed alongside: logo, color palette and app icon",
+      "The shop takes cash, Wave, Orange Money or card, and stock updates itself",
+      "A sale is never counted twice, even after a double click or a network cut",
+      "Each cashier, manager and admin only sees what concerns them",
+      "In service since October 17, 2026",
     ],
     lessons:
       "On a point-of-sale system, the reliability of a sale matters more than anything else: guaranteeing that a checkout is never recorded twice shaped the whole data layer.",
@@ -167,9 +168,10 @@ export const projectsEn: Record<string, ProjectText> = {
       "AI tools limited to what the user's permissions allow, verified by attack tests",
     ],
     results: [
-      "19 modules built and tested, live at shadow.elimaneba.dev (private access)",
-      "End-to-end journeys tested on Chromium and WebKit, 0 WCAG AA violations on audited pages",
-      "Dashboard and search under 100 ms for 30,000 tasks",
+      "A studio's clients, projects, quotes, invoices and calendar in a single tool",
+      "AI prepares the work, but nothing sensitive goes out without human approval",
+      "Can also be driven by voice, in French or Wolof",
+      "Live with private access, with search under 100 ms across 30,000 tasks",
     ],
     lessons:
       "Useful everyday AI isn't the kind that does everything on its own: it's the kind where every important action goes through an approval, leaving a trace that can't be erased.",
@@ -198,9 +200,10 @@ export const projectsEn: Record<string, ProjectText> = {
       "Customer photos stripped of location data before publishing",
     ],
     results: [
-      "Live at galsenshein.com",
-      "43 Playwright end-to-end scenarios, plus unit and integration tests",
-      "Visual identity and share visuals designed alongside",
+      "Customers estimate their basket in CFA francs, then order on WhatsApp with a message already written",
+      "The owner updates her own prices, promotions and shipping dates",
+      "A website and a visual identity created together, live at galsenshein.com",
+      "43 user journeys checked automatically at every change",
     ],
     lessons:
       "When the client sells on WhatsApp, the best website is the one that gets people back there fastest: no cart to invent, just the right information and a message already written.",
@@ -229,10 +232,10 @@ export const projectsEn: Record<string, ProjectText> = {
       "Order lines frozen so history and margins stay accurate when a product changes",
     ],
     results: [
+      "Sales, stock, repairs and cargo shipments, once tracked by hand, now live in one place",
+      "Customers order online and pay on delivery",
+      "Reports come out in Excel or PDF in a few clicks",
       "Live at ebm.sn",
-      "Store, administration, repairs, cargo, reports and security complete",
-      "Unit, PostgreSQL integration and end-to-end tests",
-      "Wave, Orange Money and card payments planned only with server-side verification by the provider",
     ],
     lessons:
       "Several trades in one business means one customer and one stock seen from different angles: separating \"customer\" from \"online account\" simplified everything.",
@@ -261,9 +264,10 @@ export const projectsEn: Record<string, ProjectText> = {
       "No business decision invented: fares, schedules and stops stay configurable until APROSI validates them",
     ],
     results: [
-      "Backend, dashboard and conductor app complete",
-      "61 backend tests and 7 mobile tests, verified on PostgreSQL",
-      "Wave and Orange Money reconciliation ready, connectors to be enabled with official credentials",
+      "The conductor sells and prints a ticket on the bus, even with no network",
+      "Every shift ends with a cash-gap report: revenue is traceable",
+      "The administration follows sales by bus, route and conductor",
+      "App, dashboard and server complete; Wave and Orange Money payments ready to be enabled",
     ],
     lessons:
       "On a bus, the network is an assumption, not a guarantee: designing sales offline-first made everything else simpler.",
@@ -322,9 +326,10 @@ export const projectsEn: Record<string, ProjectText> = {
       "Security: accounts approved by the administration, lockout after 5 failures, rate limiting, right to erasure",
     ],
     results: [
-      "Employee and restaurant apps, back office and server deployed in production; app published on the App Store",
-      "84 automated tests (66 server-side, 18 mobile) and load tests before going live",
-      "Proposed to management to replace SenPass, with 13 additional features",
+      "A meal is validated in one second with a simple scan, even when the network drops at rush hour",
+      "Used tickets feed payroll and restaurant payments, with nothing to re-enter",
+      "In production, with the app published on the App Store",
+      "84 automated checks and load tests before opening",
     ],
     lessons:
       "An internal tool is judged in the field: the real challenge wasn't the QR code, but a lunchtime queue with a network that drops. Burst and offline modes were designed for that exact moment.",
@@ -511,7 +516,7 @@ export const projectsEn: Record<string, ProjectText> = {
 export const designAltEn: Record<string, string> = {
   "/images/logo/mayma-polo.jpg": "MayMa Transport & Logistics identity — embroidered polo shirts",
   "/images/galsen-shein-affiche.jpg": "Launch poster for the GALSEN SHEIN by Pathé website",
-  "/images/logo/DESIGN SHADOWONLY.jpg": "ShadowOnly visual identity",
+  "/images/logo/DESIGN SHADOWONLY.jpg": "Shadow visual identity",
   "/images/logo/3f1cd391042f41bb0f95600a57bcd616.jpg": "Visual identity — stationery and packaging",
   "/images/logo/ramadan design.jpg": "Communication visual — Ramadan",
   "/images/logo/d002469b093c36baae1db36c29de46fd.jpg": "Visual identity — brand applications",
@@ -538,7 +543,7 @@ export const designAltEn: Record<string, string> = {
   "/images/logo/8d23ee4d579700e9194cd437005043ed.jpg": "Packaging mockup — bag",
   "/images/logo/bag.jpg": "Packaging mockup / bag",
   "/images/logo/madya-removebg-preview.png": "Madya logo — variant",
-  "/images/logo/logo-shadow.png": "Personal logo — ShadowOnly",
+  "/images/logo/logo-shadow.png": "Shadow logo",
   "/images/logo/20260102_001348_0000.png": "Khalil Style logo",
   "/images/logo/LOGO JAUNE-100.jpg": "Never Diambatt Club logo",
   "/images/logo/Logo MADYA@2x-100.jpg": "Madya logo",
@@ -629,17 +634,32 @@ export const shortNamesEn: Record<string, string> = {
 export const keyFactsEn: Record<string, { value: string; label: string }[]> = {
   orbitsx: [
     { value: "2", label: "published apps" },
-    { value: "NYC", label: "market" },
-    { value: "Stripe", label: "payments" },
+    { value: "New York", label: "market" },
+    { value: "Real time", label: "ride tracking" },
   ],
   "aprosi-tickets": [
-    { value: "84", label: "automated tests" },
-    { value: "3", label: "applications" },
-    { value: "+13", label: "features vs SenPass" },
+    { value: "1 s", label: "to validate a meal" },
+    { value: "Offline", label: "scanning continues" },
+    { value: "App Store", label: "published app" },
+  ],
+  kasly: [
+    { value: "4", label: "payment methods" },
+    { value: "0", label: "duplicate sales" },
+    { value: "Oct. 2026", label: "in service" },
+  ],
+  "galsen-shein": [
+    { value: "WhatsApp", label: "one-tap ordering" },
+    { value: "100%", label: "editable by the owner" },
+    { value: "CFA", label: "basket estimate" },
+  ],
+  ebm: [
+    { value: "4", label: "businesses in one" },
+    { value: "On delivery", label: "payment" },
+    { value: "Excel, PDF", label: "reports" },
   ],
   chezvous: [
     { value: "3", label: "platforms" },
-    { value: "7", label: "roles" },
-    { value: "PostGIS", label: "map search" },
+    { value: "Passport", label: "for every property" },
+    { value: "Dakar", label: "first city" },
   ],
 };

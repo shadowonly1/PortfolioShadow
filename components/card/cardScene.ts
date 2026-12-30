@@ -54,9 +54,9 @@ const NOISE = /* glsl */ `
 `;
 
 /** Repères dans l'image du portrait, en fractions : centre de la visière, rayon de l'anneau. */
-const VISOR_Y = 0.352;
+const VISOR_Y = 0.4333;
 const RING = 0.33;
-const PORTRAIT_RATIO = 1008 / 1400;
+const PORTRAIT_RATIO = 1149 / 1400;
 
 /** Portrait affiché sous la scène 3D, en pixels : centre horizontal, haut, largeur. */
 export type PortraitBox = { cx: number; top: number; width: number };

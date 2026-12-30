@@ -364,9 +364,9 @@ html {
   --pw: min(143vw, 88svh, 60rem);
   position: absolute;
   left: 50%;
-  top: calc(env(safe-area-inset-top) + 0.75rem + max(0px, (100svh - 41rem) * 0.3));
+  top: calc(env(safe-area-inset-top) + var(--pw) * -0.052 + max(0px, (100svh - 41rem) * 0.3));
   width: var(--pw);
-  aspect-ratio: 1400 / 1008;
+  aspect-ratio: 1400 / 1149;
   margin-left: calc(var(--pw) / -2);
 }
 .welcome-halo {

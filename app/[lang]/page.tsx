@@ -12,6 +12,7 @@ import { MobileCta } from "@/components/MobileCta";
 import { SelectedWork } from "@/components/SelectedWork";
 import { Showreel } from "@/components/Showreel";
 import { TechBand } from "@/components/TechBand";
+import { Testimonials } from "@/components/Testimonials";
 import { TextFx } from "@/components/TextFx";
 import type { Lang } from "@/lib/i18n";
 
@@ -32,6 +33,7 @@ export default function Home({ params }: { params: { lang: Lang } }) {
         <Showreel lang={lang} />
         <DesignShowcase lang={lang} />
         <Clients lang={lang} />
+        <Testimonials lang={lang} />
         <Contact lang={lang} />
       </main>
       <Footer lang={lang} />

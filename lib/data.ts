@@ -1,6 +1,6 @@
 export const profile = {
   name: "Elimane BA",
-  alias: "ShadowOnly — THE DSGN GEEK",
+  alias: "Fondateur de Shadow",
   role: "Développeur Web, Mobile & Backend",
   location: "Dakar, Sénégal",
   email: "elimaneba3@gmail.com",
@@ -120,9 +120,9 @@ export const projects: Project[] = [
     architecture:
       "Backend Laravel exposant une API REST consommée par deux apps Flutter (Passager, Chauffeur) et un panel d'administration. MySQL pour la persistance, Firebase (FCM) pour les notifications temps réel, Stripe pour les paiements, Google Maps Platform pour la géolocalisation et le suivi des courses.",
     results: [
-      "Deux applications mobiles distinctes publiées (Passager et Chauffeur)",
-      "Système de paiement et portefeuille numérique opérationnel en production",
-      "Panel d'administration permettant le suivi des courses, chauffeurs et paiements en temps réel",
+      "Passagers et chauffeurs ont chacun leur application, publiée pour le marché de New York",
+      "Le passager paie dans l'application ; le chauffeur suit ses gains et demande ses retraits depuis son portefeuille",
+      "L'équipe voit les courses, les chauffeurs et les paiements en temps réel, sur un seul écran",
     ],
     lessons:
       "Concevoir pour deux profils utilisateurs dès l'architecture — pas après coup — évite une dette technique lourde sur un produit multi-apps. La séparation claire des rôles côté API a été la décision la plus structurante du projet.",
@@ -176,9 +176,9 @@ export const projects: Project[] = [
       "Recherche géographique rapide sur carte avec PostGIS",
     ],
     results: [
-      "Web, application mobile, API et back-office réunis dans un même dépôt",
-      "Passeport du Bien, carte des offres, publication, modération et vérification des comptes",
-      "Interface conçue sur Figma, en mode clair et sombre, avec revue d'accessibilité",
+      "Chaque bien a un « passeport » : identité de l'annonceur, localisation, photos et disponibilité vérifiées et datées",
+      "Le locataire cherche sur une carte et voit si l'annonce est encore d'actualité",
+      "Site web, application mobile et espace d'administration partagent les mêmes règles",
     ],
     lessons:
       "Sur une plateforme de confiance, la donnée vaut plus que le volume : tout le modèle a été pensé autour de la vérification et de la fraîcheur, pas du nombre d'annonces.",
@@ -213,9 +213,10 @@ export const projects: Project[] = [
       "Isolation de la base dans un projet Supabase partagé, avec des rôles PostgreSQL sans privilège superutilisateur",
     ],
     results: [
-      "En production sur kasly.odacestudio.com depuis le 17 octobre 2026",
-      "Tests d'intégration sur une base PostgreSQL temporaire et test de bout en bout en production",
-      "Identité visuelle de la marque conçue en parallèle : logo, palette et icône d'app",
+      "La boutique encaisse en espèces, Wave, Orange Money ou carte, et le stock se met à jour tout seul",
+      "Une vente n'est jamais comptée deux fois, même après un double clic ou une coupure de réseau",
+      "Chaque caissier, gérant et administrateur ne voit que ce qui le concerne",
+      "En service depuis le 17 octobre 2026",
     ],
     lessons:
       "Sur une caisse, la fiabilité d'une vente compte plus que tout le reste : garantir qu'un encaissement ne soit jamais enregistré deux fois a structuré toute la couche de données.",
@@ -249,9 +250,10 @@ export const projects: Project[] = [
       "Outils IA limités à ce que les droits de l'utilisateur autorisent, vérifié par des tests d'attaque",
     ],
     results: [
-      "19 modules construits et testés, en ligne sur shadow.elimaneba.dev (accès privé)",
-      "Parcours de bout en bout testés sous Chromium et WebKit, 0 violation WCAG AA sur les pages auditées",
-      "Tableau de bord et recherche sous 100 ms pour 30 000 tâches",
+      "Clients, projets, devis, factures et agenda d'un studio, dans un seul outil",
+      "L'IA prépare le travail, mais rien de sensible ne part sans une validation humaine",
+      "Se pilote aussi à la voix, en français ou en wolof",
+      "En ligne en accès privé, avec une recherche en moins de 100 ms sur 30 000 tâches",
     ],
     lessons:
       "Une IA utile au quotidien n'est pas celle qui fait tout seule : c'est celle dont chaque action importante passe par une validation, avec une trace qu'on ne peut pas effacer.",
@@ -293,9 +295,10 @@ export const projects: Project[] = [
       "Photos des clientes nettoyées de leurs données de localisation avant publication",
     ],
     results: [
-      "En ligne sur galsenshein.com",
-      "43 scénarios de bout en bout Playwright, plus des tests unitaires et d'intégration",
-      "Identité visuelle et visuels de partage conçus en parallèle",
+      "La cliente estime son panier en francs CFA, puis commande sur WhatsApp avec un message déjà écrit",
+      "La propriétaire change seule ses tarifs, ses promotions et ses dates de groupage",
+      "Un site et une identité visuelle créés ensemble, en ligne sur galsenshein.com",
+      "43 parcours vérifiés automatiquement à chaque modification",
     ],
     lessons:
       "Quand la cliente vend sur WhatsApp, le meilleur site est celui qui y ramène le plus vite : pas de panier à inventer, juste les bonnes informations et un message déjà rédigé.",
@@ -334,10 +337,10 @@ export const projects: Project[] = [
       "Lignes de commande figées pour que l'historique et les marges restent exacts quand un produit change",
     ],
     results: [
+      "Ventes, stocks, réparations et envois cargo, suivis à la main avant, sont réunis au même endroit",
+      "Les clients commandent en ligne et paient à la livraison",
+      "Les rapports sortent en Excel ou en PDF en quelques clics",
       "En ligne sur ebm.sn",
-      "Boutique, administration, réparations, cargo, rapports et sécurité terminés",
-      "Tests unitaires, d'intégration PostgreSQL et de bout en bout",
-      "Paiement Wave, Orange Money et carte prévu uniquement avec vérification serveur du prestataire",
     ],
     lessons:
       "Plusieurs métiers dans une même entreprise, c'est un seul client et un seul stock vus sous des angles différents : séparer « client » et « compte en ligne » a tout simplifié.",
@@ -379,9 +382,10 @@ export const projects: Project[] = [
       "Aucune décision métier inventée : tarifs, horaires et arrêts restent paramétrables tant que l'APROSI ne les a pas validés",
     ],
     results: [
-      "Backend, tableau de bord et application receveur terminés",
-      "61 tests backend et 7 tests mobiles, vérifiés sur PostgreSQL",
-      "Rapprochement Wave et Orange Money prêt, connecteurs à activer avec les identifiants officiels",
+      "Le receveur vend et imprime un ticket dans le bus, même sans réseau",
+      "Chaque fin de service indique l'écart de caisse : les recettes sont traçables",
+      "L'administration suit les ventes par bus, par trajet et par receveur",
+      "Application, tableau de bord et serveur terminés ; paiements Wave et Orange Money prêts à être activés",
     ],
     lessons:
       "Dans un bus, le réseau est une hypothèse, pas une garantie : concevoir la vente hors-ligne d'abord a rendu tout le reste plus simple.",
@@ -466,9 +470,10 @@ export const projects: Project[] = [
       "Sécurité : comptes validés par l'administration, blocage après 5 échecs, limitation de débit, droit à l'effacement",
     ],
     results: [
-      "Applications agent et restaurant, back-office et serveur déployés en production ; app publiée sur l'App Store",
-      "84 tests automatisés (66 côté serveur, 18 côté mobile) et tests de charge avant la mise en production",
-      "Proposé à la direction pour remplacer SenPass, avec 13 fonctions supplémentaires",
+      "Un repas se valide en une seconde, d'un simple scan, même quand le réseau coupe à l'heure de pointe",
+      "Les tickets consommés alimentent la paie et le règlement des restaurants, sans rien ressaisir",
+      "En production, avec l'application publiée sur l'App Store",
+      "84 contrôles automatiques et des tests de charge avant l'ouverture",
     ],
     lessons:
       "Un outil interne se juge sur le terrain : le vrai défi n'était pas le QR code, mais une file d'attente à midi avec un réseau qui coupe. Le mode rafale et le mode hors-ligne ont été pensés pour ce moment-là.",
@@ -751,7 +756,7 @@ export const designWorks: DesignWork[] = [
   { src: "/images/logo/8d23ee4d579700e9194cd437005043ed.jpg", alt: "Mockup packaging — sac" },
   { src: "/images/logo/bag.jpg", alt: "Mockup packaging / sac" },
   { src: "/images/logo/madya-removebg-preview.png", alt: "Logo Madya — variante" },
-  { src: "/images/logo/logo-shadow.png", alt: "Logo personnel — ShadowOnly" },
+  { src: "/images/logo/logo-shadow.png", alt: "Logo Shadow" },
   { src: "/images/logo/20260102_001348_0000.png", alt: "Logo Khalil Style" },
   { src: "/images/logo/LOGO JAUNE-100.jpg", alt: "Logo Never Diambatt Club" },
   { src: "/images/logo/Logo MADYA@2x-100.jpg", alt: "Logo Madya" },

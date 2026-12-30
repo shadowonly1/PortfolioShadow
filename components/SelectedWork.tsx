@@ -9,15 +9,18 @@ import { ProjectScenes } from "./ProjectScenes";
 
 /** Couverture des projets de l'index (vraies captures du projet). */
 const covers: Record<string, string> = {
+  chezvous: "/images/chezvous-home.jpg",
+  "shadow-ai": "/images/shadow-ai-live-1.jpg",
+  "shadow-design": "/images/shadow-design-1.jpg",
   "aprosi-materiaux": "/images/aprosi (3).png",
   "nioro-du-rip": "/images/nioro-1.png",
   "aprosi-site-institutionnel": "/images/aprosi-site-1.jpg",
   "aprosi-billetterie": "/images/aprosi-billetterie-admin.jpg",
   dawiko: "/images/dawiko-brand-board.jpg",
 };
-const indexOrder = ["aprosi-materiaux", "nioro-du-rip", "aprosi-site-institutionnel", "dawiko", "aprosi-billetterie"];
+const indexOrder = ["chezvous", "shadow-ai", "aprosi-billetterie", "nioro-du-rip", "aprosi-materiaux", "aprosi-site-institutionnel", "shadow-design", "dawiko"];
 
-/** Chapitre 2 : huit projets en scènes plein écran, puis l'index du reste de la collection. */
+/** Chapitre 2 : cinq projets en scènes plein écran, puis l'index du reste de la collection. */
 export function SelectedWork({ lang }: { lang: Lang }) {
   const t = getDictionary(lang).work;
   const { projects, projectCategory, shortNames, keyFacts } = getContent(lang);

@@ -13,7 +13,7 @@ export function ConsoleEasterEgg() {
     ].join(";");
 
     console.log(
-      "%c</> ShadowOnly — THE DSGN GEEK",
+      "%c</> Elimane BA, fondateur de Shadow",
       styles
     );
     console.log(

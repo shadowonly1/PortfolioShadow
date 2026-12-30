@@ -37,7 +37,7 @@ export function siteGraph(lang: Lang) {
         "@id": ids.website,
         url: siteUrl,
         name: "Elimane Ba — Portfolio",
-        alternateName: ["Elimane Ba", "elimaneba.dev", "ShadowOnly"],
+        alternateName: ["Elimane Ba", "elimaneba.dev"],
         inLanguage: ["fr-FR", "en-US"],
         publisher: { "@id": ids.person },
       },
@@ -57,15 +57,15 @@ export function siteGraph(lang: Lang) {
         name: profile.name,
         givenName: "Elimane",
         familyName: "Ba",
-        alternateName: ["Elimane Ba", "ShadowOnly", "THE DSGN GEEK"],
+        alternateName: ["Elimane Ba"],
         url: siteUrl,
         image: `${siteUrl}/images/portrait-bureau.jpg`,
         email: `mailto:${profile.email}`,
         telephone: profile.phone.replace(/\s/g, ""),
         jobTitle: en ? "Full-Stack Developer — Web, Mobile & Backend" : "Développeur Full-Stack — Web, Mobile & Backend",
         description: en
-          ? "Full-stack Web, Mobile & Backend developer and Adobe-certified graphic designer based in Dakar, Senegal. Founder of Shadow Design."
-          : "Développeur full-stack Web, Mobile & Backend et designer graphique certifié Adobe, basé à Dakar, Sénégal. Fondateur de Shadow Design.",
+          ? "Full-stack Web, Mobile & Backend developer and Adobe-certified graphic designer based in Dakar, Senegal. Founder of Shadow."
+          : "Développeur full-stack Web, Mobile & Backend et designer graphique certifié Adobe, basé à Dakar, Sénégal. Fondateur de Shadow.",
         address: { "@type": "PostalAddress", addressLocality: "Dakar", addressCountry: "SN" },
         nationality: { "@type": "Country", name: "Senegal" },
         worksFor: {
@@ -93,7 +93,8 @@ export function siteGraph(lang: Lang) {
       {
         "@type": "Organization",
         "@id": ids.shadow,
-        name: "Shadow Design",
+        name: "Shadow",
+        alternateName: "Shadow Design",
         url: "https://design.elimaneba.dev",
         slogan: "Born in the dark. Built to create.",
         sameAs: [profile.linkedin, profile.instagram],

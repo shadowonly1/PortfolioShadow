@@ -122,17 +122,32 @@ export const shortNames: Record<string, string> = {
 export const keyFacts: Record<string, { value: string; label: string }[]> = {
   orbitsx: [
     { value: "2", label: "apps publiées" },
-    { value: "NYC", label: "marché" },
-    { value: "Stripe", label: "paiements" },
+    { value: "New York", label: "marché" },
+    { value: "Temps réel", label: "suivi des courses" },
   ],
   "aprosi-tickets": [
-    { value: "84", label: "tests automatisés" },
-    { value: "3", label: "applications" },
-    { value: "+13", label: "fonctions vs SenPass" },
+    { value: "1 s", label: "pour valider un repas" },
+    { value: "Hors ligne", label: "le scan continue" },
+    { value: "App Store", label: "application publiée" },
+  ],
+  kasly: [
+    { value: "4", label: "moyens de paiement" },
+    { value: "0", label: "vente en double" },
+    { value: "Oct. 2026", label: "en service" },
+  ],
+  "galsen-shein": [
+    { value: "WhatsApp", label: "commande en un geste" },
+    { value: "100 %", label: "modifiable par la cliente" },
+    { value: "F CFA", label: "panier estimé" },
+  ],
+  ebm: [
+    { value: "4", label: "activités réunies" },
+    { value: "À la livraison", label: "paiement" },
+    { value: "Excel, PDF", label: "rapports" },
   ],
   chezvous: [
     { value: "3", label: "plateformes" },
-    { value: "7", label: "rôles" },
-    { value: "PostGIS", label: "recherche carte" },
+    { value: "Passeport", label: "pour chaque bien" },
+    { value: "Dakar", label: "première ville" },
   ],
 };
