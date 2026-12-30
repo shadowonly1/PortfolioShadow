@@ -1,7 +1,16 @@
+import { profile } from "./data";
 import type { Lang } from "./i18n";
 
 /** Expérience de la carte NFC (/card et /en/card) : la carte s'anime avec la voix off, puis l'écran d'accueil. */
 export const VCARD_PATH = "/elimane-ba.vcf";
+
+/** Coordonnées propres à la carte : elles remplacent celles du portfolio sur /card et dans la fiche contact. */
+export const cardProfile = {
+  ...profile,
+  email: "elimaneba3@gmail.com",
+  instagram: "https://www.instagram.com/weareshadowgroup",
+  linkedin: "https://www.linkedin.com/company/145477479/",
+};
 
 const fr = {
   meta: {

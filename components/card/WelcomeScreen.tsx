@@ -3,18 +3,17 @@
 import { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { FaBehance, FaGithub, FaInstagram, FaLinkedinIn, FaWhatsapp, FaXTwitter } from "react-icons/fa6";
-import { VCARD_PATH, type CardText } from "@/lib/card";
-import { profile } from "@/lib/data";
+import { cardProfile, VCARD_PATH, type CardText } from "@/lib/card";
 import { localePath, type Lang } from "@/lib/i18n";
 import { EASE } from "../Reveal";
 
 const socials = [
-  { name: "WhatsApp", href: `https://wa.me/${profile.phone.replace(/\D/g, "")}`, Icon: FaWhatsapp },
-  { name: "LinkedIn", href: profile.linkedin, Icon: FaLinkedinIn },
-  { name: "Instagram", href: profile.instagram, Icon: FaInstagram },
-  { name: "GitHub", href: profile.github, Icon: FaGithub },
-  { name: "X", href: profile.twitter, Icon: FaXTwitter },
-  { name: "Behance", href: profile.behance, Icon: FaBehance },
+  { name: "WhatsApp", href: `https://wa.me/${cardProfile.phone.replace(/\D/g, "")}`, Icon: FaWhatsapp },
+  { name: "LinkedIn", href: cardProfile.linkedin, Icon: FaLinkedinIn },
+  { name: "Instagram", href: cardProfile.instagram, Icon: FaInstagram },
+  { name: "GitHub", href: cardProfile.github, Icon: FaGithub },
+  { name: "X", href: cardProfile.twitter, Icon: FaXTwitter },
+  { name: "Behance", href: cardProfile.behance, Icon: FaBehance },
 ];
 
 /** Accueil : le titre et les actions, posés sous le portrait (voir WelcomePortrait). */
