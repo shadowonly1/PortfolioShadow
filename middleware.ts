@@ -24,6 +24,17 @@ export function middleware(request: NextRequest) {
     return NextResponse.redirect(url);
   }
 
+  // Carte NFC : une seule adresse dans la puce. Sans choix déjà fait, la langue du téléphone décide.
+  if (pathname === "/card") {
+    const chosen = request.cookies.get(LANG_COOKIE)?.value;
+    const phone = request.headers.get("accept-language")?.trim().toLowerCase() ?? "";
+    if (chosen ? chosen === "en" : phone !== "" && !phone.startsWith("fr")) {
+      const url = request.nextUrl.clone();
+      url.pathname = "/en/card";
+      return NextResponse.redirect(url);
+    }
+  }
+
   const url = request.nextUrl.clone();
   url.pathname = `/fr${pathname}`;
   return NextResponse.rewrite(url);

@@ -81,3 +81,17 @@ L'alias **ShadowOnly — THE DSGN GEEK** apparaît discrètement dans le footer 
 
 Favicon : `public/favicon.ico` (16 à 64 px), `public/icon-192.png` et `public/apple-touch-icon.png`,
 recadrés en carré depuis `public/images/favicon.png`.
+
+## Carte NFC (`/card` et `/en/card`)
+
+Adresse à écrire dans la puce : `https://www.elimaneba.dev/card` (la langue suit celle du téléphone).
+
+**Mettre la vidéo de présentation** : déposer les fichiers dans `public/videos/carte/`, puis publier. Aucun code à modifier.
+
+| Fichier | Rôle |
+| --- | --- |
+| `intro.mp4` | la vidéo, en portrait 9:16, H.264, idéalement 720 × 1280 et moins de 8 Mo |
+| `intro.jpg` | image d'attente (facultatif) |
+| `intro.vtt`, `intro-en.vtt` | sous-titres français et anglais (facultatifs) |
+
+Tant que `intro.mp4` n'existe pas, la scène joue le film « WELCOME » avec les phrases de `lib/card.ts`.

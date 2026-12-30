@@ -268,3 +268,206 @@ html {
     transform: none;
   }
 }
+
+/* ---------- Carte NFC (/card) ---------- */
+
+.card-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(70% 42% at 50% 50%, rgb(var(--accent) / 0.17), transparent 72%);
+  transition: opacity 1.6s ease;
+}
+.card-scroll {
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+.card-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.eb-metal {
+  -webkit-mask: url("/card/eb.svg") center / contain no-repeat;
+  mask: url("/card/eb.svg") center / contain no-repeat;
+  background: linear-gradient(105deg, #dfe6f7 0%, #8f9dc0 22%, #f6f8ff 38%, #6f8cf0 50%, #ffffff 58%, #97a5c8 76%, #e6ecfb 100%) 0 0 / 260% 100%;
+  animation: eb-sheen 7s ease-in-out infinite alternate;
+}
+@keyframes eb-sheen {
+  to { background-position: 100% 0; }
+}
+
+.gate-pulse {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 150vmax;
+  height: 150vmax;
+  margin: -75vmax 0 0 -75vmax;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, transparent 52%, rgb(var(--accent) / 0.34) 78%, transparent 82%);
+  transform: scale(0);
+  animation: gate-pulse 3.8s cubic-bezier(0.16, 0.7, 0.3, 1) infinite;
+}
+@keyframes gate-pulse {
+  0% { transform: scale(0); opacity: 0; }
+  8% { opacity: 1; }
+  70%, 100% { transform: scale(0.62); opacity: 0; }
+}
+
+/* Le fil de lumière du verso de la carte : le bas de la visière. */
+.visor-line {
+  width: 9rem;
+  height: 1rem;
+  background: rgb(var(--accent-soft));
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 20' fill='none' stroke='%23000' stroke-width='2'%3E%3Cpath d='M1 2C30 18 60 17 76 13c8-2 20-2 28 0 16 4 46 5 75-11'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 20' fill='none' stroke='%23000' stroke-width='2'%3E%3Cpath d='M1 2C30 18 60 17 76 13c8-2 20-2 28 0 16 4 46 5 75-11'/%3E%3C/svg%3E") center / contain no-repeat;
+  animation: visor-breathe 2.6s ease-in-out infinite;
+}
+@keyframes visor-breathe {
+  50% { opacity: 0.35; }
+}
+
+/* Repli sans WebGL */
+.card-css {
+  position: relative;
+  width: min(84vw, 34rem);
+  aspect-ratio: 85.6 / 54;
+  transform-style: preserve-3d;
+  animation: card-css 5.6s cubic-bezier(0.6, 0, 0.2, 1) both;
+}
+.card-css-still { animation: none; }
+.card-face {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 3.7% / 5.9%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: translateZ(3px);
+  box-shadow: 0 0 0 1px rgb(var(--accent) / 0.55), 0 0 60px rgb(var(--accent) / 0.25);
+}
+.card-face-back { transform: rotateY(180deg) translateZ(3px); }
+/* Pas d'opacité ici : elle aplatirait la 3D et montrerait la mauvaise face. */
+@keyframes card-css {
+  0% { transform: translateY(75vh) rotateX(50deg) rotateY(-70deg) scale(0.4); }
+  26% { transform: rotateX(-6deg) rotateY(18deg); }
+  46% { transform: rotateX(-4deg) rotateY(-6deg); }
+  74% { transform: rotateX(-5deg) rotateY(176deg); }
+  100% { transform: rotateX(-5deg) rotateY(188deg) scale(1.15); }
+}
+
+@media (orientation: landscape) {
+  .creator-film {
+    -webkit-mask: linear-gradient(90deg, transparent calc(50% - 28vh), #000 calc(50% - 20vh), #000 calc(50% + 20vh), transparent calc(50% + 28vh));
+    mask: linear-gradient(90deg, transparent calc(50% - 28vh), #000 calc(50% - 20vh), #000 calc(50% + 20vh), transparent calc(50% + 28vh));
+  }
+}
+
+/* Téléphone couché : les phrases passent à gauche du visage. */
+@media (orientation: landscape) and (max-height: 560px) {
+  .creator-lines {
+    inset: 0 auto 0 0;
+    width: 36%;
+    display: flex;
+    align-items: center;
+    padding: 0 0 0 1.75rem;
+    text-align: left;
+  }
+  .creator-lines p {
+    font-size: 1.5rem;
+    margin: 0;
+  }
+}
+
+/* Identité : la visière éclaire les lames */
+.identity-portrait {
+  -webkit-mask: linear-gradient(#000 45%, transparent 96%);
+  mask: linear-gradient(#000 45%, transparent 96%);
+}
+@media (orientation: landscape) and (min-width: 1024px) {
+  .identity-portrait {
+    -webkit-mask: radial-gradient(56% 62% at 50% 42%, #000 42%, transparent 100%);
+    mask: radial-gradient(56% 62% at 50% 42%, #000 42%, transparent 100%);
+  }
+  .holo-beam { display: none; }
+}
+.holo-beam {
+  position: absolute;
+  inset: 25svh 0 0;
+  pointer-events: none;
+  clip-path: polygon(22% 0, 78% 0, 112% 100%, -12% 100%);
+  background: linear-gradient(transparent, rgb(var(--accent) / 0.3) 16%, rgb(var(--accent) / 0.1) 60%, transparent);
+  transition: opacity 0.6s ease;
+}
+.holo-stack {
+  --rx: 0deg;
+  --ry: 0deg;
+  display: grid;
+  gap: 0.4rem;
+  transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 0.5s var(--ease-cinematic);
+}
+.holo {
+  position: relative;
+  background: linear-gradient(100deg, rgb(20 36 92 / 0.72), rgb(9 14 32 / 0.78) 60%, rgb(16 28 74 / 0.72));
+  box-shadow: inset 0 1px 0 rgb(var(--accent-soft) / 0.42), inset 0 -1px 0 rgb(var(--accent) / 0.25);
+  animation: holo-in 0.9s var(--ease-cinematic) calc(0.75s + var(--i) * 0.09s) both;
+  transition: transform 0.6s var(--ease-cinematic), opacity 0.5s ease, box-shadow 0.5s ease;
+}
+.holo-on {
+  transform: scale(1.03);
+  z-index: 1;
+  box-shadow: inset 0 1px 0 rgb(var(--accent-soft)), inset 0 -1px 0 rgb(var(--accent) / 0.7), 0 14px 44px rgb(var(--accent) / 0.32);
+}
+.holo-back {
+  transform: scale(0.98);
+  opacity: 0.62;
+}
+@keyframes holo-in {
+  from { opacity: 0; transform: translateY(-46px) scaleX(0.72); }
+}
+.holo-body,
+.fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows 0.5s var(--ease-cinematic), visibility 0s 0.5s;
+}
+.holo-on .holo-body,
+.fold-on {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition: grid-template-rows 0.5s var(--ease-cinematic), visibility 0s;
+}
+.holo-plus {
+  flex: none;
+  width: 0.85rem;
+  height: 0.85rem;
+  background: linear-gradient(rgb(var(--accent-soft)) 0 0) center / 100% 1px no-repeat, linear-gradient(rgb(var(--accent-soft)) 0 0) center / 1px 100% no-repeat;
+  transition: transform 0.5s var(--ease-cinematic);
+}
+.holo-on .holo-plus,
+.holo-plus-on {
+  transform: rotate(135deg);
+}
+
+.sound-bars {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 0.8rem;
+}
+.sound-bars i {
+  width: 2px;
+  height: 100%;
+  background: currentColor;
+  transform: scaleY(0.2);
+}
+.sound-on i {
+  animation: sound-bar 0.9s ease-in-out infinite alternate;
+}
+.sound-on i:nth-child(2) { animation-delay: -0.5s; }
+.sound-on i:nth-child(3) { animation-delay: -0.25s; }
+@keyframes sound-bar {
+  to { transform: scaleY(1); }
+}
