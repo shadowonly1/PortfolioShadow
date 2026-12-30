@@ -39,7 +39,7 @@ export function About({ lang }: { lang: Lang }) {
   return (
     <section id="about" data-theme="ink" className="relative bg-background text-foreground">
       <div className="relative flex h-[82svh] min-h-[30rem] flex-col lg:h-[100svh] lg:min-h-[34rem] justify-end overflow-hidden">
-        <Film name="film2" />
+        <Film name="film3" />
         <div aria-hidden className="absolute inset-0 bg-[linear-gradient(to_bottom,rgb(var(--background))_0%,transparent_22%,transparent_40%,rgb(var(--background)/0.85)_78%,rgb(var(--background))_100%)]" />
         <Container className="relative pb-10 sm:pb-14">
           <ChapterLabel lang={lang} n={1} label={t.label} />

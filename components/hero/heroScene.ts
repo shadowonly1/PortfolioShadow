@@ -374,7 +374,6 @@ export async function createHeroScene({ canvas, poster, root, still, seen, onSte
     uSign: { value: 0 },
     uCalm: { value: 0 },
     uNear: { value: 0 }, // proximité du curseur avec la visière
-    uLook: { value: new Vector2() },
     uAt: { value: new Vector2(0.5, 0.5) }, // curseur dans le repère de la photo
   };
   const portraitM = new ShaderMaterial({
@@ -386,7 +385,7 @@ export async function createHeroScene({ canvas, poster, root, still, seen, onSte
     blendDst: OneMinusSrcAlphaFactor,
     vertexShader: FLAT,
     fragmentShader: /* glsl */ `
-      uniform sampler2D map, mask; uniform vec2 uLook, uAt; uniform float uT, uRise, uWake, uCode, uSign, uCalm, uNear; varying vec2 vUv;
+      uniform sampler2D map, mask; uniform vec2 uAt; uniform float uT, uRise, uWake, uCode, uSign, uCalm, uNear; varying vec2 vUv;
       ${NOISE}
       void main(){
         vec4 s = texture2D(map, vUv);
@@ -404,14 +403,12 @@ export async function createHeroScene({ canvas, poster, root, still, seen, onSte
         vec3 body = c*mix(lum, 1., rim*.65*smoothstep(.0,.35,uRise));
         body += c*rim*(.22*uWake + .9*exp(-dm*dm*9.)*uWake);
 
-        // Visière. Le code flotte derrière la vitre : il glisse de quelques pixels, la vitre ne bouge pas.
+        // Visière
         vec2 g = texture2D(mask, vUv).rg;
         if (g.r > .003) {
-          vec2 slide = uLook*vec2(.0042,-.0032);
-          vec4 ui = texture2D(map, vUv - slide);
-          float inner = min(g.g, texture2D(mask, vUv - slide).g);
-          vec3 code = ui.rgb/max(ui.a,.001);
-          vec2 px = vec2(vUv.x - slide.x, 1. - vUv.y + slide.y)*vec2(1208.,1302.);
+          float inner = g.g;
+          vec3 code = c;
+          vec2 px = vec2(vUv.x, 1. - vUv.y)*vec2(1208.,1302.);
           vec3 dark = vec3(.006,.012,.045) + code*.05;
           // Lignes tapées l'une après l'autre, avec les vrais caractères de la photo.
           float row = floor((px.y - 353.)/25.8);
@@ -805,7 +802,6 @@ export async function createHeroScene({ canvas, poster, root, still, seen, onSte
     const back = window.scrollY / vh;
     portrait.rotation.set(-lean.y * 0.05, lean.x * 0.07, 0);
     portrait.position.set(-lean.x * box.w * 0.011, -lean.y * box.h * 0.007 + Math.sin(now * 0.8) * box.h * 0.0016, (1 - smooth(0, 2.6, t)) * -90 + lean.x * lean.x * 6);
-    P.uLook.value.set(lean.x, lean.y);
     P.uAt.value.set((at.x - vw / 2 - box.cx - portrait.position.x) / box.w + 0.5, (at.y - vh / 2 - box.cy - portrait.position.y) / box.h + 0.5);
     const dv = Math.hypot((at.x - U.uHead.value.x) / (box.w * 0.34), (at.y - U.uHead.value.y) / (box.h * 0.2));
     P.uNear.value = ease(P.uNear.value, wake * (1 - smooth(0.55, 2.1, dv)), 5, dt);
