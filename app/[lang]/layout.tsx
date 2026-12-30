@@ -10,6 +10,7 @@ import { isLang, locales, localePath } from "@/lib/i18n";
 import { siteGraph } from "@/lib/seo";
 import { siteUrl } from "@/lib/siteUrl";
 import "../globals.css";
+import "../hero.css";
 
 // Space Grotesk (titres et texte) et JetBrains Mono (libellés) : le même duo que Shadow Design.
 // Polices hébergées avec le site : aucun appel à Google Fonts, ni au build ni chez le visiteur.
