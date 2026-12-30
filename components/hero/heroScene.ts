@@ -23,14 +23,16 @@ import {
   ShaderMaterial,
   TextureLoader,
   Vector2,
+  Vector3,
   WebGLRenderTarget,
   WebGLRenderer,
   type Texture,
 } from "three";
 
 /*
- * Accueil interactif. La photo d'Elimane reste telle quelle (aucune déformation, aucun pixel redessiné) :
- * la scène éclaire ce qui l'entoure, et la souris commande cette lumière.
+ * Accueil interactif. La photo d'Elimane reste telle quelle au repos, et aucun pixel n'est redessiné :
+ * la scène éclaire ce qui l'entoure, et la souris commande cette lumière. Un relief (relief.png) permet
+ * à la tête de pivoter de quelques degrés vers le curseur, comme un volume, sans toucher aux épaules.
  *
  *  1. Une petite simulation d'eau (258 px de large) reçoit le passage du curseur : elle donne les
  *     ondulations et la traînée, que le champ d'énergie lit pour se déformer.
@@ -44,6 +46,8 @@ import {
 /** Repères dans la photo (1208 × 1302), en fractions. */
 const RATIO = 1208 / 1302;
 const VISOR = { x: 616 / 1208, y: 405 / 1302 };
+/** Rotation maximale de la tête, en radians : environ 13° sur les côtés, 6° de haut en bas. */
+const TURN = { yaw: 0.22, pitch: 0.1, roll: 0.022 };
 
 /** Ouverture, en secondes : éveil, code, immersion, puis stabilisation (storyboard en 4 temps de 2 s). */
 export const STEPS = [0, 2, 4, 6] as const;
@@ -200,9 +204,10 @@ export async function createHeroScene({ canvas, poster, root, still, seen, onSte
   const loader = new TextureLoader();
   let photo: Texture;
   let mask: Texture;
+  let relief: Texture;
   const mono = getComputedStyle(document.documentElement).getPropertyValue("--font-jb").trim() || "monospace";
   try {
-    [photo, mask] = await Promise.all([loader.loadAsync("/hero/portrait.webp"), loader.loadAsync("/hero/mask.webp")]);
+    [photo, mask, relief] = await Promise.all([loader.loadAsync("/hero/portrait.webp"), loader.loadAsync("/hero/mask.webp"), loader.loadAsync("/hero/relief.png")]);
     await document.fonts?.load(`500 21px ${mono}`).catch(() => undefined);
   } catch (e) {
     canvas.removeEventListener("webglcontextlost", lost);
@@ -367,6 +372,8 @@ export async function createHeroScene({ canvas, poster, root, still, seen, onSte
   const P = {
     map: { value: photo },
     mask: { value: mask },
+    relief: { value: relief },
+    uTurn: { value: new Vector3() }, // lacet, tangage, roulis de la tête
     uT: U.uT,
     uRise: U.uRise,
     uWake: U.uWake,
@@ -374,7 +381,6 @@ export async function createHeroScene({ canvas, poster, root, still, seen, onSte
     uSign: { value: 0 },
     uCalm: { value: 0 },
     uNear: { value: 0 }, // proximité du curseur avec la visière
-    uLook: { value: new Vector2() },
     uAt: { value: new Vector2(0.5, 0.5) }, // curseur dans le repère de la photo
   };
   const portraitM = new ShaderMaterial({
@@ -384,9 +390,22 @@ export async function createHeroScene({ canvas, poster, root, still, seen, onSte
     blendEquation: AddEquation,
     blendSrc: OneFactor,
     blendDst: OneMinusSrcAlphaFactor,
-    vertexShader: FLAT,
+    // Chaque point tourne autour de l'axe du cou selon son relief. À l'angle zéro, la photo est exacte.
+    vertexShader: /* glsl */ `
+      uniform sampler2D relief; uniform vec3 uTurn; varying vec2 vUv;
+      void main(){
+        vUv = uv;
+        vec2 r = texture2D(relief, uv).rg;
+        vec3 a = uTurn*r.g;
+        vec3 p = vec3((uv.x - .5099)*1208., (.42 - (1. - uv.y))*1302., r.r*380.);   // pixels de la photo, depuis la nuque
+        float x = p.x*cos(a.x) + p.z*sin(a.x);
+        float z = p.z*cos(a.x) - p.x*sin(a.x);
+        float y = p.y*cos(a.y) + z*sin(a.y);
+        vec2 q = vec2(x*cos(a.z) + y*sin(a.z), y*cos(a.z) - x*sin(a.z)) - p.xy;
+        gl_Position = projectionMatrix*modelViewMatrix*vec4(position.xy + q/vec2(1208.,1302.), 0., 1.);
+      }`,
     fragmentShader: /* glsl */ `
-      uniform sampler2D map, mask; uniform vec2 uLook, uAt; uniform float uT, uRise, uWake, uCode, uSign, uCalm, uNear; varying vec2 vUv;
+      uniform sampler2D map, mask; uniform vec2 uAt; uniform float uT, uRise, uWake, uCode, uSign, uCalm, uNear; varying vec2 vUv;
       ${NOISE}
       void main(){
         vec4 s = texture2D(map, vUv);
@@ -404,14 +423,12 @@ export async function createHeroScene({ canvas, poster, root, still, seen, onSte
         vec3 body = c*mix(lum, 1., rim*.65*smoothstep(.0,.35,uRise));
         body += c*rim*(.22*uWake + .9*exp(-dm*dm*9.)*uWake);
 
-        // Visière. Le code flotte derrière la vitre : il glisse de quelques pixels, la vitre ne bouge pas.
+        // Visière
         vec2 g = texture2D(mask, vUv).rg;
         if (g.r > .003) {
-          vec2 slide = uLook*vec2(.0042,-.0032);
-          vec4 ui = texture2D(map, vUv - slide);
-          float inner = min(g.g, texture2D(mask, vUv - slide).g);
-          vec3 code = ui.rgb/max(ui.a,.001);
-          vec2 px = vec2(vUv.x - slide.x, 1. - vUv.y + slide.y)*vec2(1208.,1302.);
+          float inner = g.g;
+          vec3 code = c;
+          vec2 px = vec2(vUv.x, 1. - vUv.y)*vec2(1208.,1302.);
           vec3 dark = vec3(.006,.012,.045) + code*.05;
           // Lignes tapées l'une après l'autre, avec les vrais caractères de la photo.
           float row = floor((px.y - 353.)/25.8);
@@ -440,7 +457,8 @@ export async function createHeroScene({ canvas, poster, root, still, seen, onSte
   });
   const unit = new PlaneGeometry(1, 1);
   const portrait = new Group();
-  const face = new Mesh(unit, portraitM);
+  const faceG = new PlaneGeometry(1, 1, still ? 1 : 120, still ? 1 : 130);
+  const face = new Mesh(faceG, portraitM);
   face.renderOrder = 5;
   portrait.add(face);
   world.add(portrait);
@@ -689,6 +707,7 @@ export async function createHeroScene({ canvas, poster, root, still, seen, onSte
   const at = { x: 0, y: 0 };
   const prev = { x: 0, y: 0 };
   const lean = { x: 0, y: 0 };
+  const head = { x: 0, y: 0, vx: 0, vy: 0 };
   const gyro = { x: 0, y: 0, on: false };
   let ripple = 0;
 
@@ -789,6 +808,21 @@ export async function createHeroScene({ canvas, poster, root, still, seen, onSte
     root.style.setProperty("--px", lean.x.toFixed(3));
     root.style.setProperty("--py", lean.y.toFixed(3));
 
+    // La tête suit le curseur avec un léger retard et une fin de course souple (ressort amorti).
+    const free = live || wander;
+    const power = live ? 1 : 0.55;
+    const gx = gyro.on && !live ? gyro.x : free ? clamp((aim.x - U.uHead.value.x) / (vw * 0.42), -1, 1) * power : 0;
+    const gy = gyro.on && !live ? gyro.y : free ? clamp((aim.y - U.uHead.value.y) / (vh * 0.5), -1, 1) * power : 0;
+    const bend = (v: number) => Math.sin((v * Math.PI) / 2); // vive au centre, douce au bout
+    for (let i = 0; i < 2; i++) {
+      const d = dt / 2;
+      head.vx += ((bend(gx) - head.x) * 34 - head.vx * 10.5) * d;
+      head.vy += ((bend(gy) - head.y) * 34 - head.vy * 10.5) * d;
+      head.x += head.vx * d;
+      head.y += head.vy * d;
+    }
+    P.uTurn.value.set(head.x * TURN.yaw, head.y * TURN.pitch, head.x * TURN.roll);
+
     // Ouverture
     U.uRise.value = smooth(0.15, 2.1, t);
     U.uFlare.value = smooth(0.2, 1.5, t) * (1 - 0.82 * smooth(2, 4.2, t));
@@ -803,9 +837,8 @@ export async function createHeroScene({ canvas, poster, root, still, seen, onSte
 
     // Portrait
     const back = window.scrollY / vh;
-    portrait.rotation.set(-lean.y * 0.05, lean.x * 0.07, 0);
-    portrait.position.set(-lean.x * box.w * 0.011, -lean.y * box.h * 0.007 + Math.sin(now * 0.8) * box.h * 0.0016, (1 - smooth(0, 2.6, t)) * -90 + lean.x * lean.x * 6);
-    P.uLook.value.set(lean.x, lean.y);
+    portrait.rotation.set(-lean.y * 0.03, lean.x * 0.045, 0);
+    portrait.position.set(lean.x * box.w * 0.004, -lean.y * box.h * 0.007 + Math.sin(now * 0.8) * box.h * 0.0016, (1 - smooth(0, 2.6, t)) * -90 + lean.x * lean.x * 6);
     P.uAt.value.set((at.x - vw / 2 - box.cx - portrait.position.x) / box.w + 0.5, (at.y - vh / 2 - box.cy - portrait.position.y) / box.h + 0.5);
     const dv = Math.hypot((at.x - U.uHead.value.x) / (box.w * 0.34), (at.y - U.uHead.value.y) / (box.h * 0.2));
     P.uNear.value = ease(P.uNear.value, wake * (1 - smooth(0.55, 2.1, dv)), 5, dt);
@@ -965,7 +998,7 @@ export async function createHeroScene({ canvas, poster, root, still, seen, onSte
       io.disconnect();
       document.removeEventListener("visibilitychange", run);
       canvas.removeEventListener("webglcontextlost", lost);
-      [simA, simB, fieldRT, photo, mask, ...texes, quad, unit, dustG, nodeG, lineG, ringBackG, ringFrontG, simM, fieldM, backM, portraitM, dustM, nodeM, lineM, ringM].forEach((d) => d.dispose());
+      [simA, simB, fieldRT, photo, mask, relief, ...texes, quad, unit, faceG, dustG, nodeG, lineG, ringBackG, ringFrontG, simM, fieldM, backM, portraitM, dustM, nodeM, lineM, ringM].forEach((d) => d.dispose());
       cards.forEach((c) => c.mesh.material.dispose());
       renderer.dispose();
     },
