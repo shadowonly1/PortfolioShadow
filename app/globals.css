@@ -358,3 +358,33 @@ html {
 @keyframes sound-bar {
   to { transform: scaleY(1); }
 }
+
+/* Accueil de la carte : portrait, halo et titre */
+.welcome-portrait {
+  --pw: min(143vw, 88svh, 60rem);
+  position: absolute;
+  left: 50%;
+  top: calc(env(safe-area-inset-top) + 0.75rem + max(0px, (100svh - 41rem) * 0.3));
+  width: var(--pw);
+  aspect-ratio: 1400 / 1008;
+  margin-left: calc(var(--pw) / -2);
+}
+.welcome-halo {
+  background:
+    radial-gradient(62% 34% at 50% 25%, rgb(var(--accent) / 0.42), rgb(var(--accent) / 0.12) 58%, transparent),
+    radial-gradient(120% 60% at 50% 0%, rgb(12 20 48), transparent 80%);
+}
+.welcome-shade {
+  background:
+    linear-gradient(rgb(var(--background) / 0.7), transparent 5.5rem),
+    linear-gradient(transparent 31%, rgb(var(--background) / 0.72) 48%, rgb(var(--background)) 66%);
+}
+.welcome-type {
+  color: transparent;
+  background: linear-gradient(180deg, #fff 32%, #a7c5ff 92%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.welcome-save {
+  box-shadow: 0 0 42px rgb(var(--accent) / 0.45);
+}

@@ -2,12 +2,13 @@
 
 import { forwardRef, useEffect, useImperativeHandle, useRef } from "react";
 import { cn } from "@/lib/utils";
-import type { CardScene } from "./cardScene";
+import type { CardScene, PortraitBox } from "./cardScene";
 
 export type CardStage = {
   /** Lance la carte. Répond false si la 3D n'est pas disponible : on passe alors au repli CSS. */
   play: () => Promise<boolean>;
-  orbit: (y: number, radius: number) => void;
+  welcome: (box: PortraitBox) => void;
+  look: (x: number, y: number) => void;
 };
 
 type Props = {
@@ -20,7 +21,7 @@ type Props = {
   onLost: () => void;
 };
 
-/** Scène WebGL partagée : la carte, puis l'orbite de l'accueil. Three.js se charge après l'affichage. */
+/** Scène WebGL partagée : la carte, puis l'anneau et l'univers de l'accueil. Three.js se charge après l'affichage. */
 export const NFCCard3D = forwardRef<CardStage, Props>(function NFCCard3D(props, ref) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const sceneRef = useRef<Promise<CardScene | null>>();
@@ -63,8 +64,11 @@ export const NFCCard3D = forwardRef<CardStage, Props>(function NFCCard3D(props, 
       scene?.play();
       return Boolean(scene);
     },
-    orbit(y, radius) {
-      void sceneRef.current?.then((s) => s?.orbit(y, radius));
+    welcome(box) {
+      void sceneRef.current?.then((s) => s?.welcome(box));
+    },
+    look(x, y) {
+      void sceneRef.current?.then((s) => s?.look(x, y));
     },
   }));
 

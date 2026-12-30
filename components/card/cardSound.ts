@@ -32,14 +32,13 @@ export function whoosh() {
 }
 
 /**
- * Voix off de l'accueil. Les navigateurs refusent tout son avant un premier toucher :
- * - si le visiteur touche l'écran pendant l'animation, la voix est « armée » et part avec l'accueil ;
- * - sinon on essaie quand même, et en cas de refus elle part à son premier toucher.
+ * Voix off. Les navigateurs refusent tout son avant un premier toucher : `play` répond alors false,
+ * et c'est au premier toucher du visiteur de la lancer. `arm`, appelé pendant un toucher, autorise
+ * une lecture un peu plus tard (« Revoir »).
  */
 export function useVoice(src: string) {
   const el = useRef<HTMLAudioElement | null>(null);
   const file = useRef(src);
-  const [armed, setArmed] = useState(false);
   const [playing, setPlaying] = useState(false);
 
   useEffect(() => {
@@ -76,15 +75,12 @@ export function useVoice(src: string) {
 
   /** À appeler pendant un toucher. */
   const arm = useCallback(() => {
-    const audio = el.current;
-    if (!audio) return;
     if (!ctx && window.AudioContext) ctx = new AudioContext();
     void ctx?.resume();
+    const audio = el.current;
+    if (!audio || !audio.paused) return;
     audio.src = SILENCE;
-    audio.play().then(
-      () => setArmed(true),
-      () => undefined
-    );
+    audio.play().catch(() => undefined);
   }, []);
 
   /** Répond false si le navigateur a refusé le son. */
@@ -94,7 +90,6 @@ export function useVoice(src: string) {
     audio.src = file.current;
     try {
       await audio.play();
-      setArmed(true);
       return true;
     } catch {
       return false;
@@ -103,5 +98,5 @@ export function useVoice(src: string) {
 
   const stop = useCallback(() => el.current?.pause(), []);
 
-  return { armed, playing, arm, play, stop };
+  return { playing, arm, play, stop };
 }

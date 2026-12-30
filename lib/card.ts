@@ -1,6 +1,6 @@
 import type { Lang } from "./i18n";
 
-/** Expérience de la carte NFC (/card et /en/card) : la carte s'anime, puis l'écran d'accueil avec la voix off. */
+/** Expérience de la carte NFC (/card et /en/card) : la carte s'anime avec la voix off, puis l'écran d'accueil. */
 export const VCARD_PATH = "/elimane-ba.vcf";
 
 const fr = {
@@ -10,13 +10,14 @@ const fr = {
   },
   voice: {
     src: "/audio/bienvenue.mp3",
-    hint: "Touche la carte pour activer la voix",
-    armed: "Voix activée",
+    hint: "Touche l'écran pour entendre la voix",
     play: "Écouter la voix",
     stop: "Couper la voix",
   },
   card: { alt: "Carte de visite noire d'Elimane BA, qui tourne sur elle-même", skip: "Passer", replay: "Revoir" },
-  title: ["Bienvenue", "dans mon", "univers digital."],
+  greeting: "Bienvenue dans mon",
+  title: ["Univers", "digital."],
+  portrait: "Elimane BA, un casque de réalité virtuelle sur les yeux, un univers bleu dans la visière",
   save: "Enregistrer le contact",
   portfolio: "Voir mon portfolio",
   social: "Réseaux sociaux",
@@ -29,13 +30,14 @@ const en: typeof fr = {
   },
   voice: {
     src: "/audio/welcome.mp3",
-    hint: "Touch the card to turn on the voice",
-    armed: "Voice on",
+    hint: "Touch the screen to hear the voice",
     play: "Play the voice",
     stop: "Stop the voice",
   },
   card: { alt: "Elimane BA's black business card, slowly turning", skip: "Skip", replay: "Replay" },
-  title: ["Welcome", "to my digital", "universe."],
+  greeting: "Welcome to my",
+  title: ["Digital", "universe."],
+  portrait: "Elimane BA wearing a virtual reality headset, a blue universe inside the visor",
   save: "Save contact",
   portfolio: "View my portfolio",
   social: "Social media",

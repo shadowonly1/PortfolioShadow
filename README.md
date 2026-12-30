@@ -86,6 +86,6 @@ recadrés en carré depuis `public/images/favicon.png`.
 
 Adresse à écrire dans la puce : `https://www.elimaneba.dev/card` (la langue suit celle du téléphone).
 
-Déroulé : la carte s'anime dès l'ouverture, puis l'accueil (voix off, « Enregistrer le contact », « Voir mon portfolio », réseaux).
+Déroulé : la carte s'anime dès l'ouverture avec la voix off, puis l'accueil (portrait, univers dans la visière, « Enregistrer le contact », « Voir mon portfolio », réseaux).
 Textes dans `lib/card.ts`. Voix off : `public/audio/bienvenue.mp3` et `public/audio/welcome.mp3`, à remplacer pour changer de voix.
-Les navigateurs bloquent tout son avant un premier toucher : la voix part seule si le visiteur a touché l'écran pendant l'animation.
+Les navigateurs bloquent tout son avant un premier toucher : quand ils le font, la voix part au premier toucher.

@@ -12,6 +12,7 @@ import {
   BoxGeometry,
   PMREMGenerator,
   PerspectiveCamera,
+  PlaneGeometry,
   Points,
   Scene,
   ShaderMaterial,
@@ -27,7 +28,8 @@ import {
 /*
  * La carte NFC en 3D, aux vraies dimensions (85,6 × 54 mm, coins de 3,18 mm).
  * Elle entre, se montre, fait un demi-tour, puis se désagrège en particules bleues qui forment un
- * anneau. L'anneau se couche ensuite autour du logo de l'accueil. Les zones vernies du fichier d'impression (visière, logo, nom, fil de lumière)
+ * anneau. À l'accueil, l'anneau se couche autour de la tête d'Elimane (il passe derrière puis devant),
+ * et un univers en mouvement s'allume dans la vitre de sa visière. Les zones vernies du fichier d'impression (visière, logo, nom, fil de lumière)
  * sont vernies ici aussi : elles accrochent la lumière, le reste est mat comme le soft-touch.
  */
 const W = 8.56;
@@ -40,7 +42,7 @@ const TURN = 2.7;
 const TURN_END = 4.2;
 const DISSOLVE = 4.7;
 const DISSOLVE_SPAN = 1.35;
-/** L'anneau est formé : l'accueil apparaît et l'anneau rejoint le logo. */
+/** L'anneau est formé : l'accueil apparaît et l'anneau rejoint le portrait. */
 const WELCOME = 6.55;
 
 const NOISE = /* glsl */ `
@@ -51,10 +53,20 @@ const NOISE = /* glsl */ `
   float front(vec2 p){ return (p.x/${W.toFixed(2)}+.5)*.62 + (vnoise(p*1.5)*.6+vnoise(p*5.)*.4)*.38; }
 `;
 
+/** Repères dans l'image du portrait, en fractions : centre de la visière, rayon de l'anneau. */
+const VISOR_Y = 0.352;
+const RING = 0.33;
+const PORTRAIT_RATIO = 1008 / 1400;
+
+/** Portrait affiché sous la scène 3D, en pixels : centre horizontal, haut, largeur. */
+export type PortraitBox = { cx: number; top: number; width: number };
+
 export type CardScene = {
   play: () => void;
-  /** Accueil : les particules tournent autour du logo. `y` : centre de l'orbite, en fraction de la hauteur. */
-  orbit: (y: number, radiusPx: number) => void;
+  /** Accueil : l'anneau tourne autour du portrait, l'univers s'allume dans la visière. */
+  welcome: (box: PortraitBox) => void;
+  /** Léger décalage selon l'inclinaison du téléphone ou la souris, de -1 à 1. */
+  look: (x: number, y: number) => void;
   nudge: (dx: number, dy: number) => void;
   dispose: () => void;
 };
@@ -167,13 +179,13 @@ export async function createCardScene({ canvas, still, onDissolve, onWelcome, on
   const loader = new TextureLoader();
   let maps: Texture[];
   try {
-    maps = await Promise.all(["front", "back", "front-finish", "back-finish"].map((n) => loader.loadAsync(`/card/${n}.webp`)));
+    maps = await Promise.all(["front", "back", "front-finish", "back-finish", "portrait-mask"].map((n) => loader.loadAsync(`/card/${n}.webp`)));
   } catch (e) {
     canvas.removeEventListener("webglcontextlost", lost);
     renderer.dispose();
     throw e;
   }
-  const [front, back, frontFinish, backFinish] = maps;
+  const [front, back, frontFinish, backFinish, mask] = maps;
   const aniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
   [front, back].forEach((t) => {
     t.colorSpace = SRGBColorSpace;
@@ -254,6 +266,7 @@ export async function createCardScene({ canvas, still, onDissolve, onWelcome, on
     uTilt: { value: 0 },
     uCenter: { value: new Vector3() },
     uFade: { value: 1 },
+    uRoll: { value: 0 },
     uSize: { value: 30 },
     uFormed: { value: 0 },
   };
@@ -261,11 +274,10 @@ export async function createCardScene({ canvas, still, onDissolve, onWelcome, on
     uniforms: u,
     transparent: true,
     depthWrite: false,
-    depthTest: false,
     blending: AdditiveBlending,
     vertexShader: /* glsl */ `
       attribute vec4 rnd;
-      uniform float uP, uT, uRing, uSpread, uTilt, uSize, uFormed;
+      uniform float uRoll, uP, uT, uRing, uSpread, uTilt, uSize, uFormed;
       uniform mat4 uCard; uniform vec3 uCenter;
       varying float vA; varying float vLit;
       ${NOISE}
@@ -279,7 +291,9 @@ export async function createCardScene({ canvas, still, onDissolve, onWelcome, on
         float rad = uRing*(1. + off*uSpread*(rnd.z > .9 ? 5. : 1.));
         vec3 b = vec3(cos(ang)*rad, sin(ang)*rad, (rnd.z-.5)*uSpread*uRing*1.5);
         float c = cos(uTilt), s = sin(uTilt);
-        b = vec3(b.x, b.y*c - b.z*s, b.y*s + b.z*c) + uCenter;
+        b = vec3(b.x, b.y*c - b.z*s, b.y*s + b.z*c);
+        float rc = cos(uRoll), rs = sin(uRoll);
+        b = vec3(b.x*rc - b.y*rs, b.x*rs + b.y*rc, b.z) + uCenter;
         vec3 p = mix(a, b, k);
         float lift = sin(3.1416*k);
         p += lift*vec3(sin(rnd.y*20.+uT*1.3)*.9, cos(rnd.z*18.+uT)*.9 + .5, (rnd.x-.35)*3.2);
@@ -303,7 +317,111 @@ export async function createCardScene({ canvas, still, onDissolve, onWelcome, on
   const points = new Points(pointsG, pointsM);
   points.frustumCulled = false;
   points.visible = false;
+  points.renderOrder = 3;
   scene.add(points);
+
+  // --- Accueil ---
+  // Silhouette invisible : elle cache la moitié de l'anneau et les étoiles qui passent derrière la tête.
+  const planeG = new PlaneGeometry(1, PORTRAIT_RATIO);
+  const silhouetteM = new ShaderMaterial({
+    uniforms: { map: { value: mask } },
+    vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }",
+    fragmentShader: "uniform sampler2D map; varying vec2 vUv; void main(){ if (texture2D(map, vUv).g < .5) discard; gl_FragColor = vec4(0.); }",
+  });
+  silhouetteM.colorWrite = false;
+  const silhouette = new Mesh(planeG, silhouetteM);
+  silhouette.renderOrder = 1;
+
+  // L'univers dans la visière : nébuleuse bleue et étoiles qui filent vers nous.
+  const v = { map: { value: mask }, uT: u.uT, uOn: { value: 0 }, uLook: { value: new Vector3() } };
+  const universeM = new ShaderMaterial({
+    uniforms: v,
+    transparent: true,
+    premultipliedAlpha: true,
+    depthWrite: false,
+    depthTest: false,
+    blending: AdditiveBlending,
+    vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }",
+    fragmentShader: /* glsl */ `
+      uniform sampler2D map; uniform float uT, uOn; uniform vec3 uLook; varying vec2 vUv;
+      ${NOISE}
+      float fbm(vec2 p){ float a = .5, r = 0.; for (int i=0;i<4;i++){ r += a*vnoise(p); p = p*2.03+vec2(7.1,3.7); a *= .5; } return r; }
+      void main(){
+        float glass = texture2D(map, vUv).r;
+        if (glass < .01 || uOn <= 0.) discard;
+        vec2 p = (vUv - vec2(.5, ${(1 - VISOR_Y).toFixed(3)}))*vec2(1., ${PORTRAIT_RATIO.toFixed(3)})*8.;
+        p += uLook.xy*.35;
+        // La vitre est bombée : l'image s'écarte vers les bords.
+        p *= 1. + dot(p,p)*.05;
+        float r = length(p);
+        float ang = atan(p.y, p.x);
+        // Galaxie vue de trois quarts : deux bras spiraux, creusés par du bruit, autour d'un cœur clair
+        vec2 q = vec2(p.x*.92 + p.y*.38, p.y*1.75 - p.x*.3);
+        float gr = length(q);
+        float ga = atan(q.y, q.x);
+        float dust = fbm(q*1.7 + vec2(uT*.03, 0.));
+        float arms = pow(.5 + .5*cos(2.*ga + 3.6*log(gr+.12) + uT*.16 + dust*1.8), 2.2);
+        float disc = exp(-gr*1.05);
+        vec3 c = mix(vec3(.03,.1,.75), vec3(.35,.55,1.), arms*disc*1.4)*arms*disc*(.35 + dust*1.5);
+        c += vec3(.75,.86,1.)*exp(-gr*7.)*1.1 + vec3(.12,.26,1.)*exp(-gr*2.4)*.55;
+        c += vec3(.02,.05,.3)*smoothstep(.35,.9,fbm(p*1.1 - uT*.02))*.9;
+        // Étoiles qui viennent vers nous, sur trois profondeurs
+        for (int i=0;i<3;i++){
+          float z = fract(uT*.055 + float(i)/3.);
+          vec2 g = p*mix(8., 1.6, z) + float(i)*17.3;
+          vec2 id = floor(g); vec2 f = fract(g) - .5;
+          float h = h21(id);
+          vec2 o = (vec2(fract(h*91.7), fract(h*57.3)) - .5)*.8;
+          float size = .03 + .06*fract(h*33.1);
+          float s = smoothstep(size, 0., length(f - o))*step(.72, h);
+          c += mix(vec3(.4,.6,1.), vec3(1.), fract(h*13.7))*s*smoothstep(0.,.3,z)*smoothstep(1.,.75,z)*1.6;
+        }
+        // Allumage : l'image s'ouvre depuis le centre.
+        float open = smoothstep(uOn*3.6, uOn*3.6 - .9, r);
+        gl_FragColor = vec4(c*open*glass, 1.);
+        #include <colorspace_fragment>
+        // Lumière ajoutée à la photo : là où il n'y a rien, la vitre d'origine reste visible.
+        gl_FragColor.a = max(gl_FragColor.r, max(gl_FragColor.g, gl_FragColor.b));
+      }`,
+  });
+  const universe = new Mesh(planeG, universeM);
+  universe.renderOrder = 2;
+  const portrait = new Group();
+  portrait.add(silhouette, universe);
+  portrait.visible = false;
+  scene.add(portrait);
+
+  // Champ d'étoiles lointain, derrière lui.
+  const FAR = 60;
+  const starsG = new BufferGeometry();
+  const starCount = 420;
+  const starPos = new Float32Array(starCount * 3);
+  for (let i = 0; i < starCount; i++) starPos.set([(Math.random() - 0.5) * 60, (Math.random() - 0.5) * 60, Math.random()], i * 3);
+  starsG.setAttribute("position", new BufferAttribute(starPos, 3));
+  const st = { uT: u.uT, uFade: { value: 0 }, uSize: { value: 2 }, uLook: v.uLook };
+  const starsM = new ShaderMaterial({
+    uniforms: st,
+    transparent: true,
+    depthWrite: false,
+    blending: AdditiveBlending,
+    vertexShader: /* glsl */ `
+      uniform float uT, uSize; uniform vec3 uLook; varying float vA;
+      void main(){
+        float z = fract(position.z + uT*.018);
+        vec4 mv = modelViewMatrix*vec4(position.xy + uLook.xy*(1.-z)*-1.2, (z-1.)*${FAR.toFixed(1)} - 1., 1.);
+        gl_Position = projectionMatrix*mv;
+        gl_PointSize = uSize*(.55 + fract(position.x*7.3)*.9)*(.7 + z*.6);
+        vA = smoothstep(0.,.3,z)*smoothstep(1.,.85,z)*(.25 + .75*fract(position.y*5.7));
+      }`,
+    fragmentShader: /* glsl */ `
+      uniform float uFade; varying float vA;
+      void main(){ float a = smoothstep(.5,.1,length(gl_PointCoord-.5))*vA*uFade; if (a<.01) discard; gl_FragColor = vec4(.5,.68,1.,a); }`,
+  });
+  const stars = new Points(starsG, starsM);
+  stars.frustumCulled = false;
+  stars.visible = false;
+  stars.renderOrder = 1.5;
+  scene.add(stars);
 
   // --- Cadrage ---
   let vw = 1;
@@ -326,6 +444,7 @@ export async function createCardScene({ canvas, still, onDissolve, onWelcome, on
     pxPerUnit = vh / (2 * tan * dist);
     // Taille d'un grain : environ 3 px à l'écran.
     u.uSize.value = 2.9 * ratio * dist;
+    st.uSize.value = 2.1 * ratio;
   };
   ratio = Math.min(2, window.devicePixelRatio || 1);
   measure();
@@ -344,9 +463,9 @@ export async function createCardScene({ canvas, still, onDissolve, onWelcome, on
   let orbitT = 0;
   let dissolved = false;
   let welcomed = false;
-  // Position visée par l'orbite ; `glide` va de 0 (anneau de face) à 1 (couché autour du logo).
-  let orbitY = 0.3;
-  let orbitR = 140;
+  // Position visée par l'orbite ; `glide` va de 0 (anneau de face) à 1 (couché autour de la tête).
+  let box: PortraitBox = { cx: 0, top: 0, width: 0 };
+  const gaze = { x: 0, y: 0, tx: 0, ty: 0 };
   let glide = 1;
   const drag = { x: 0, y: 0, tx: 0, ty: 0 };
   // Si le téléphone peine, on baisse la définition plutôt que de saccader.
@@ -354,11 +473,15 @@ export async function createCardScene({ canvas, still, onDissolve, onWelcome, on
 
   const applyOrbit = () => {
     const g = smooth(0, 1, glide);
-    const y = 0.5 + (orbitY - 0.5) * g;
     const base = Math.min(vw, vh) * 0.36;
-    u.uCenter.value.set(0, ((0.5 - y) * vh) / pxPerUnit, 0);
-    u.uRing.value = (base + (orbitR - base) * g) / pxPerUnit;
-    u.uTilt.value = (1.3 + Math.sin(u.uT.value * 0.3) * 0.04) * g;
+    const cx = box.cx - vw / 2;
+    const cy = vh / 2 - (box.top + box.width * PORTRAIT_RATIO * (VISOR_Y + 0.045));
+    u.uCenter.value.set((cx * g) / pxPerUnit, (cy * g) / pxPerUnit, 0);
+    u.uRing.value = (base + (box.width * RING - base) * g) / pxPerUnit;
+    u.uTilt.value = (1.27 + Math.sin(u.uT.value * 0.35) * 0.03 + gaze.y * 0.07) * g;
+    u.uRoll.value = (-0.2 + Math.sin(u.uT.value * 0.27) * 0.025 - gaze.x * 0.05) * g;
+    portrait.scale.setScalar(box.width / pxPerUnit);
+    portrait.position.set(cx / pxPerUnit, (vh / 2 - (box.top + (box.width * PORTRAIT_RATIO) / 2)) / pxPerUnit, 0);
   };
 
   const frame = (now: number) => {
@@ -416,6 +539,11 @@ export async function createCardScene({ canvas, still, onDissolve, onWelcome, on
       orbitT += dt;
       glide = Math.min(1, glide + dt / 1.35);
       u.uP.value += dt / DISSOLVE_SPAN;
+      gaze.x += (gaze.tx - gaze.x) * Math.min(1, dt * 4);
+      gaze.y += (gaze.ty - gaze.y) * Math.min(1, dt * 4);
+      v.uLook.value.set(gaze.x, gaze.y, 0);
+      v.uOn.value = smooth(0.7, 2.3, orbitT);
+      st.uFade.value = clamp((orbitT - 0.3) / 1.6);
       applyOrbit();
       const inn = outExpo(clamp(orbitT / 2.2));
       if (u.uFormed.value) {
@@ -427,6 +555,8 @@ export async function createCardScene({ canvas, still, onDissolve, onWelcome, on
         // Mouvement réduit : une seule image, posée.
         u.uFade.value = 1;
         u.uSpread.value = 0.09;
+        v.uOn.value = 1;
+        st.uFade.value = 1;
         renderer.render(scene, camera);
         return;
       }
@@ -465,13 +595,15 @@ export async function createCardScene({ canvas, still, onDissolve, onWelcome, on
       u.uCenter.value.set(0, 0, 0);
       card.visible = true;
       points.visible = false;
+      portrait.visible = false;
+      stars.visible = false;
+      u.uRoll.value = 0;
       run();
     },
-    orbit(y, radiusPx) {
-      orbitY = y;
-      orbitR = radiusPx;
+    welcome(next) {
+      box = next;
       if (mode !== "orbit") {
-        // Après la carte, les mêmes particules glissent vers le logo ; sinon elles s'y rassemblent.
+        // Après la carte, les mêmes particules glissent autour de lui ; sinon elles s'y rassemblent.
         const flowing = mode === "card" && welcomed;
         glide = flowing ? 0 : 1;
         u.uFormed.value = flowing ? 0 : 1;
@@ -481,8 +613,14 @@ export async function createCardScene({ canvas, still, onDissolve, onWelcome, on
       }
       card.visible = false;
       points.visible = true;
+      portrait.visible = true;
+      stars.visible = true;
       if (!raf) run();
       else applyOrbit();
+    },
+    look(x, y) {
+      gaze.tx = clamp(x, -1, 1);
+      gaze.ty = clamp(y, -1, 1);
     },
     nudge(dx, dy) {
       drag.tx = clamp(drag.tx + dx * 0.007, -0.9, 0.9);
@@ -501,6 +639,11 @@ export async function createCardScene({ canvas, still, onDissolve, onWelcome, on
       edgeG.dispose();
       pointsG.dispose();
       pointsM.dispose();
+      planeG.dispose();
+      silhouetteM.dispose();
+      universeM.dispose();
+      starsG.dispose();
+      starsM.dispose();
       edge.dispose();
       frontMesh.material.dispose();
       backMesh.material.dispose();
