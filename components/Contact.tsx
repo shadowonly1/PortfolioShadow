@@ -14,7 +14,7 @@ import { EASE, Reveal, RevealText } from "./Reveal";
 
 type Status = "idle" | "submitting" | "success" | "error";
 
-const FORMSUBMIT_EMAIL = "elimaneba3@gmail.com";
+const FORMSUBMIT_EMAIL = profile.email;
 
 export function Contact({ lang }: { lang: Lang }) {
   const t = getDictionary(lang).contact;
@@ -22,7 +22,7 @@ export function Contact({ lang }: { lang: Lang }) {
   const channels = [
     { label: "Email", value: profile.email, href: `mailto:${profile.email}`, external: false },
     { label: "WhatsApp", value: profile.phone, href: `https://wa.me/${profile.phone.replace(/\D/g, "")}`, external: true },
-    { label: "LinkedIn", value: "in/elimane-ba", href: profile.linkedin, external: true },
+    { label: "LinkedIn", value: "Shadow", href: profile.linkedin, external: true },
     { label: "GitHub", value: "shadowonly1", href: profile.github, external: true },
   ];
   const [status, setStatus] = useState<Status>("idle");

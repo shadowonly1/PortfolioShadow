@@ -1,4 +1,4 @@
-import { cardProfile as profile } from "@/lib/card";
+import { profile } from "@/lib/data";
 import { vcardPhoto } from "@/lib/vcardPhoto";
 
 export const dynamic = "force-static";
@@ -7,7 +7,7 @@ export const dynamic = "force-static";
 const fold = (line: string) => line.match(/^.{1,75}|.{1,74}/g)!.join("\r\n ");
 const bare = (url: string) => url.split("?")[0];
 
-/** Fiche contact ouverte par « Enregistrer le contact », bâtie sur les coordonnées de la carte (lib/card.ts). */
+/** Fiche contact ouverte par « Enregistrer le contact », bâtie sur les coordonnées du site (lib/data.ts). */
 export function GET() {
   const lines = [
     "BEGIN:VCARD",

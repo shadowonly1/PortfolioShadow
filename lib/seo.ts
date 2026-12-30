@@ -19,10 +19,9 @@ export const ids = {
 
 /** Tous les profils officiels : le lien « sameAs » est ce qui relie le site aux réseaux. */
 export const sameAs = [
-  profile.linkedin,
+  "https://linkedin.com/in/elimane-ba",
   profile.github,
   profile.behance,
-  "https://www.instagram.com/shadow_design1",
   "https://x.com/baelimaneba3",
   "https://design.elimaneba.dev",
 ];
@@ -97,6 +96,7 @@ export function siteGraph(lang: Lang) {
         name: "Shadow Design",
         url: "https://design.elimaneba.dev",
         slogan: "Born in the dark. Built to create.",
+        sameAs: [profile.linkedin, profile.instagram],
         founder: { "@id": ids.person },
         address: { "@type": "PostalAddress", addressLocality: "Dakar", addressCountry: "SN" },
       },
