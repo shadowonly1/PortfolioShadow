@@ -219,7 +219,7 @@ export function DesignShowcase({ lang }: { lang: Lang }) {
                 const dx = e.clientX - d.x;
                 if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1);
               }}
-              className="relative h-[24rem] cursor-grab touch-pan-y select-none outline-none active:cursor-grabbing sm:h-[32rem] lg:h-[38rem]"
+              className="relative h-[min(24rem,96vw)] cursor-grab touch-pan-y select-none outline-none active:cursor-grabbing sm:h-[32rem] lg:h-[38rem]"
               style={{ perspective: "1800px" }}
             >
               {works.map((work, i) => {
@@ -285,7 +285,7 @@ export function DesignShowcase({ lang }: { lang: Lang }) {
             </div>
 
             {/* Commandes */}
-            <div className="mt-6 flex items-center justify-between gap-2 sm:justify-end sm:gap-4">
+            <div className="mt-6 flex items-center justify-center gap-4 sm:justify-end sm:gap-4">
               <span className="label mr-auto hidden sm:inline lg:mr-2">{t.drag}</span>
               <button
                 type="button"
@@ -329,12 +329,12 @@ export function DesignShowcase({ lang }: { lang: Lang }) {
         </div>
 
         {/* Toutes les créations, en grille */}
-        <div className="mt-16 flex justify-center">
+        <div className="mt-10 flex justify-center sm:mt-16">
           <button
             type="button"
             onClick={() => setGrid((v) => !v)}
             aria-expanded={grid}
-            className="group flex items-center gap-3 border px-6 py-3.5 font-mono text-label uppercase text-foreground transition-colors duration-500 hover:border-foreground"
+            className="group flex items-center gap-3 border px-6 max-sm:w-full max-sm:justify-center py-3.5 font-mono text-label uppercase text-foreground transition-colors duration-500 hover:border-foreground"
           >
             {grid ? t.collapse : t.grid(n)}
             <span aria-hidden className={cn("transition-transform duration-500", grid && "rotate-45")}>

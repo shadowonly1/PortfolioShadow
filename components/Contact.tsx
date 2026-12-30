@@ -82,9 +82,9 @@ export function Contact({ lang }: { lang: Lang }) {
   }
 
   return (
-    <section id="contact" data-theme="ink" className="relative overflow-hidden bg-background pb-20 text-foreground">
+    <section id="contact" data-theme="ink" className="relative overflow-hidden bg-background pb-14 sm:pb-20 text-foreground">
       {/* Scène finale : la visière allumée, seule lumière dans le noir. */}
-      <div className="relative flex min-h-[100svh] flex-col justify-end">
+      <div className="relative flex flex-col lg:min-h-[100svh] justify-end">
         <motion.div
           aria-hidden
           initial={{ opacity: 0, scale: 1.08 }}
@@ -97,11 +97,11 @@ export function Contact({ lang }: { lang: Lang }) {
         </motion.div>
         <div aria-hidden className="absolute inset-0 bg-[linear-gradient(to_top,rgb(var(--background))_8%,rgb(var(--background)/0.8)_42%,transparent_74%),linear-gradient(to_bottom,rgb(var(--background)),transparent_30%)] lg:bg-[linear-gradient(to_top,rgb(var(--background)),transparent_48%),linear-gradient(to_right,rgb(var(--background))_30%,rgb(var(--background)/0.35)_52%,transparent_66%),linear-gradient(to_bottom,rgb(var(--background)),transparent_30%)]" />
 
-        <Container className="relative pb-14 pt-[60svh] lg:pb-20 lg:pt-40">
+        <Container className="relative pb-10 pt-[46svh] lg:pb-20 lg:pt-40">
           <ChapterLabel lang={lang} n={7} label={t.label} />
           <RevealText lines={t.title} className="headline mt-6 text-[clamp(2.4rem,11.4vw,4.6rem)] md:text-[clamp(4rem,min(8.6vw,16svh),10rem)]" />
           <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-5">
-            <a href={`mailto:${profile.email}`} data-cursor={t.write} className="btn btn-solid">
+            <a href={`mailto:${profile.email}`} data-cursor={t.write} className="btn btn-solid max-sm:w-full">
               {t.cta} <span aria-hidden>→</span>
             </a>
             <p className="text-[0.95rem] text-foreground/75">
@@ -131,7 +131,7 @@ export function Contact({ lang }: { lang: Lang }) {
           </ul>
         </div>
 
-        <div className="mt-16 grid gap-8 border-t pt-8 lg:grid-cols-4 lg:gap-0">
+        <div className="mt-12 grid gap-8 border-t sm:mt-16 pt-8 lg:grid-cols-4 lg:gap-0">
           <p className="kicker pt-1">{t.orWrite}</p>
           <Reveal delay={0.1} className="lg:col-span-2">
             <form onSubmit={handleSubmit} noValidate className="relative flex flex-col gap-6">

@@ -47,11 +47,11 @@ export function SelectedWork({ lang }: { lang: Lang }) {
 
   return (
     <section id="work" data-theme="ink" className="relative bg-background text-foreground">
-      <Container className="pb-16 pt-24 sm:pb-24 sm:pt-32 lg:pt-44">
+      <Container className="pb-4 pt-14 sm:pb-24 sm:pt-32 lg:pt-44">
         <ChapterIntro lang={lang} n={2} label={t.label} title={t.title} />
       </Container>
       <ProjectScenes items={featured} total={projects.length} caseStudy={t.caseStudy} goTo={t.scenes} />
-      <Container className="relative bg-background py-24 sm:py-32 lg:py-44">
+      <Container className="relative bg-background pb-16 pt-12 sm:py-32 lg:py-44">
         <ProjectIndex rows={rows} start={featured.length + 1} title={t.other} />
       </Container>
     </section>

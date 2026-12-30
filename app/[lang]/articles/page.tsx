@@ -41,13 +41,13 @@ export default function ArticlesPage({ params }: { params: { lang: Lang } }) {
     <>
       <Header lang={lang} />
       <main id="main-content" className="pt-[var(--header-h)]">
-        <Container className="pt-12 sm:pt-20">
+        <Container className="pt-8 sm:pt-20">
           <div className="flex items-center gap-4">
             <span className="label whitespace-nowrap">{t.label}</span>
             <Hairline immediate className="flex-1" />
             <span className="label whitespace-nowrap">{String(sorted.length).padStart(2, "0")}</span>
           </div>
-          <div className="mt-12 sm:mt-16">
+          <div className="mt-9 sm:mt-16">
             <RevealText
               as="h1"
               immediate
@@ -61,7 +61,7 @@ export default function ArticlesPage({ params }: { params: { lang: Lang } }) {
           </div>
         </Container>
 
-        <Container className="mt-16 pb-24 sm:mt-24">
+        <Container className="mt-10 pb-12 sm:mt-24 sm:pb-24">
           <ul className="border-t">
             {sorted.map((article, i) => {
               const text = article[lang];

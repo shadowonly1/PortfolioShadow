@@ -14,11 +14,11 @@ export function Expertise({ lang }: { lang: Lang }) {
     <section id="services" data-theme="paper" className="section">
       <Container>
         <ChapterIntro lang={lang} n={3} label={t.label} title={t.title} />
-        <div className="mt-14 sm:mt-20 lg:mt-28">
+        <div className="mt-10 sm:mt-20 lg:mt-28">
           <CraftPanels crafts={t.crafts} open={t.open} />
         </div>
 
-        <div className="mt-20 lg:mt-32">
+        <div className="mt-14 sm:mt-20 lg:mt-32">
           <p className="kicker">{t.how}</p>
           <ol className="mt-6 grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-3 lg:grid-cols-6 lg:gap-0">
             {processSteps.map((step) => (

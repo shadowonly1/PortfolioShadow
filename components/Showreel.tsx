@@ -34,7 +34,7 @@ export function Showreel({ lang }: { lang: Lang }) {
   const second = useTransform(p, [0.46, 0.56], [0, 1]);
 
   return (
-    <section ref={ref} aria-label={t.aria} data-theme="ink" data-nofx className="relative h-[220svh] bg-background text-foreground motion-reduce:h-[100svh]">
+    <section ref={ref} aria-label={t.aria} data-theme="ink" data-nofx className="relative h-[150svh] lg:h-[220svh] bg-background text-foreground motion-reduce:h-[100svh]">
       <div className="sticky top-0 h-[100svh] min-h-[34rem] overflow-hidden">
         <motion.div
           aria-hidden
@@ -47,7 +47,7 @@ export function Showreel({ lang }: { lang: Lang }) {
         </motion.div>
         <div aria-hidden className="absolute inset-0 bg-[linear-gradient(to_top,rgb(var(--background))_4%,rgb(var(--background)/0.72)_34%,transparent_66%),linear-gradient(to_bottom,rgb(var(--background)),transparent_26%),radial-gradient(90%_80%_at_60%_40%,transparent_40%,rgb(var(--background)/0.8))]" />
 
-        <Container className="relative flex h-full flex-col justify-between pb-24 pt-[calc(var(--header-h)+1.5rem)] sm:pb-14">
+        <Container className="relative flex h-full flex-col justify-between pb-12 pt-[calc(var(--header-h)+1.5rem)] sm:pb-14">
           <ChapterLabel lang={lang} n={5} label={t.label} />
           <p className="headline text-[clamp(1.9rem,8.6vw,3.8rem)] md:text-[clamp(3rem,6.4vw,7.2rem)]">
             <motion.span style={{ opacity: still ? 1 : first }} className="block text-foreground/45">

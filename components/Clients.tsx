@@ -23,7 +23,7 @@ const CLIENTS: { name: string; caption?: string }[] = [
 export function Clients({ lang }: { lang: Lang }) {
   const t = getDictionary(lang).clients;
   return (
-    <section aria-label={t.label} data-theme="ink" className="overflow-hidden bg-background py-24 text-foreground sm:py-32">
+    <section aria-label={t.label} data-theme="ink" className="overflow-hidden bg-background py-16 text-foreground sm:py-32">
       <Container>
         <RevealText
           lines={t.title.map((line, i) => (
@@ -34,7 +34,7 @@ export function Clients({ lang }: { lang: Lang }) {
           className="text-[clamp(1.8rem,3.6vw,3.2rem)] font-medium leading-[1.06] tracking-[-0.045em]"
         />
       </Container>
-      <Marquee className="mt-14 sm:mt-20" duration={55}>
+      <Marquee className="mt-10 sm:mt-20" duration={55}>
         {CLIENTS.map((c) => (
           <div key={c.name} className="mx-8 flex flex-col items-center gap-2 text-foreground/60 transition-colors duration-500 hover:text-foreground sm:mx-12">
             <span className="whitespace-nowrap font-display text-[clamp(1.6rem,3vw,2.4rem)] font-medium tracking-[-0.045em]">{c.name}</span>

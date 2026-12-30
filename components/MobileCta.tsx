@@ -3,19 +3,27 @@
 import { useEffect, useState } from "react";
 import { profile } from "@/lib/data";
 import type { Lang } from "@/lib/i18n";
+import { useScrollingDown } from "@/lib/useScrollIntent";
 
 /**
- * Barre d'action collée en bas de l'écran, sur mobile seulement : elle apparaît après l'accueil
- * et s'efface quand la section contact est à l'écran. Laisse la place au bouton du chat, à droite.
+ * Barre d'action collée en bas de l'écran, sur mobile seulement : elle apparaît après l'accueil quand
+ * on remonte, et s'efface pendant la lecture, sur la section contact et sur le pied de page. Laisse la place au bouton du chat, à droite.
  */
 export function MobileCta({ lang, href = "#contact" }: { lang: Lang; href?: string }) {
   const [show, setShow] = useState(false);
+  const down = useScrollingDown();
   const whatsapp = `https://wa.me/${profile.phone.replace(/\D/g, "")}`;
 
   useEffect(() => {
     const contact = document.getElementById("contact");
     let contactVisible = false;
-    const update = () => setShow(window.scrollY > window.innerHeight * 0.8 && !contactVisible);
+    const footer = document.querySelector("footer");
+    const update = () =>
+      setShow(
+        window.scrollY > window.innerHeight * 0.8 &&
+          !contactVisible &&
+          (!footer || footer.getBoundingClientRect().top > window.innerHeight - 40)
+      );
     const observer = contact
       ? new IntersectionObserver(([entry]) => {
           contactVisible = entry.isIntersecting;
@@ -33,8 +41,8 @@ export function MobileCta({ lang, href = "#contact" }: { lang: Lang; href?: stri
 
   return (
     <div
-      className={`fixed inset-x-0 bottom-0 z-[55] px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pr-[4.5rem] transition-all duration-500 ease-out sm:hidden ${
-        show ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-6 opacity-0"
+      className={`fixed inset-x-0 bottom-0 z-[55] bg-gradient-to-t from-background via-background/90 to-transparent px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-10 pr-[4.5rem] transition-all duration-500 ease-out sm:hidden ${
+        show && !down ? "translate-y-0 opacity-100" : "pointer-events-none invisible translate-y-6 opacity-0"
       }`}
     >
       <div className="flex items-center gap-2">

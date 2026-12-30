@@ -44,7 +44,12 @@ export function ProjectGallery({ project, visualLabel }: { project: Project; vis
     {images.length > 0 && (
       <div className="sm:hidden">
         <MobileShot project={project} src={images[0]} i={0} visualLabel={visualLabel} />
-        {images.length > 1 && (
+        {images.length === 2 && (
+          <div className="mt-4">
+            <MobileShot project={project} src={images[1]} i={1} visualLabel={visualLabel} />
+          </div>
+        )}
+        {images.length > 2 && (
           <SwipeRow className="mt-8" label={project.name}>
             {images.slice(1).map((src, k) => (
               <MobileShot key={src} project={project} src={src} i={k + 1} visualLabel={visualLabel} />

@@ -93,12 +93,12 @@
   }
 
   .section {
-    @apply relative bg-background py-24 text-foreground sm:py-32 lg:py-44;
+    @apply relative bg-background py-14 text-foreground sm:py-32 lg:py-44;
   }
 
   /* Petit libellé technique. */
   .kicker {
-    @apply font-mono text-[0.68rem] uppercase tracking-[0.2em] text-muted;
+    @apply font-mono text-[0.72rem] uppercase tracking-[0.12em] text-muted sm:text-[0.68rem] sm:tracking-[0.2em];
   }
 
   /* Grand titre éditorial : capitales serrées. L'interligne laisse la place aux accents (À, É). */

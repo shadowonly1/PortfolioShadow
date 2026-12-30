@@ -38,29 +38,29 @@ export function About({ lang }: { lang: Lang }) {
 
   return (
     <section id="about" data-theme="ink" className="relative bg-background text-foreground">
-      <div className="relative flex h-[100svh] min-h-[34rem] flex-col justify-end overflow-hidden">
+      <div className="relative flex h-[82svh] min-h-[30rem] flex-col lg:h-[100svh] lg:min-h-[34rem] justify-end overflow-hidden">
         <Film name="film2" />
         <div aria-hidden className="absolute inset-0 bg-[linear-gradient(to_bottom,rgb(var(--background))_0%,transparent_22%,transparent_40%,rgb(var(--background)/0.85)_78%,rgb(var(--background))_100%)]" />
-        <Container className="relative pb-28 sm:pb-14">
+        <Container className="relative pb-10 sm:pb-14">
           <ChapterLabel lang={lang} n={1} label={t.label} />
           <RevealText lines={t.title} className="headline mt-6 text-[clamp(1.75rem,8vw,3.6rem)] md:text-[clamp(3rem,min(6.6vw,12svh),7.6rem)]" />
         </Container>
       </div>
 
-      <Container className="pb-24 pt-20 sm:pb-32 lg:pb-44 lg:pt-36">
+      <Container className="pb-14 pt-10 sm:pb-32 sm:pt-20 lg:pb-44 lg:pt-36">
         <LightText text={t.light} className="max-w-[24ch] text-[clamp(1.6rem,4.2vw,4rem)] font-medium leading-[1.14] tracking-[-0.03em] sm:max-w-none lg:w-11/12" />
 
-        <div className="mt-20 grid gap-12 lg:mt-36 lg:grid-cols-12 lg:gap-8">
+        <div className="mt-12 grid gap-12 sm:mt-20 lg:mt-36 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-4">
-            <ClipReveal className="relative aspect-[4/5] w-4/5 overflow-hidden bg-surface sm:w-1/2 lg:w-full">
-              <Image src="/images/portrait-bureau.jpg" alt={`${t.portraitAlt} ${profile.name}`} fill sizes="(min-width: 1024px) 30vw, 80vw" className="object-cover object-top brightness-[0.84] contrast-[1.08] saturate-[0.85]" />
+            <ClipReveal className="relative aspect-[4/5] w-full overflow-hidden bg-surface sm:w-1/2 lg:w-full">
+              <Image src="/images/portrait-bureau.jpg" alt={`${t.portraitAlt} ${profile.name}`} fill sizes="(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw" className="object-cover object-top brightness-[0.84] contrast-[1.08] saturate-[0.85]" />
               {/* Fondu vers le noir du site, sous le visage */}
               <span aria-hidden className="absolute inset-0 bg-[linear-gradient(to_top,rgb(var(--background)/0.85),transparent_45%)]" />
             </ClipReveal>
-            <p className="mt-6 max-w-sm text-[0.98rem] leading-relaxed text-foreground/75">{about.paragraphs[0]}</p>
+            <p className="mt-6 text-base sm:max-w-sm sm:text-[0.98rem] leading-relaxed text-foreground/75">{about.paragraphs[0]}</p>
             <div className="mt-6 flex flex-wrap gap-x-8 gap-y-3">
               {cvs.map((cv) => (
-                <a key={cv.href} href={cv.href} download className="link-underline pb-1 font-mono text-[0.68rem] uppercase tracking-[0.18em] text-foreground">
+                <a key={cv.href} href={cv.href} download className="link-underline py-2 font-mono text-[0.75rem] uppercase tracking-[0.12em] sm:text-[0.68rem] sm:tracking-[0.18em] text-foreground">
                   {cv.label}
                 </a>
               ))}
@@ -89,7 +89,7 @@ export function About({ lang }: { lang: Lang }) {
           </div>
         </div>
 
-        <dl className="mt-20 grid grid-cols-2 gap-x-6 gap-y-10 lg:mt-32 lg:grid-cols-4">
+        <dl className="mt-14 grid grid-cols-2 gap-x-6 gap-y-9 sm:mt-20 lg:mt-32 lg:grid-cols-4">
           {stats.map((s) => (
             <div key={s.label} className="flex flex-col gap-3">
               <dt className="kicker order-2">{s.label}</dt>

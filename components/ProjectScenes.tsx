@@ -99,16 +99,16 @@ function SceneView({ item, scene, i, last, eager, total, pos, caseStudy, onFocus
 
   return (
     <article
-      style={{ "--light": scene.light, marginBottom: last ? 0 : `${DWELL * 100}svh` } as React.CSSProperties}
-      className="sticky top-0 h-[100svh] min-h-[36rem] overflow-hidden bg-background"
+      style={{ "--light": scene.light, "--dwell": last ? "0px" : `${DWELL * 100}svh` } as React.CSSProperties}
+      className="relative overflow-hidden bg-background lg:sticky lg:top-0 lg:mb-[var(--dwell)] lg:h-[100svh] lg:min-h-[36rem]"
     >
-      <motion.div style={{ scale: still ? 1 : scale }} className="absolute inset-0 origin-top overflow-hidden bg-background">
+      <motion.div style={{ scale: still ? 1 : scale }} className="relative origin-top overflow-hidden bg-background max-lg:!transform-none lg:absolute lg:inset-0">
         {/* Lumière du projet */}
-        <div aria-hidden className="absolute inset-0" style={{ background: `radial-gradient(75% 85% at ${scene.from}, rgb(var(--light) / 0.42), rgb(var(--light) / 0.1) 48%, transparent 76%)` }} />
+        <div aria-hidden className="absolute inset-x-0 top-0 h-[30rem] max-lg:[mask-image:linear-gradient(black_45%,transparent)] lg:h-full" style={{ background: `radial-gradient(75% 85% at ${scene.from}, rgb(var(--light) / 0.42), rgb(var(--light) / 0.1) 48%, transparent 76%)` }} />
         <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-[rgb(var(--light)/0.7)]" />
 
         {/* Plateau */}
-        <div className="absolute inset-x-0 bottom-[43%] top-[calc(var(--header-h)+2.2rem)] lg:bottom-[31%] lg:top-[calc(var(--header-h)-1rem)]">
+        <div className="relative mx-auto mt-10 aspect-[393/310] w-full max-w-[44rem] max-lg:overflow-hidden max-lg:[mask-image:linear-gradient(black_74%,transparent)] max-lg:landscape:max-w-[26rem] lg:absolute lg:inset-x-0 lg:bottom-[31%] lg:top-[calc(var(--header-h)-1rem)] lg:mx-0 lg:mt-0 lg:aspect-auto lg:w-auto lg:max-w-none">
           <div className="absolute inset-0 lg:[transform:var(--tilt)]" style={{ "--tilt": scene.tilt ?? "none" } as React.CSSProperties}>
             {scene.shots.map((shot, k) => (
               <ShotView key={shot.src} shot={shot} travel={travel} still={still} alt={k === scene.shots.length - 1 ? item.alt : ""} eager={eager} />
@@ -116,15 +116,18 @@ function SceneView({ item, scene, i, last, eager, total, pos, caseStudy, onFocus
           </div>
         </div>
 
-        <div aria-hidden className="absolute inset-0 bg-[linear-gradient(to_top,rgb(var(--background))_22%,rgb(var(--background)/0.8)_40%,transparent_58%)] lg:bg-[linear-gradient(to_top,rgb(var(--background))_20%,rgb(var(--background)/0.88)_31%,transparent_50%),linear-gradient(to_right,rgb(var(--background)/0.85),transparent_42%)]" />
+        <div aria-hidden className="absolute inset-0 hidden lg:block lg:bg-[linear-gradient(to_top,rgb(var(--background))_20%,rgb(var(--background)/0.88)_31%,transparent_50%),linear-gradient(to_right,rgb(var(--background)/0.85),transparent_42%)]" />
 
-        <Container className="relative flex h-full flex-col justify-between pb-24 pt-[calc(var(--header-h)+0.25rem)] sm:pb-12 lg:pb-14 lg:pt-[calc(var(--header-h)+1.5rem)]">
-          <p aria-hidden className="flex items-baseline gap-2 font-mono text-[0.7rem] tabular-nums text-foreground/60">
+        <Container className="relative flex flex-col justify-between pb-14 pt-5 lg:h-full lg:pb-14 lg:pt-[calc(var(--header-h)+1.5rem)]">
+          <p aria-hidden className="hidden items-baseline lg:flex gap-2 font-mono text-[0.7rem] tabular-nums text-foreground/60">
             <span className="font-display text-3xl font-medium tracking-[-0.04em] text-foreground lg:text-5xl">{pad(i + 1)}</span>/ {pad(total)}
           </p>
           <div className="grid items-end gap-6 lg:grid-cols-12">
             <div className="lg:col-span-8">
-              <p className="kicker text-foreground/80">{item.category}</p>
+              <p className="kicker text-foreground/80">
+                <span aria-hidden className="mr-3 text-accent-soft lg:hidden">{pad(i + 1)}</span>
+                {item.category}
+              </p>
               <h3 className="headline mt-3 text-[clamp(2.6rem,13vw,4.6rem)] lg:text-[clamp(4rem,min(9.4vw,17svh),10.5rem)]">
                 <Link href={item.href} onFocus={onFocus} className="transition-opacity duration-500 hover:opacity-80">
                   {item.title}
@@ -132,24 +135,24 @@ function SceneView({ item, scene, i, last, eager, total, pos, caseStudy, onFocus
               </h3>
             </div>
             <div className="lg:col-span-4 lg:pb-3 lg:pr-10">
-              <p className="line-clamp-3 max-w-md text-[0.95rem] leading-relaxed text-foreground/80">{item.summary}</p>
+              <p className="max-w-xl text-base lg:line-clamp-3 lg:max-w-md lg:text-[0.95rem] leading-relaxed text-foreground/80">{item.summary}</p>
               {item.facts.length > 0 && (
-                <dl className="mt-5 hidden gap-7 lg:flex">
+                <dl className="mt-6 grid grid-cols-3 gap-4 lg:mt-5 lg:flex lg:gap-7">
                   {item.facts.map((f) => (
                     <div key={f.label}>
                       <dd className="text-xl font-medium tracking-[-0.03em]">{f.value}</dd>
-                      <dt className="mt-0.5 font-mono text-[0.62rem] uppercase tracking-[0.12em] text-foreground/60">{f.label}</dt>
+                      <dt className="mt-0.5 text-[0.8rem] leading-snug text-foreground/65 lg:font-mono lg:text-[0.62rem] lg:uppercase lg:tracking-[0.12em] lg:text-foreground/60">{f.label}</dt>
                     </div>
                   ))}
                 </dl>
               )}
-              <Link href={item.href} tabIndex={-1} aria-hidden className="btn btn-line mt-5 bg-background/40 lg:mt-6">
+              <Link href={item.href} tabIndex={-1} aria-hidden className="btn btn-line mt-7 bg-background/40 max-sm:w-full lg:mt-6">
                 {caseStudy} <span aria-hidden>→</span>
               </Link>
             </div>
           </div>
         </Container>
-        <motion.div aria-hidden style={still ? { opacity: 0 } : { opacity: shade }} className="pointer-events-none absolute inset-0 bg-background" />
+        <motion.div aria-hidden style={still ? { opacity: 0 } : { opacity: shade }} className="max-lg:hidden pointer-events-none absolute inset-0 bg-background" />
       </motion.div>
     </article>
   );
@@ -168,7 +171,7 @@ function ShotView({ shot, travel, still, alt, eager }: { shot: Shot; travel: Mot
   return (
     <motion.div
       style={{ ...vars, y: still ? 0 : y }}
-      className={cn("absolute left-[var(--mx)] top-[var(--my)] h-[var(--mh)] lg:left-[var(--x)] lg:top-[var(--y)] lg:h-[var(--h)]", !shot.m && "max-lg:hidden")}
+      className={cn("absolute max-lg:!transform-none left-[var(--mx)] top-[var(--my)] h-[var(--mh)] lg:left-[var(--x)] lg:top-[var(--y)] lg:h-[var(--h)]", !shot.m && "max-lg:hidden")}
     >
       <div
         className={cn(

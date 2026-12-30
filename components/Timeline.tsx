@@ -20,7 +20,7 @@ export function Timeline({ items }: { items: TimelineItem[] }) {
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 60%", "end 60%"] });
 
   return (
-    <ol ref={ref} className="relative mt-16 sm:mt-24 lg:mt-32">
+    <ol ref={ref} className="relative mt-10 sm:mt-24 lg:mt-32">
       <span aria-hidden className="absolute bottom-0 left-0 top-0 w-px bg-line/15 lg:left-[41.666%]" />
       <motion.span aria-hidden style={{ scaleY: scrollYProgress }} className="absolute bottom-0 left-0 top-0 w-px origin-top bg-accent lg:left-[41.666%]" />
       {items.map((it) => (
@@ -38,7 +38,7 @@ function Episode({ it }: { it: TimelineItem }) {
   const x = useTransform(scrollYProgress, [0, 1], ["-6%", "0%"]);
 
   return (
-    <li ref={ref} data-nofx className="grid gap-5 pb-20 pl-6 last:pb-0 sm:pl-10 lg:grid-cols-12 lg:gap-8 lg:pb-32 lg:pl-0">
+    <li ref={ref} data-nofx className="grid gap-5 pb-14 pl-6 sm:pb-20 last:pb-0 sm:pl-10 lg:grid-cols-12 lg:gap-8 lg:pb-32 lg:pl-0">
       <motion.p
         aria-hidden
         style={still ? { opacity: 1, x: 0 } : { opacity, x }}

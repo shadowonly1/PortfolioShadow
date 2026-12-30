@@ -22,26 +22,26 @@ export function Footer({ lang }: { lang: Lang }) {
   }));
 
   return (
-    <footer data-theme="ink" className="relative overflow-hidden border-t bg-background pt-14 text-foreground">
+    <footer data-theme="ink" className="relative overflow-hidden border-t bg-background pt-12 sm:pt-14 text-foreground">
       <Container>
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0">
-          <div className="lg:pr-10">
+        <div className="grid grid-cols-[2fr_3fr] gap-x-4 gap-y-9 sm:gap-10 lg:grid-cols-4 lg:gap-0">
+          <div className="max-sm:col-span-2 lg:pr-10">
             {/* L'esprit du studio (« Born in the dark. Built to create. »), à la première personne */}
             <p className="text-2xl font-medium leading-[1.08] tracking-[-0.04em]">
               <span className="block text-foreground/45">{dict.contact.signature[0]}</span>
               <span className="block">{dict.contact.signature[1]}</span>
             </p>
           </div>
-          <ul className="flex flex-col gap-1.5">
+          <ul className="flex flex-col sm:gap-1.5">
             {nav.map((n) => (
               <li key={n.href}>
-                <a href={n.href} className="link-underline pb-0.5 font-mono text-[0.68rem] uppercase tracking-[0.2em] text-foreground">
+                <a href={n.href} className="link-underline inline-block py-1.5 sm:py-0 sm:pb-0.5 font-mono text-[0.75rem] uppercase tracking-[0.08em] sm:text-[0.68rem] sm:tracking-[0.2em] text-foreground">
                   {n.label}
                 </a>
               </li>
             ))}
           </ul>
-          <div className="flex flex-col gap-1.5 font-mono text-[0.68rem] uppercase tracking-[0.2em] text-muted">
+          <div className="flex flex-col gap-1.5 max-sm:gap-3 max-sm:pt-1.5 font-mono text-[0.75rem] uppercase tracking-[0.08em] sm:text-[0.68rem] sm:tracking-[0.2em] text-muted">
             <span className="text-foreground">{location}</span>
             <span>{t.role}</span>
             {/* Lien croisé avec le studio : les deux sites se renforcent dans Google */}
@@ -49,17 +49,17 @@ export function Footer({ lang }: { lang: Lang }) {
               {t.studio} ↗
             </a>
           </div>
-          <div className="flex flex-col gap-1.5 lg:items-end">
-            <a href="#main-content" className="font-mono text-[0.68rem] uppercase tracking-[0.2em] text-foreground">
+          <div className="flex flex-col gap-1.5 max-sm:col-span-2 max-sm:border-t max-sm:pt-6 lg:items-end">
+            <a href="#main-content" className="font-mono text-[0.75rem] uppercase tracking-[0.08em] sm:text-[0.68rem] sm:tracking-[0.2em] text-foreground">
               {t.top}
             </a>
-            <span className="font-mono text-[0.68rem] uppercase tracking-[0.2em] text-muted">
+            <span className="font-mono text-[0.75rem] uppercase tracking-[0.08em] sm:text-[0.68rem] sm:tracking-[0.2em] text-muted">
               © {new Date().getFullYear()} {profile.name}
             </span>
-            <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 lg:justify-end">
+            <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1 lg:justify-end">
               {socials.map((s) => (
                 <li key={s.label}>
-                  <a href={s.href} target="_blank" rel="noopener noreferrer" className="link-underline pb-0.5 font-mono text-[0.62rem] uppercase tracking-[0.2em] text-muted hover:text-foreground">
+                  <a href={s.href} target="_blank" rel="noopener noreferrer" className="link-underline inline-block py-2 font-mono text-[0.75rem] uppercase tracking-[0.06em] text-muted sm:py-0 sm:pb-0.5 sm:text-[0.62rem] sm:tracking-[0.2em] hover:text-foreground">
                     {s.label}
                   </a>
                 </li>
@@ -72,7 +72,7 @@ export function Footer({ lang }: { lang: Lang }) {
       {/* Signature géante, coupée par le bas de page */}
       <p
         aria-hidden
-        className="pointer-events-none mt-16 select-none whitespace-nowrap px-4 pb-20 font-display text-[clamp(3.6rem,17.6vw,19rem)] font-medium uppercase leading-[0.72] tracking-[-0.07em] text-surfaceRaised sm:px-8 sm:pb-0 lg:px-12"
+        className="pointer-events-none mt-8 select-none whitespace-nowrap px-4 pb-8 sm:mt-16 font-display text-[clamp(3.6rem,17.6vw,19rem)] font-medium uppercase leading-[0.72] tracking-[-0.07em] text-surfaceRaised sm:px-8 sm:pb-0 lg:px-12"
       >
         Elimane Ba
       </p>

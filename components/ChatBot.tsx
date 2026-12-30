@@ -7,6 +7,7 @@ import Image from "next/image";
 import { profile } from "@/lib/data";
 import { buildFaq, findFaqAnswer } from "@/lib/chatbotFaq";
 import { getDictionary } from "@/lib/dictionary";
+import { useScrollingDown } from "@/lib/useScrollIntent";
 import type { Lang } from "@/lib/i18n";
 import { useReducedMotion } from "@/lib/useReducedMotion";
 
@@ -24,6 +25,7 @@ function nextId() {
 
 export function ChatBot({ lang }: { lang: Lang }) {
   const t = getDictionary(lang).chat;
+  const down = useScrollingDown();
   const [faq] = useState(() => buildFaq(lang));
   const prefersReducedMotion = useReducedMotion();
   const [open, setOpen] = useState(false);
@@ -111,9 +113,9 @@ export function ChatBot({ lang }: { lang: Lang }) {
         onClick={() => setOpen((v) => !v)}
         aria-label={open ? t.close : t.open}
         aria-expanded={open}
-        className={`fixed bottom-4 right-4 z-[60] flex h-11 min-w-11 items-center justify-center gap-2 rounded-full sm:bottom-7 sm:right-7 sm:h-12 border border-line/15 bg-background/80 px-3.5 font-mono text-label uppercase text-foreground backdrop-blur-md sm:px-4 transition-[opacity,transform,border-color] duration-500 hover:border-line/40 sm:bottom-7 sm:right-7 ${
+        className={`fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 z-[60] flex h-11 min-w-11 items-center justify-center gap-2 rounded-full sm:bottom-7 sm:right-7 sm:h-12 border border-line/15 bg-background/80 px-3.5 font-mono text-label uppercase text-foreground backdrop-blur-md sm:px-4 transition-[opacity,transform,border-color] duration-500 hover:border-line/40 sm:bottom-7 sm:right-7 ${
           pastHero || open ? "opacity-100" : "pointer-events-none translate-y-4 opacity-0"
-        }`}
+        } ${down && !open ? "max-sm:pointer-events-none max-sm:!opacity-0" : ""}`}
         whileTap={{ scale: 0.92 }}
       >
         <AnimatePresence mode="wait" initial={false}>

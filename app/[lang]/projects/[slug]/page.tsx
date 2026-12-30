@@ -64,7 +64,7 @@ function NumberedList({ items }: { items: string[] }) {
 
 function Block({ index, title, children }: { index: string; title: string; children: React.ReactNode }) {
   return (
-    <section className="grid gap-8 border-t py-16 sm:py-24 lg:grid-cols-12">
+    <section className="grid gap-8 border-t py-12 sm:py-24 lg:grid-cols-12">
       <div className="lg:col-span-4">
         <p className="label">
           <span className="text-foreground">{index}</span> / {title}
@@ -101,7 +101,7 @@ export default function ProjectPage({ params }: { params: { lang: Lang; slug: st
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(projectGraph(lang, project)) }} />
       <Header lang={lang} />
       <main id="main-content" className="pt-[var(--header-h)]">
-        <Container className="pt-12 sm:pt-20">
+        <Container className="pt-8 sm:pt-20">
           <div className="flex items-center gap-4">
             <Link href={localePath(lang, "/#work")} className="label whitespace-nowrap transition-colors hover:text-foreground">
               {t.back}
@@ -112,7 +112,7 @@ export default function ProjectPage({ params }: { params: { lang: Lang; slug: st
             </span>
           </div>
 
-          <div className="mt-12 sm:mt-16">
+          <div className="mt-9 sm:mt-16">
             <div>
               <RevealText
                 as="h1"
@@ -146,8 +146,8 @@ export default function ProjectPage({ params }: { params: { lang: Lang; slug: st
                     <dl className="grid grid-cols-3 gap-4 lg:col-span-5 lg:col-start-8">
                       {facts.map((f) => (
                         <div key={f.label}>
-                          <dd className="font-display text-3xl font-semibold leading-tight tracking-tight text-foreground">{f.value}</dd>
-                          <dt className="mt-2 text-xs leading-snug text-muted">{f.label}</dt>
+                          <dd className="font-display text-[1.35rem] font-semibold sm:text-3xl leading-tight tracking-tight text-foreground">{f.value}</dd>
+                          <dt className="mt-2 text-[0.8rem] leading-snug sm:text-xs text-muted">{f.label}</dt>
                         </div>
                       ))}
                     </dl>
@@ -158,7 +158,7 @@ export default function ProjectPage({ params }: { params: { lang: Lang; slug: st
           </div>
 
           <Reveal immediate delay={0.5}>
-            <dl className="mt-16 grid gap-y-8 border-t pt-8 sm:grid-cols-2 lg:grid-cols-4">
+            <dl className="mt-12 grid gap-y-8 border-t sm:mt-16 pt-8 sm:grid-cols-2 lg:grid-cols-4">
               <div>
                 <dt className="label">{t.role}</dt>
                 <dd className="mt-3 pr-6 text-sm text-foreground">{project.role}</dd>
@@ -207,7 +207,7 @@ export default function ProjectPage({ params }: { params: { lang: Lang; slug: st
           </Reveal>
         </Container>
 
-        <Container className="mt-16 sm:mt-24">
+        <Container className="mt-12 sm:mt-24">
           {hasGallery ? (
             <ProjectGallery project={project} visualLabel={t.visual} />
           ) : (
@@ -223,19 +223,19 @@ export default function ProjectPage({ params }: { params: { lang: Lang; slug: st
           )}
         </Container>
 
-        <Container className="mt-16 sm:mt-24">
-          <section className="grid gap-12 border-t py-16 sm:py-24 lg:grid-cols-2 lg:gap-8">
+        <Container className="mt-12 sm:mt-24">
+          <section className="grid gap-12 border-t py-12 sm:py-24 lg:grid-cols-2 lg:gap-8">
             <Reveal>
               <p className="label">
                 <span className="text-foreground">{nextIndex()}</span> / {t.problem}
               </p>
-              <p className="mt-6 text-xl leading-relaxed text-foreground/90 sm:text-2xl">{project.problem}</p>
+              <p className="mt-6 text-lg leading-relaxed text-foreground/90 sm:text-2xl">{project.problem}</p>
             </Reveal>
             <Reveal delay={0.1}>
               <p className="label">
                 <span className="text-foreground">{nextIndex()}</span> / {t.solution}
               </p>
-              <p className="mt-6 text-xl leading-relaxed text-foreground/90 sm:text-2xl">{project.solution}</p>
+              <p className="mt-6 text-lg leading-relaxed text-foreground/90 sm:text-2xl">{project.solution}</p>
             </Reveal>
           </section>
 
@@ -277,7 +277,7 @@ export default function ProjectPage({ params }: { params: { lang: Lang; slug: st
           )}
 
           {project.lessons && (
-            <section className="border-t py-20 sm:py-32">
+            <section className="border-t py-14 sm:py-32">
               <p className="label flex items-center gap-2">
                 {t.lesson} <Plus />
               </p>
@@ -289,7 +289,7 @@ export default function ProjectPage({ params }: { params: { lang: Lang; slug: st
         </Container>
 
         <Link href={localePath(lang, `/projects/${next.slug}`)} data-cursor={t.nextCursor} className="group block border-t">
-          <Container className="py-16 sm:py-24">
+          <Container className="py-12 sm:py-24">
             <p className="label flex justify-between">
               <span>{t.next}</span>
               <span>{String(((index + 1) % projects.length) + 1).padStart(2, "0")}</span>
@@ -304,7 +304,7 @@ export default function ProjectPage({ params }: { params: { lang: Lang; slug: st
           <p className="display text-display-sm">{t.similar}</p>
           <Link
             href={localePath(lang, "/#contact")}
-            className="inline-flex items-center gap-3 bg-foreground px-7 py-4 font-mono text-label uppercase text-background transition-colors duration-500 hover:bg-accent hover:text-accent-ink"
+            className="inline-flex items-center justify-center gap-3 bg-foreground max-sm:w-full px-7 py-4 font-mono text-label uppercase text-background transition-colors duration-500 hover:bg-accent hover:text-accent-ink"
           >
             {t.contact}
           </Link>

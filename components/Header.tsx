@@ -20,6 +20,7 @@ export function Header({ lang, home = false }: { lang: Lang; home?: boolean }) {
   const t = getDictionary(lang);
   const links = sectionIds.map((id) => ({ id, label: t.nav[id] }));
   const [hidden, setHidden] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const barRef = useRef<HTMLSpanElement>(null);
   const [open, setOpen] = useState(false);
   const [current, setCurrent] = useState<string | null>(null);
@@ -31,6 +32,7 @@ export function Header({ lang, home = false }: { lang: Lang; home?: boolean }) {
     let last = window.scrollY;
     const onScroll = () => {
       const y = window.scrollY;
+      setScrolled(y > 40);
       if (Math.abs(y - last) > 6) {
         setHidden(y > last && y > window.innerHeight * 0.5);
         last = y;
@@ -100,6 +102,7 @@ export function Header({ lang, home = false }: { lang: Lang; home?: boolean }) {
         >
           {/* Pas de panneau flottant : la barre se fond dans l'ombre du haut de l'image. */}
           <div aria-hidden className="absolute inset-x-0 top-0 h-[calc(var(--header-h)*1.7)] bg-gradient-to-b from-background/95 via-background/60 to-transparent" />
+          <div aria-hidden className={cn("absolute inset-x-0 top-0 h-[var(--header-h)] border-b bg-background transition-opacity duration-300 lg:hidden", scrolled && !open ? "opacity-100" : "opacity-0")} />
           <div className="section-padding relative mx-auto flex h-[var(--header-h)] max-w-content items-center justify-between gap-6">
             <Link
               href={home ? "#top" : localePath(lang, "/")}
@@ -164,7 +167,7 @@ export function Header({ lang, home = false }: { lang: Lang; home?: boolean }) {
             role="dialog"
             aria-modal="true"
             aria-label={t.header.menu}
-            className="fixed inset-0 z-[60] flex flex-col bg-background lg:hidden"
+            className="fixed inset-0 z-[65] flex flex-col overflow-y-auto bg-background lg:hidden"
             initial={prefersReduced ? { opacity: 0 } : { clipPath: "inset(0% 0% 100% 0%)" }}
             animate={prefersReduced ? { opacity: 1 } : { clipPath: "inset(0% 0% 0% 0%)" }}
             exit={prefersReduced ? { opacity: 0 } : { clipPath: "inset(0% 0% 100% 0%)" }}
