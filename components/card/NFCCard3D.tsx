@@ -8,7 +8,6 @@ export type CardStage = {
   /** Lance la carte. Répond false si la 3D n'est pas disponible : on passe alors au repli CSS. */
   play: () => Promise<boolean>;
   orbit: (y: number, radius: number) => void;
-  stop: () => void;
 };
 
 type Props = {
@@ -16,13 +15,12 @@ type Props = {
   interactive: boolean;
   still: boolean;
   label: string;
-  onPortal: (radius: number) => void;
   onDissolve: () => void;
-  onOpened: () => void;
+  onWelcome: () => void;
   onLost: () => void;
 };
 
-/** Scène WebGL partagée : la carte (scène 2), puis l'orbite de l'écran final. Three.js se charge après l'affichage. */
+/** Scène WebGL partagée : la carte, puis l'orbite de l'accueil. Three.js se charge après l'affichage. */
 export const NFCCard3D = forwardRef<CardStage, Props>(function NFCCard3D(props, ref) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const sceneRef = useRef<Promise<CardScene | null>>();
@@ -37,9 +35,8 @@ export const NFCCard3D = forwardRef<CardStage, Props>(function NFCCard3D(props, 
         createCardScene({
           canvas,
           still: live.current.still,
-          onPortal: (r) => live.current.onPortal(r),
           onDissolve: () => live.current.onDissolve(),
-          onOpened: () => live.current.onOpened(),
+          onWelcome: () => live.current.onWelcome(),
           onLost: () => live.current.onLost(),
         })
       )
@@ -68,9 +65,6 @@ export const NFCCard3D = forwardRef<CardStage, Props>(function NFCCard3D(props, 
     },
     orbit(y, radius) {
       void sceneRef.current?.then((s) => s?.orbit(y, radius));
-    },
-    stop() {
-      void sceneRef.current?.then((s) => s?.stop());
     },
   }));
 

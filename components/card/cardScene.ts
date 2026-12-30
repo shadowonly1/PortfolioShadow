@@ -27,7 +27,7 @@ import {
 /*
  * La carte NFC en 3D, aux vraies dimensions (85,6 × 54 mm, coins de 3,18 mm).
  * Elle entre, se montre, fait un demi-tour, puis se désagrège en particules bleues qui forment un
- * anneau : le portail. Les zones vernies du fichier d'impression (visière, logo, nom, fil de lumière)
+ * anneau. L'anneau se couche ensuite autour du logo de l'accueil. Les zones vernies du fichier d'impression (visière, logo, nom, fil de lumière)
  * sont vernies ici aussi : elles accrochent la lumière, le reste est mat comme le soft-touch.
  */
 const W = 8.56;
@@ -40,10 +40,8 @@ const TURN = 2.7;
 const TURN_END = 4.2;
 const DISSOLVE = 4.7;
 const DISSOLVE_SPAN = 1.35;
-const OPEN = 6.7;
-const OPEN_SPAN = 1.5;
-/** Centre du portail, en fraction de la hauteur : il s'ouvre sur le visage. */
-export const PORTAL_Y = 0.36;
+/** L'anneau est formé : l'accueil apparaît et l'anneau rejoint le logo. */
+const WELCOME = 6.55;
 
 const NOISE = /* glsl */ `
   float h21(vec2 p){ p = fract(p*vec2(123.34, 456.21)); p += dot(p, p+45.32); return fract(p.x*p.y); }
@@ -55,9 +53,8 @@ const NOISE = /* glsl */ `
 
 export type CardScene = {
   play: () => void;
-  /** Écran final : les particules tournent autour du logo. `y` : centre de l'orbite, en fraction de la hauteur. */
+  /** Accueil : les particules tournent autour du logo. `y` : centre de l'orbite, en fraction de la hauteur. */
   orbit: (y: number, radiusPx: number) => void;
-  stop: () => void;
   nudge: (dx: number, dy: number) => void;
   dispose: () => void;
 };
@@ -65,10 +62,8 @@ export type CardScene = {
 type Options = {
   canvas: HTMLCanvasElement;
   still: boolean;
-  /** Rayon du portail en pixels, à chaque image, dès qu'il s'ouvre. */
-  onPortal: (radius: number) => void;
   onDissolve: () => void;
-  onOpened: () => void;
+  onWelcome: () => void;
   onLost: () => void;
 };
 
@@ -160,7 +155,7 @@ function seeds(back: Texture, count: number) {
   return g;
 }
 
-export async function createCardScene({ canvas, still, onPortal, onDissolve, onOpened, onLost }: Options): Promise<CardScene> {
+export async function createCardScene({ canvas, still, onDissolve, onWelcome, onLost }: Options): Promise<CardScene> {
   const renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "high-performance" });
   renderer.setClearColor(0x000000, 0);
   const lost = (e: Event) => {
@@ -348,16 +343,22 @@ export async function createCardScene({ canvas, still, onPortal, onDissolve, onO
   let t = 0;
   let orbitT = 0;
   let dissolved = false;
-  let opened = false;
-  let orbitY = 0.2;
-  let orbitR = 120;
+  let welcomed = false;
+  // Position visée par l'orbite ; `glide` va de 0 (anneau de face) à 1 (couché autour du logo).
+  let orbitY = 0.3;
+  let orbitR = 140;
+  let glide = 1;
   const drag = { x: 0, y: 0, tx: 0, ty: 0 };
   // Si le téléphone peine, on baisse la définition plutôt que de saccader.
   let slow = 0;
 
   const applyOrbit = () => {
-    u.uCenter.value.set(0, ((0.5 - orbitY) * vh) / pxPerUnit, 0);
-    u.uRing.value = orbitR / pxPerUnit;
+    const g = smooth(0, 1, glide);
+    const y = 0.5 + (orbitY - 0.5) * g;
+    const base = Math.min(vw, vh) * 0.36;
+    u.uCenter.value.set(0, ((0.5 - y) * vh) / pxPerUnit, 0);
+    u.uRing.value = (base + (orbitR - base) * g) / pxPerUnit;
+    u.uTilt.value = (1.3 + Math.sin(u.uT.value * 0.3) * 0.04) * g;
   };
 
   const frame = (now: number) => {
@@ -405,35 +406,26 @@ export async function createCardScene({ canvas, still, onPortal, onDissolve, onO
         card.visible = p < 1.05;
       }
 
-      u.uCenter.value.y = ((0.5 - PORTAL_Y) * vh) / pxPerUnit;
-      const base = (Math.min(vw, vh) * 0.36) / pxPerUnit;
-      const o = clamp((t - OPEN) / OPEN_SPAN);
-      const reach = (Math.hypot(vw, vh) * 0.66) / pxPerUnit;
-      const grow = o * o * o * (o * (o * 6 - 15) + 10);
-      u.uRing.value = base + (reach - base) * grow;
-      u.uSpread.value = 0.09 + grow * 0.1;
-      u.uFade.value = 1 - smooth(0.55, 1, o);
-      if (t > OPEN - 0.55) {
-        const iris = smooth(OPEN - 0.55, OPEN + 0.35, t);
-        onPortal(u.uRing.value * pxPerUnit * iris * 0.985);
-      }
-      if (o >= 1 && !opened) {
-        opened = true;
-        mode = "off";
-        points.visible = false;
-        renderer.clear();
-        onOpened();
-        return;
+      glide = 0;
+      applyOrbit();
+      if (t > WELCOME && !welcomed) {
+        welcomed = true;
+        onWelcome();
       }
     } else {
       orbitT += dt;
+      glide = Math.min(1, glide + dt / 1.35);
+      u.uP.value += dt / DISSOLVE_SPAN;
+      applyOrbit();
       const inn = outExpo(clamp(orbitT / 2.2));
-      u.uFade.value = clamp(orbitT / 1.2) * 0.8;
-      u.uTilt.value = 1.3 + Math.sin(u.uT.value * 0.3) * 0.04;
-      u.uSpread.value = 0.09 + (1 - inn) * 0.9;
+      if (u.uFormed.value) {
+        // Arrivée directe : les grains se rassemblent.
+        u.uFade.value = clamp(orbitT / 1.2);
+        u.uSpread.value = 0.09 + (1 - inn) * 0.9;
+      }
       if (still && orbitT > 0.2) {
         // Mouvement réduit : une seule image, posée.
-        u.uFade.value = 0.8;
+        u.uFade.value = 1;
         u.uSpread.value = 0.09;
         renderer.render(scene, camera);
         return;
@@ -463,7 +455,7 @@ export async function createCardScene({ canvas, still, onPortal, onDissolve, onO
       mode = "card";
       t = 0;
       dissolved = false;
-      opened = false;
+      welcomed = false;
       uD.value = 0;
       u.uP.value = 0;
       u.uFormed.value = 0;
@@ -479,20 +471,18 @@ export async function createCardScene({ canvas, still, onPortal, onDissolve, onO
       orbitY = y;
       orbitR = radiusPx;
       if (mode !== "orbit") {
+        // Après la carte, les mêmes particules glissent vers le logo ; sinon elles s'y rassemblent.
+        const flowing = mode === "card" && welcomed;
+        glide = flowing ? 0 : 1;
+        u.uFormed.value = flowing ? 0 : 1;
+        if (!flowing) u.uFade.value = 0;
         orbitT = 0;
         mode = "orbit";
       }
       card.visible = false;
       points.visible = true;
-      u.uFormed.value = 1;
-      applyOrbit();
-      run();
-    },
-    stop() {
-      mode = "off";
-      cancelAnimationFrame(raf);
-      raf = 0;
-      renderer.clear();
+      if (!raf) run();
+      else applyOrbit();
     },
     nudge(dx, dy) {
       drag.tx = clamp(drag.tx + dx * 0.007, -0.9, 0.9);
