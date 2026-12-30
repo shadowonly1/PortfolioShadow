@@ -59,7 +59,7 @@ export function siteGraph(lang: Lang) {
         familyName: "Ba",
         alternateName: ["Elimane Ba"],
         url: siteUrl,
-        image: `${siteUrl}/images/portrait-bureau.jpg`,
+        image: `${siteUrl}/images/portrait.jpg`,
         email: `mailto:${profile.email}`,
         telephone: profile.phone.replace(/\s/g, ""),
         jobTitle: en ? "Full-Stack Developer — Web, Mobile & Backend" : "Développeur Full-Stack — Web, Mobile & Backend",

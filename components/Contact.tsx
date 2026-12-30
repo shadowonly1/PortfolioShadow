@@ -91,11 +91,11 @@ export function Contact({ lang }: { lang: Lang }) {
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 2.2, ease: EASE }}
-          className="absolute inset-0 lg:left-[30%] lg:right-[-14%]"
+          className="absolute inset-0 max-lg:bottom-auto max-lg:h-[62svh] max-lg:[mask-image:linear-gradient(black_62%,transparent)] lg:left-[41%] lg:right-[-13%] lg:[mask-image:linear-gradient(to_right,transparent,black_30%)]"
         >
-          <Image src="/videos/visor.jpg" alt="" fill sizes="100vw" quality={85} className="object-cover object-[62%_20%] max-lg:object-[74%_0%]" />
+          <Image src="/images/portrait-scene.jpg" alt="" fill sizes="100vw" quality={85} className="object-cover object-top lg:object-[50%_6%]" />
         </motion.div>
-        <div aria-hidden className="absolute inset-0 bg-[linear-gradient(to_top,rgb(var(--background))_8%,rgb(var(--background)/0.8)_42%,transparent_74%),linear-gradient(to_bottom,rgb(var(--background)),transparent_30%)] lg:bg-[linear-gradient(to_top,rgb(var(--background)),transparent_48%),linear-gradient(to_right,rgb(var(--background))_30%,rgb(var(--background)/0.35)_52%,transparent_66%),linear-gradient(to_bottom,rgb(var(--background)),transparent_30%)]" />
+        <div aria-hidden className="absolute inset-0 bg-[linear-gradient(to_top,rgb(var(--background))_8%,rgb(var(--background)/0.8)_42%,transparent_64%),linear-gradient(to_bottom,rgb(var(--background)),transparent_9%)] lg:bg-[linear-gradient(to_top,rgb(var(--background)),transparent_48%),linear-gradient(to_right,rgb(var(--background))_30%,rgb(var(--background)/0.35)_48%,transparent_60%),linear-gradient(to_bottom,rgb(var(--background)),transparent_16%)]" />
 
         <Container className="relative pb-10 pt-[46svh] lg:pb-20 lg:pt-40">
           <ChapterLabel lang={lang} n={7} label={t.label} />

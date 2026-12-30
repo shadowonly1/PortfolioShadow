@@ -54,9 +54,9 @@ const NOISE = /* glsl */ `
 `;
 
 /** Repères dans l'image du portrait, en fractions : centre de la visière, rayon de l'anneau. */
-const VISOR_Y = 0.4333;
+const VISOR_Y = 0.449;
 const RING = 0.33;
-const PORTRAIT_RATIO = 1149 / 1400;
+const PORTRAIT_RATIO = 1148 / 1400;
 
 /** Portrait affiché sous la scène 3D, en pixels : centre horizontal, haut, largeur. */
 export type PortraitBox = { cx: number; top: number; width: number };
@@ -332,8 +332,8 @@ export async function createCardScene({ canvas, still, onDissolve, onWelcome, on
   const silhouette = new Mesh(planeG, silhouetteM);
   silhouette.renderOrder = 1;
 
-  // L'univers dans la visière : nébuleuse bleue et étoiles qui filent vers nous.
-  const v = { map: { value: mask }, uT: u.uT, uOn: { value: 0 }, uLook: { value: new Vector3() } };
+  // L'univers dans la visière : une galaxie s'allume, puis s'efface pour laisser lire le code de la photo.
+  const v = { map: { value: mask }, uT: u.uT, uOn: { value: 0 }, uDim: { value: 1 }, uLook: { value: new Vector3() } };
   const universeM = new ShaderMaterial({
     uniforms: v,
     transparent: true,
@@ -343,7 +343,7 @@ export async function createCardScene({ canvas, still, onDissolve, onWelcome, on
     blending: AdditiveBlending,
     vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }",
     fragmentShader: /* glsl */ `
-      uniform sampler2D map; uniform float uT, uOn; uniform vec3 uLook; varying vec2 vUv;
+      uniform sampler2D map; uniform float uT, uOn, uDim; uniform vec3 uLook; varying vec2 vUv;
       ${NOISE}
       float fbm(vec2 p){ float a = .5, r = 0.; for (int i=0;i<4;i++){ r += a*vnoise(p); p = p*2.03+vec2(7.1,3.7); a *= .5; } return r; }
       void main(){
@@ -378,7 +378,7 @@ export async function createCardScene({ canvas, still, onDissolve, onWelcome, on
         }
         // Allumage : l'image s'ouvre depuis le centre.
         float open = smoothstep(uOn*3.6, uOn*3.6 - .9, r);
-        gl_FragColor = vec4(c*open*glass, 1.);
+        gl_FragColor = vec4(c*open*glass*uDim, 1.);
         #include <colorspace_fragment>
         // Lumière ajoutée à la photo : là où il n'y a rien, la vitre d'origine reste visible.
         gl_FragColor.a = max(gl_FragColor.r, max(gl_FragColor.g, gl_FragColor.b));
@@ -543,6 +543,7 @@ export async function createCardScene({ canvas, still, onDissolve, onWelcome, on
       gaze.y += (gaze.ty - gaze.y) * Math.min(1, dt * 4);
       v.uLook.value.set(gaze.x, gaze.y, 0);
       v.uOn.value = smooth(0.7, 2.3, orbitT);
+      v.uDim.value = 1 - smooth(2.4, 4.2, orbitT);
       st.uFade.value = clamp((orbitT - 0.3) / 1.6);
       applyOrbit();
       const inn = outExpo(clamp(orbitT / 2.2));
@@ -556,6 +557,7 @@ export async function createCardScene({ canvas, still, onDissolve, onWelcome, on
         u.uFade.value = 1;
         u.uSpread.value = 0.09;
         v.uOn.value = 1;
+        v.uDim.value = 0;
         st.uFade.value = 1;
         renderer.render(scene, camera);
         return;

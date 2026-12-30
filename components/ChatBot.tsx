@@ -161,7 +161,7 @@ export function ChatBot({ lang }: { lang: Lang }) {
           >
             <div className="flex items-center gap-3 border-b border-border/60 px-4 py-3">
               <div className="relative h-9 w-9 shrink-0 overflow-hidden rounded-full border border-accent/40">
-                <Image src="/images/Elimane.png" alt={profile.name} fill sizes="36px" className="object-cover" />
+                <Image src="/images/portrait.jpg" alt={profile.name} fill sizes="72px" className="scale-[1.6] object-cover object-top origin-[50%_22%]" />
               </div>
               <div className="min-w-0">
                 <p className="truncate text-sm font-semibold text-foreground">

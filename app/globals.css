@@ -366,12 +366,12 @@ html {
   left: 50%;
   top: calc(env(safe-area-inset-top) + var(--pw) * -0.052 + max(0px, (100svh - 41rem) * 0.3));
   width: var(--pw);
-  aspect-ratio: 1400 / 1149;
+  aspect-ratio: 1400 / 1148;
   margin-left: calc(var(--pw) / -2);
 }
 .welcome-halo {
   background:
-    radial-gradient(62% 34% at 50% 25%, rgb(var(--accent) / 0.42), rgb(var(--accent) / 0.12) 58%, transparent),
+    radial-gradient(62% 34% at 50% 25%, rgb(var(--accent) / 0.2), rgb(var(--accent) / 0.06) 58%, transparent),
     radial-gradient(120% 60% at 50% 0%, rgb(12 20 48), transparent 80%);
 }
 .welcome-shade {

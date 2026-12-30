@@ -34,12 +34,12 @@ export function WelcomePortrait({ alt, onPlace }: { alt: string; onPlace: (box: 
           src="/card/portrait.webp"
           alt={alt}
           width={1400}
-          height={1149}
+          height={1148}
           draggable={false}
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1.5, ease: EASE }}
-          className="h-full w-full max-w-none origin-[50%_43%]"
+          className="h-full w-full max-w-none origin-[50%_45%]"
         />
       </div>
     </motion.div>
