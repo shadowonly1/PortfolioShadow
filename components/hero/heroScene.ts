@@ -27,7 +27,7 @@ import {
   WebGLRenderer,
   type Texture,
 } from "three";
-import { GLASS, welcome } from "@/lib/visor/screen";
+import { GLASS, intro, type Intro } from "@/lib/visor/screen";
 
 /*
  * Accueil interactif. La photo d'Elimane reste telle quelle (aucune déformation, aucun pixel redessiné) :
@@ -71,9 +71,8 @@ type Options = {
   still: boolean;
   /** Visite déjà commencée : l'ouverture se joue en accéléré. */
   seen: boolean;
-  /** Message d'accueil affiché dans la visière. */
-  word: string;
-  line: string;
+  /** Présentation affichée dans la visière. */
+  show: Intro;
   onStep: (step: number) => void;
   onLost: () => void;
 };
@@ -191,7 +190,7 @@ const TALL: Panel[] = [
 
 // ---------------------------------------------------------------- Scène
 
-export async function createHeroScene({ canvas, poster, root, still, seen, word, line, onStep, onLost }: Options): Promise<HeroScene> {
+export async function createHeroScene({ canvas, poster, root, still, seen, show: talk, onStep, onLost }: Options): Promise<HeroScene> {
   const renderer = new WebGLRenderer({ canvas, antialias: false, alpha: false, powerPreference: "high-performance" });
   renderer.autoClear = false;
   renderer.setClearColor(0x050608, 1);
@@ -369,7 +368,7 @@ export async function createHeroScene({ canvas, poster, root, still, seen, word,
   const cam = new PerspectiveCamera(30, 1, 10, 8000);
 
   // Message de la visière, dessiné sur un canevas puis plaqué derrière la vitre
-  const show = welcome(word, line);
+  const show = intro(talk);
   const screenCv = document.createElement("canvas");
   screenCv.width = light ? 760 : 1180;
   screenCv.height = Math.round((screenCv.width * GLASS.h) / GLASS.w);

@@ -50,92 +50,40 @@
   background: linear-gradient(to top, rgb(var(--background)), rgb(var(--background) / 0.6) 38%, transparent);
 }
 
-/* ---- Portrait (téléphone, tablette debout) : visage en haut, texte dessous ---- */
+/* ---- Portrait (téléphone, tablette debout) : le visage prend l'écran, les boutons dessous ---- */
 .hero-poster {
-  --h: min(80cqh, 156cqw);
+  --h: min(90cqh, 184cqw);
   height: var(--h);
-  top: calc(var(--header-h) - 1cqh);
+  top: calc(var(--header-h) + (100cqh - var(--header-h) - var(--h)) * 0.3);
   margin-left: calc(var(--h) * -0.4731);
 }
 .hero-floor {
-  height: 58%;
-  background: linear-gradient(to top, rgb(var(--background)) 34%, rgb(var(--background) / 0.82) 56%, transparent);
-}
-.hero-copy {
-  position: absolute;
-  inset: auto 0 0;
-  display: flex;
-  flex-direction: column;
-  padding: 0 1rem max(1.6rem, env(safe-area-inset-bottom));
-}
-.hero-id {
-  display: contents;
-}
-.hero-name {
-  display: block;
-  white-space: nowrap;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: -0.05em;
-  line-height: 0.95;
-  font-size: min(16.4cqw, 7rem);
-}
-.hero-ba {
-  color: #5486ff;
-}
-.hero-role {
-  margin-top: 0.9rem;
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  line-height: 1.65;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: rgb(var(--foreground) / 0.86);
-}
-.hero-role span {
-  display: block;
-}
-.hero-slogan {
-  order: 2;
-  margin-top: 0.9rem;
-  font-size: 1rem;
-  letter-spacing: 0.02em;
-  color: rgb(var(--foreground) / 0.72);
-}
-.hero-slogan span:last-child {
-  color: rgb(var(--accent-soft));
+  height: 38%;
+  background: linear-gradient(to top, rgb(var(--background)) 22%, rgb(var(--background) / 0.75) 48%, transparent);
 }
 .hero-actions {
-  order: 3;
+  position: absolute;
+  left: 50%;
+  bottom: max(1.8rem, env(safe-area-inset-bottom));
   display: flex;
   gap: 0.75rem;
-  margin-top: 1.4rem;
+  width: min(100% - 2rem, 28rem);
+  translate: -50% 0;
 }
 .hero-actions .btn {
   flex: 1;
   padding: 0 0.5rem;
   letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+.hero-actions .btn-line {
+  background: rgb(var(--background) / 0.78);
 }
 
-@media (orientation: portrait) and (min-width: 40rem) {
-  .hero-copy {
-    padding: 0 2rem 3rem;
-  }
-  .hero-role {
-    font-size: 1rem;
-  }
-  .hero-slogan {
-    font-size: 1.3rem;
-  }
-  .hero-actions {
-    max-width: 28rem;
-  }
-}
-
-/* ---- Paysage : slogan à gauche, nom à droite, portrait au centre ---- */
+/* ---- Paysage : portrait au centre, boutons sous le menton ---- */
 @media (orientation: landscape) {
   .hero-poster {
-    --h: min(122cqh, 86cqw);
+    --h: min(132cqh, 93cqw);
     /* Les épaules touchent le bas du cadre : la photo n'y est jamais coupée sur les côtés. */
     top: calc(100cqh - var(--h) * 0.735);
   }
@@ -143,137 +91,48 @@
     height: 24%;
     background: linear-gradient(to top, rgb(var(--background)), rgb(var(--background) / 0.55) 40%, transparent);
   }
-  .hero-copy {
-    inset: 0;
-    display: block;
-    padding: 0;
-    pointer-events: none;
-  }
-  .hero-copy a {
-    pointer-events: auto;
-  }
-  .hero-slogan,
-  .hero-id {
-    position: absolute;
-    top: 56%;
-    margin: 0;
-  }
-  .hero-slogan {
-    left: max(3rem, calc(50cqw - 53rem));
-    font-size: clamp(1.15rem, 2.5cqw, 2.9rem);
-    line-height: 1.24;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-  }
-  .hero-slogan span {
-    display: block;
-  }
-  .hero-slogan span:last-child {
-    color: #5b8bff;
-    font-weight: 600;
-  }
-  .hero-id {
-    display: block;
-    isolation: isolate;
-    right: max(3rem, calc(50cqw - 53rem));
-    /* De l'épaule au bord : le nom remplit la colonne sans toucher le visage. */
-    width: min(24.5cqw, 30rem);
-  }
-  /* Ombre douce : le nom reste lisible quand la lumière passe derrière. */
-  .hero-id::before {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    inset: -5rem -6rem -4rem -4rem;
-    background: radial-gradient(closest-side, rgb(2 6 23 / 0.62), rgb(2 6 23 / 0.3) 55%, transparent);
-    opacity: 0;
-    transition: opacity 1.2s ease;
-  }
-  .hero-stage[data-step="4"] .hero-id::before {
-    opacity: 1;
-  }
-  .hero-name {
-    font-size: min(5.9cqw, 7.2rem);
-    line-height: 0.9;
-  }
-  .hero-name > span {
-    display: block;
-  }
-  .hero-role {
-    margin-top: 1.1rem;
-    font-size: clamp(0.72rem, 0.98cqw, 0.95rem);
-    letter-spacing: 0.16em;
-    white-space: nowrap;
-  }
   .hero-actions {
-    margin-top: 1.6rem;
-    flex-wrap: wrap;
+    bottom: 3.6cqh;
+    width: auto;
   }
   .hero-actions .btn {
-    flex: 0 1 auto;
-    padding: 0 1.15rem;
+    flex: 0 0 auto;
+    min-width: 11.5rem;
+    padding: 0 1.4rem;
   }
 }
-/* Téléphone couché : tout remonte un peu, les boutons restent visibles. */
+/* Téléphone couché */
 @media (orientation: landscape) and (max-height: 34rem) {
   .hero-stage {
     min-height: 21rem;
   }
-  .hero-role {
-    margin-top: 0.6rem;
-  }
-  .hero-actions {
-    margin-top: 0.9rem;
-  }
   .hero-actions .btn {
     min-height: 2.75rem;
-  }
-  .hero-slogan,
-  .hero-id {
-    top: 25%;
+    min-width: 10rem;
   }
 }
 
-/* ---- Entrées de texte : 4e temps du storyboard ---- */
-.hero-slogan span,
-.hero-name > span,
-.hero-role span,
+/* ---- Entrée des boutons : 4e temps du storyboard, dès le 2e sur téléphone ---- */
 .hero-actions {
   opacity: 0;
-  transform: translate3d(0, 0.7em, 0);
+  transform: translate3d(0, 1rem, 0);
   filter: blur(6px);
-  transition: opacity 0.9s var(--ease-cinematic) var(--d, 0s), transform 1.1s var(--ease-cinematic) var(--d, 0s), filter 0.9s ease var(--d, 0s);
+  transition: opacity 0.9s var(--ease-cinematic) 0.2s, transform 1.1s var(--ease-cinematic) 0.2s, filter 0.9s ease 0.2s;
 }
-.hero-slogan span {
-  --d: calc(var(--i) * 0.16s);
+.hero-stage[data-step="4"] .hero-actions {
+  opacity: 1;
+  transform: none;
+  filter: none;
 }
-.hero-name > span {
-  --d: 0.25s;
-}
-.hero-name > span + span {
-  --d: 0.36s;
-}
-.hero-role span {
-  --d: 0.55s;
-}
-.hero-actions {
-  --d: 0.75s;
-}
-/* Téléphone : rien ne se superpose, le texte arrive dès le 2e temps. */
 @media (orientation: portrait) {
-  .hero-stage:is([data-step="2"], [data-step="3"]) :is(.hero-slogan span, .hero-name > span, .hero-role span, .hero-actions) {
+  .hero-stage:is([data-step="2"], [data-step="3"]) .hero-actions {
     opacity: 1;
     transform: none;
     filter: none;
   }
 }
-.hero-stage[data-step="4"] :is(.hero-slogan span, .hero-name > span, .hero-role span, .hero-actions) {
-  opacity: 1;
-  transform: none;
-  filter: none;
-}
-/* Script absent ou bloqué : le texte arrive quand même. */
-.hero-stage[data-mode="wait"] :is(.hero-slogan span, .hero-name > span, .hero-role span, .hero-actions) {
+/* Script absent ou bloqué : les boutons arrivent quand même. */
+.hero-stage[data-mode="wait"] .hero-actions {
   animation: hero-late 0.8s ease 7s forwards;
 }
 @keyframes hero-late {

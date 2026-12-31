@@ -1,8 +1,10 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Cloud, CodeXml, Laptop } from "lucide-react";
 import { SiFlutter, SiNextdotjs, SiNodedotjs, SiReact, SiTypescript } from "react-icons/si";
+import { VisorScreen } from "@/components/visor/VisorScreen";
+import type { Intro } from "@/lib/visor/screen";
 import type { HeroScene } from "./heroScene";
 
 const STACK = [
@@ -17,14 +19,15 @@ const SEEN = "hero-seen";
 /**
  * Scène de l'accueil. Tout passe par des références et des attributs : aucun rendu React pendant l'animation.
  * data-step (1 à 4) suit le storyboard ; la feuille de style s'en sert pour faire entrer les textes.
- * Sans WebGL, ou tant que la 3D charge, l'image de secours tient la place et les textes s'affichent.
+ * Sans WebGL, l'image de secours tient la place et la présentation se joue sur sa visière.
  */
-export function HeroStage({ alt, welcome, children }: { alt: string; welcome: string[]; children: ReactNode }) {
+export function HeroStage({ alt, show, children }: { alt: string; show: Intro; children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const poster = useRef<HTMLDivElement>(null);
   const ring = useRef<HTMLSpanElement>(null);
-  const [word, line] = welcome;
+  const talk = useRef(show);
+  const [flat, setFlat] = useState(false); // sans 3D : la présentation se pose sur la photo
 
   useEffect(() => {
     const el = root.current!;
@@ -43,6 +46,7 @@ export function HeroStage({ alt, welcome, children }: { alt: string; welcome: st
       scene = null;
       el.dataset.step = "4";
       el.dataset.mode = "still";
+      setFlat(true);
     };
 
     import("./heroScene")
@@ -53,8 +57,7 @@ export function HeroStage({ alt, welcome, children }: { alt: string; welcome: st
           root: el,
           still,
           seen,
-          word,
-          line,
+          show: talk.current,
           onStep: (n) => {
             el.dataset.step = String(n);
             if (n === 4)
@@ -125,7 +128,7 @@ export function HeroStage({ alt, welcome, children }: { alt: string; welcome: st
       el.removeEventListener("pointerdown", onDown);
       ["pointerleave", "pointerup", "pointercancel"].forEach((n) => el.removeEventListener(n, onEnd as EventListener));
     };
-  }, [word, line]);
+  }, []);
 
   return (
     <div ref={root} className="hero-stage" data-step="1" data-mode="wait">
@@ -133,6 +136,7 @@ export function HeroStage({ alt, welcome, children }: { alt: string; welcome: st
         {/* Même fichier que la texture 3D : un seul téléchargement. */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/hero/portrait.webp" alt={alt} width={1208} height={1302} fetchPriority="high" decoding="async" draggable={false} />
+        {flat && <VisorScreen show={{ kind: "intro", ...show }} className="visor-cover-glass" />}
       </div>
       <canvas ref={canvas} aria-hidden className="hero-canvas" />
 

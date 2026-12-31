@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useMemo, useRef } from "react";
-import { decode, GLASS, journeyWords, leader, neon, odometer, prompt, thanks, vector, type Program } from "@/lib/visor/screen";
+import { decode, GLASS, intro, journeyWords, leader, neon, odometer, prompt, thanks, vector, type Intro, type Program } from "@/lib/visor/screen";
 
 /** Ce qu'affiche un casque : des données simples, passées depuis le serveur. */
 export type VisorShow =
+  | ({ kind: "intro" } & Intro)
   | { kind: "words"; words: string[] }
   | { kind: "neon"; items: { name: string; light: string }[]; live: string }
   | { kind: "decode"; words: { name: string; hint: string }[] }
@@ -16,6 +17,8 @@ export type VisorShow =
 
 const build = (s: VisorShow): Program => {
   switch (s.kind) {
+    case "intro":
+      return intro(s);
     case "words":
       return journeyWords(s.words);
     case "neon":
@@ -84,11 +87,13 @@ export function VisorScreen({ show, className }: { show: VisorShow; className?: 
       g.globalAlpha = 1;
       g.shadowBlur = 0;
       g.globalCompositeOperation = "source-over";
-      program.draw(g, t % program.loop, env);
-      g.globalAlpha = 1;
+      g.clearRect(0, 0, GLASS.w, GLASS.h);
+      const cover = program.draw(g, t % program.loop, env) ?? 1;
       g.shadowBlur = 0;
       g.globalCompositeOperation = "destination-in";
+      g.globalAlpha = cover;
       if (mask) g.drawImage(mask, 0, 0, GLASS.w, GLASS.h);
+      g.globalAlpha = 1;
       g.globalCompositeOperation = "source-over";
     };
     const frame = (now: number) => {

@@ -93,7 +93,7 @@ function chrome(g: G, t: number, env: Env, label = "", right = "") {
   g.fillStyle = rgba("140,180,255", 0.85);
   if (label) g.fillText(label, 230, 77);
   g.textAlign = "right";
-  if (right) g.fillText(right, 806, 77);
+  if (right) g.fillText(right, 768, 77);
   g.strokeStyle = rgba(BLUE, 0.4);
   g.lineWidth = 1.5;
   g.beginPath();
@@ -208,86 +208,194 @@ function cloud(text: string, size: number, env: Env, step = 7): Dot[] {
   return out;
 }
 
-// ------------------------------------------------------------------ 1. Accueil : le mot naît d'un nuage de pixels
+// ------------------------------------------------------------------ 1. Accueil : une présentation en trois écrans
 
-export function welcome(word: string, line: string): Program {
+export type Intro = {
+  welcome: string[];
+  /** Prénom, nom. */
+  name: string[];
+  roles: string[];
+  slogan: string[];
+};
+/** Nuages placés à leur hauteur, pour que les pixels d'un mot deviennent ceux du suivant. */
+const DOTS = 900;
+function pick(dots: Dot[], i: number): Dot {
+  return dots[Math.floor((i / DOTS) * dots.length + rnd(i) * 3) % dots.length];
+}
+
+/** BIENVENUE naît d'un nuage de pixels, se recompose en nom et métier, puis la devise frappe ; le code revient et tout recommence. */
+export function intro({ welcome, name, roles, slogan }: Intro): Program {
+  const [word, line] = welcome;
+  const full = name.join(" ").toUpperCase();
+  const A = 3.5; // les pixels quittent BIENVENUE
+  const B = 4.7; // le nom est formé
+  const C = 13.2; // la devise
+  const beat = 0.95;
+  const D = C + slogan.length * beat + 0.35; // retour au code
   return {
-    loop: 15,
-    still: 4,
+    loop: D + 3.2,
+    still: 9,
     draw(g, t, env) {
-      const end = 9.2;
-      if (t > end + 1.3) return 0; // le code de la photo reprend la main
+      if (t > D + 0.6) return 0; // le code de la photo reprend la main
       backdrop(g, t, 0.6 + 0.4 * smooth(t, 0.6, 2));
-      const size = fit(g, word, env.display, 700, SAFE, 168);
-      const y = CY - 6;
-      // Ondes de choc quand le mot se forme
+      const s1 = fit(g, word, env.display, 700, SAFE, 168);
+      const y1 = CY - 6;
+      const s2 = fit(g, full, env.display, 700, SAFE + 14, 150);
+      const y2 = 176;
+
+      // Ondes de choc quand un mot se forme
       g.globalCompositeOperation = "lighter";
-      [1.35, 1.6, 1.9].forEach((s, i) => {
+      [1.3, 1.6, B - 0.25, B].forEach((s, i) => {
         const k = span(t, s, s + 1.5);
         if (k <= 0 || k >= 1) return;
-        g.strokeStyle = rgba(i ? BLUE : CYAN, (1 - k) * 0.6);
+        g.strokeStyle = rgba(i % 2 ? BLUE : CYAN, (1 - k) * 0.6);
         g.lineWidth = 3 * (1 - k) + 0.5;
         g.beginPath();
-        g.ellipse(CX, y, 60 + outCubic(k) * 460, 24 + outCubic(k) * 170, 0, 0, TAU);
+        g.ellipse(CX, i < 2 ? y1 : y2, 60 + outCubic(k) * 460, 24 + outCubic(k) * 170, 0, 0, TAU);
         g.stroke();
       });
-      // Particules : elles arrivent de partout, puis repartent vers la droite
-      const out = span(t, end, end + 1.3);
-      const solid = smooth(t, 1.25, 1.65) * (1 - smooth(t, end, end + 0.25));
-      if (t < 1.8 || out > 0) {
-        cloud(word, size, env).forEach((d, i) => {
+
+      const solid1 = smooth(t, 1.2, 1.6) * (1 - smooth(t, A, A + 0.2));
+      const solid2 = smooth(t, B - 0.2, B + 0.15) * (1 - smooth(t, C - 0.3, C));
+
+      // Les pixels : nuage → BIENVENUE → nom
+      if (t < 1.7 || (t > A && t < B + 0.2)) {
+        const from = cloud(word, s1, env);
+        const to = cloud(full, s2, env);
+        for (let i = 0; i < DOTS; i++) {
           const r = rnd(i);
           const r2 = rnd(i + 999);
+          const a = pick(from, i);
           let x: number;
-          let py: number;
-          let a: number;
-          if (out > 0) {
-            const k = clamp(out * 1.7 - (d.x / GLASS.w) * 0.55 - r * 0.15);
-            x = d.x + k * k * (260 + r * 420);
-            py = y + d.y + Math.sin(k * 5 + r * 9) * 46 * k + (r2 - 0.5) * 150 * k * k;
-            a = 1 - k;
-          } else {
-            const k = outCubic(span(t, r * 0.55, 0.9 + r * 0.6));
+          let y: number;
+          let o: number;
+          if (t < A) {
+            const k = outCubic(span(t, r * 0.5, 0.85 + r * 0.6));
             const ang = r2 * TAU + (1 - k) * 2.6;
             const far = (1 - k) * (240 + r * 380);
-            x = d.x + Math.cos(ang) * far;
-            py = y + d.y + Math.sin(ang) * far * 0.55;
-            a = 0.25 + 0.75 * k;
+            x = a.x + Math.cos(ang) * far;
+            y = y1 + a.y + Math.sin(ang) * far * 0.55;
+            o = (0.25 + 0.75 * k) * (1 - solid1);
+          } else {
+            const b = pick(to, i);
+            const k = inOut(span(t, A + r * 0.3, A + 0.85 + r * 0.3));
+            const arc = Math.sin(k * Math.PI);
+            x = a.x + (b.x - a.x) * k + Math.cos(r2 * TAU + k * 4) * arc * (60 + r * 120);
+            y = y1 + a.y + (y2 + b.y - y1 - a.y) * k + Math.sin(r2 * TAU + k * 4) * arc * (30 + r * 70);
+            o = 1 - solid2;
           }
-          const s = 3.2 + r * 3.4;
-          g.fillStyle = rgba(r > 0.82 ? AMBER : r > 0.4 ? CYAN : ICE, a * (out > 0 ? 1 : 1 - solid));
-          g.fillRect(x - s / 2, py - s / 2, s, s);
+          const s = 3.2 + r * 3.2;
+          g.fillStyle = rgba(r > 0.82 ? AMBER : r > 0.4 ? CYAN : ICE, o);
+          g.fillRect(x - s / 2, y - s / 2, s, s);
+        }
+      }
+      g.globalCompositeOperation = "source-over";
+
+      // Éclat qui traverse les lettres
+      const shine = (text: string, y: number, k: number) => {
+        if (k <= 0 || k >= 1) return;
+        const sx = CX - 420 + k * 840;
+        const s = g.createLinearGradient(sx - 70, 0, sx + 70, 30);
+        s.addColorStop(0, "rgba(255,255,255,0)");
+        s.addColorStop(0.5, "rgba(255,255,255,1)");
+        s.addColorStop(1, "rgba(255,255,255,0)");
+        g.save();
+        g.globalCompositeOperation = "lighter";
+        g.fillStyle = s;
+        g.fillText(text, CX, y);
+        g.restore();
+      };
+
+      // Écran 1 : BIENVENUE
+      if (solid1 > 0) {
+        g.globalAlpha = solid1;
+        setDisplay(g, env, s1);
+        glowText(g, word, CX, y1, s1);
+        shine(word, y1, (t - 1.8) / 1.1);
+        const v = span(t, 1.7, 2.7);
+        mono(g, env, typed(line, v) + (v < 1 || t % 0.9 < 0.5 ? "▌" : " "), CX, y1 + 108, 31, `rgb(${CYAN})`);
+      }
+
+      // Écran 2 : la carte de présentation
+      if (solid2 > 0) {
+        g.save();
+        g.globalAlpha = solid2;
+        setDisplay(g, env, s2);
+        const w = g.measureText(full).width;
+        const last = name[name.length - 1].toUpperCase();
+        const lw = g.measureText(last).width;
+        glowText(g, full, CX, y2, s2);
+        // Le nom de famille en bleu, comme la signature du site
+        g.save();
+        g.beginPath();
+        g.rect(CX + w / 2 - lw - s2 * 0.06, y2 - s2, lw + s2 * 0.3, s2 * 2);
+        g.clip();
+        g.fillStyle = "rgb(96,146,255)";
+        g.fillText(full, CX, y2);
+        g.restore();
+        shine(full, y2, ((t - B - 0.4) % 3.6) / 1.2);
+        // Trait qui s'ouvre depuis le centre
+        const open = outCubic(span(t, B + 0.1, B + 0.8));
+        const ly = y2 + s2 * 0.5 + 8;
+        const lg = g.createLinearGradient(CX - 330 * open, 0, CX + 330 * open + 1, 0);
+        lg.addColorStop(0, rgba(CYAN, 0));
+        lg.addColorStop(0.5, rgba(CYAN, 1));
+        lg.addColorStop(1, rgba(CYAN, 0));
+        g.fillStyle = lg;
+        g.fillRect(CX - 330 * open, ly, 660 * open, 3);
+        // Métiers : chaque ligne monte derrière un cache
+        roles.forEach((role, i) => {
+          const text = role.toUpperCase();
+          const k = outCubic(span(t, B + 0.45 + i * 0.28, B + 1.15 + i * 0.28));
+          const size = fit(g, text, env.display, 500, 560, 47);
+          const ry = ly + 42 + i * 55;
+          g.save();
+          g.beginPath();
+          g.rect(0, ry - 28, GLASS.w, 56);
+          g.clip();
+          g.font = `500 ${size}px ${env.display}`;
+          g.textAlign = "center";
+          g.textBaseline = "middle";
+          g.fillStyle = i ? `rgb(${CYAN})` : "#f2f8ff";
+          g.fillText(text, CX, ry + (1 - k) * 58);
+          g.restore();
+        });
+        g.restore();
+      }
+
+      // Écran 3 : la devise, un mot par temps
+      if (t >= C) {
+        const n = Math.min(slogan.length - 1, Math.floor((t - C) / beat));
+        const u = t - C - n * beat;
+        const text = slogan[n].toUpperCase();
+        const size = fit(g, text, env.display, 700, SAFE - 20, 176);
+        const k = outCubic(span(u, 0, 0.3));
+        g.save();
+        g.globalAlpha = clamp(u * 9);
+        g.translate(CX, CY + 6);
+        g.scale(1.7 - 0.7 * k + u * 0.02, 1.7 - 0.7 * k + u * 0.02);
+        setDisplay(g, env, size);
+        const sh = 14 * (1 - span(u, 0.05, 0.45));
+        if (sh > 0.4) {
+          g.globalCompositeOperation = "lighter";
+          g.fillStyle = "rgba(60,90,255,0.8)";
+          g.fillText(text, -sh, 0);
+          g.fillStyle = "rgba(0,229,255,0.7)";
+          g.fillText(text, sh, 0);
+          g.globalCompositeOperation = "source-over";
+        }
+        glowText(g, text, 0, 0, size, n === slogan.length - 1 ? CYAN : BLUE);
+        g.restore();
+        slogan.forEach((_, i) => {
+          g.fillStyle = rgba(CYAN, i <= n ? 1 : 0.25);
+          g.fillRect(CX - 78 + i * 56, CY + 128, 44, 5);
         });
       }
-      if (solid > 0) {
-        g.save();
-        g.globalCompositeOperation = "source-over";
-        g.globalAlpha = solid;
-        setDisplay(g, env, size);
-        const breath = 1 + 0.008 * Math.sin(t * 1.6);
-        g.translate(CX, y);
-        g.scale(breath, breath);
-        glowText(g, word, 0, 0, size);
-        // Éclat qui traverse les lettres
-        const k = ((t - 1.9) % 3.4) / 1.1;
-        if (k > 0 && k < 1) {
-          const sx = -420 + k * 840;
-          const s = g.createLinearGradient(sx - 70, 0, sx + 70, 30);
-          s.addColorStop(0, "rgba(255,255,255,0)");
-          s.addColorStop(0.5, "rgba(255,255,255,1)");
-          s.addColorStop(1, "rgba(255,255,255,0)");
-          g.globalCompositeOperation = "lighter";
-          g.fillStyle = s;
-          g.fillText(word, 0, 0);
-        }
-        g.restore();
-        const txt = typed(line, span(t, 2, 3.5));
-        g.globalAlpha = solid;
-        mono(g, env, txt + (t % 0.9 < 0.5 || (t > 2 && t < 3.5) ? "▌" : " "), CX, y + 108, 29, `rgb(${CYAN})`);
-      }
-      chrome(g, t, env, "hello.world");
+
+      const page = t < (A + B) / 2 ? 1 : t < C ? 2 : 3;
+      chrome(g, t, env, ["hello.world", "profile", "motto"][page - 1], `${page}/3`);
       finish(g, t);
-      return smooth(t, 0, 0.35) * (1 - smooth(t, end + 0.7, end + 1.3));
+      return smooth(t, 0, 0.35) * (1 - smooth(t, D, D + 0.6));
     },
   };
 }
