@@ -57,6 +57,7 @@ export function Splash({ text, name }: { text: Text; name: string }) {
     let dive = 0; // instant où la plongée commence
     let quick = false;
     html.style.overflow = "hidden";
+    el.style.animation = "none"; // le script a pris la main : plus besoin du filet de sécurité
 
     const finish = () => {
       if (off) return;
@@ -135,7 +136,7 @@ export function Splash({ text, name }: { text: Text; name: string }) {
     window.addEventListener("keydown", skip);
     window.addEventListener("resize", size);
 
-    const late = window.setTimeout(() => !start && finish(), 3500); // réseau trop lent : pas d'intro
+    const late = window.setTimeout(() => !mask && finish(), 3500); // réseau trop lent : pas d'intro. Onglet en arrière-plan : elle attend.
     const fonts = Promise.allSettled([document.fonts?.load(`700 60px ${env.display}`), document.fonts?.load(`500 20px ${env.mono}`)]);
     Promise.all([image("/visor/glass.webp"), image("/visor/headset.webp"), Promise.race([fonts, new Promise((r) => setTimeout(r, 900))])])
       .then(([m]) => {
