@@ -1,11 +1,12 @@
 import { getContent } from "@/lib/content";
 import { getDictionary } from "@/lib/dictionary";
 import type { Lang } from "@/lib/i18n";
+import { SoundButton } from "./hero/SoundButton";
 import { HeroStage } from "./hero/HeroStage";
 
 /**
  * Ouverture. La visière fait la présentation (bienvenue, nom, métier, devise : lib/visor/screen.ts) ;
- * à l'écran il ne reste que les deux boutons. Le titre complet reste dans la page pour Google
+ * à l'écran il ne reste que les deux boutons, et le son. Le titre complet reste dans la page pour Google
  * et les lecteurs d'écran.
  */
 export function Hero({ lang }: { lang: Lang }) {
@@ -27,6 +28,7 @@ export function Hero({ lang }: { lang: Lang }) {
             {t.cta2}
           </a>
         </div>
+        <SoundButton {...dict.sound} />
       </HeroStage>
     </section>
   );

@@ -24,7 +24,7 @@ export default function Home({ params }: { params: { lang: Lang } }) {
   const { lang } = params;
   return (
     <>
-      <Splash text={getDictionary(lang).splash} name={getDictionary(lang).hero.name.join(" ")} />
+      <Splash sound={getDictionary(lang).sound.src} text={getDictionary(lang).splash} name={getDictionary(lang).hero.name.join(" ")} />
       <Header lang={lang} home />
       <main id="main-content">
         <Hero lang={lang} />

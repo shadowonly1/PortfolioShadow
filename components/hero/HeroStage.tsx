@@ -5,6 +5,7 @@ import { Cloud, CodeXml, Laptop } from "lucide-react";
 import { SiFlutter, SiNextdotjs, SiNodedotjs, SiReact, SiTypescript } from "react-icons/si";
 import { VisorScreen } from "@/components/visor/VisorScreen";
 import { heroReady, isSplashOn, onReveal } from "@/lib/splash";
+import { heroSound } from "@/lib/heroSound";
 import type { Intro } from "@/lib/visor/screen";
 import type { HeroScene } from "./heroScene";
 
@@ -63,6 +64,7 @@ export function HeroStage({ alt, show, children }: { alt: string; show: Intro; c
           seen,
           hold,
           show: talk.current,
+          clock: heroSound.clock,
           onStep: (n) => {
             el.dataset.step = String(n);
             if (n === 4)
@@ -144,7 +146,7 @@ export function HeroStage({ alt, show, children }: { alt: string; show: Intro; c
         {/* Même fichier que la texture 3D : un seul téléchargement. */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/hero/portrait.webp" alt={alt} width={1208} height={1302} fetchPriority="high" decoding="async" draggable={false} />
-        {flat && <VisorScreen show={{ kind: "intro", ...show }} className="visor-cover-glass" />}
+        {flat && <VisorScreen show={{ kind: "intro", ...show }} clock={heroSound.clock} className="visor-cover-glass" />}
       </div>
       <canvas ref={canvas} aria-hidden className="hero-canvas" />
 

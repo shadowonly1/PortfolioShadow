@@ -52,7 +52,7 @@ const loadGlass = () =>
  * le filet lumineux et la monture. L'animation repart du début à chaque arrivée dans l'écran,
  * et s'arrête dès qu'on la quitte.
  */
-export function VisorScreen({ show, className }: { show: VisorShow; className?: string }) {
+export function VisorScreen({ show, clock, className }: { show: VisorShow; clock?: () => number | null; className?: string }) {
   const ref = useRef<HTMLCanvasElement>(null);
   const key = JSON.stringify(show);
   // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -88,7 +88,7 @@ export function VisorScreen({ show, className }: { show: VisorShow; className?: 
       g.shadowBlur = 0;
       g.globalCompositeOperation = "source-over";
       g.clearRect(0, 0, GLASS.w, GLASS.h);
-      const cover = program.draw(g, t % program.loop, env) ?? 1;
+      const cover = t < 0 ? 0 : program.draw(g, t % program.loop, env) ?? 1;
       g.shadowBlur = 0;
       g.globalCompositeOperation = "destination-in";
       g.globalAlpha = cover;
@@ -101,6 +101,8 @@ export function VisorScreen({ show, className }: { show: VisorShow; className?: 
       if (now - last < (touch ? 31 : 15)) return; // 30 images par seconde suffisent sur téléphone
       last = now;
       if (!start) start = now;
+      const voice = clock?.();
+      if (typeof voice === "number") start = now - voice * 1000;
       paint((now - start) / 1000);
     };
     const run = () => {
@@ -140,7 +142,7 @@ export function VisorScreen({ show, className }: { show: VisorShow; className?: 
       ro.disconnect();
       document.removeEventListener("visibilitychange", run);
     };
-  }, [program]);
+  }, [program, clock]);
 
   return <canvas ref={ref} aria-hidden className={className} />;
 }

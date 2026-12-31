@@ -91,3 +91,41 @@ html[data-splash] .splash {
 .splash-skip:hover {
   color: rgb(var(--foreground));
 }
+
+/* Au bout de la mise au point : entrer avec la voix off, ou en silence. */
+.splash-choice {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  bottom: max(5rem, 14svh);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  width: min(100% - 2rem, 34rem);
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 1rem);
+  transition: opacity 0.35s ease, transform 0.5s var(--ease-cinematic), visibility 0s 0.35s;
+}
+.splash[data-ready] .splash-choice {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+  transition-delay: 0s;
+}
+.splash[data-ready] .splash-skip {
+  visibility: hidden;
+}
+.splash-choice .btn {
+  min-height: 3rem;
+  padding: 0 1.4rem;
+  white-space: nowrap;
+}
+.splash-choice .btn-line {
+  background: rgb(1 2 7 / 0.6);
+}
+@media (orientation: landscape) and (max-height: 34rem) {
+  .splash-choice { bottom: 0.9rem; }
+  .splash-body { translate: 0 -8%; }
+}

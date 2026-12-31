@@ -22,10 +22,12 @@ const fr = {
     switchTo: "Read in English",
   },
   /** Écran d'ouverture. */
-  splash: { focus: "mise au point", enter: "ENTREZ", skip: "Passer l'intro" },
+  splash: { focus: "mise au point", enter: "ENTREZ", skip: "Passer l'intro", loud: "Entrer avec le son", quiet: "Sans le son" },
+  /** Voix off de l'accueil (lib/heroSound.ts). */
+  sound: { src: "/audio/accueil-voix-fr.mp3", play: "Écouter la présentation", stop: "Couper le son" },
   /** Messages affichés dans le casque, section par section. */
   visor: {
-    welcome: ["BIENVENUE", "dans mon univers digital"],
+    welcome: ["BIENVENUE", "dans l'univers digital de"],
     about: ["SERVEUR", "ÉCRAN", "LOGO", "LANCEMENT"],
     live: "EN LIGNE",
     crafts: ["Web", "Mobile", "Backend", "Design", "IA"],
@@ -251,9 +253,10 @@ const en: Dictionary = {
     available: "Available",
     switchTo: "Lire en français",
   },
-  splash: { focus: "focusing", enter: "STEP IN", skip: "Skip intro" },
+  splash: { focus: "focusing", enter: "STEP IN", skip: "Skip intro", loud: "Enter with sound", quiet: "Without sound" },
+  sound: { src: "/audio/accueil-voix-en.mp3", play: "Play the presentation", stop: "Turn sound off" },
   visor: {
-    welcome: ["WELCOME", "to my digital universe"],
+    welcome: ["WELCOME", "to the digital universe of"],
     about: ["SERVER", "SCREEN", "LOGO", "LAUNCH"],
     live: "LIVE",
     crafts: ["Web", "Mobile", "Backend", "Design", "AI"],

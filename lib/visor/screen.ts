@@ -227,14 +227,15 @@ function pick(dots: Dot[], i: number): Dot {
 export function intro({ welcome, name, roles, slogan }: Intro): Program {
   const [word, line] = welcome;
   const full = name.join(" ").toUpperCase();
-  const A = 3.5; // les pixels quittent BIENVENUE
-  const B = 4.7; // le nom est formé
-  const C = 13.2; // la devise
-  const beat = 0.95;
-  const D = C + slogan.length * beat + 0.35; // retour au code
+  // Calé sur la piste son (lib/heroSound.ts) : les mots s'affichent quand la voix les dit.
+  const A = 3.81; // les pixels quittent BIENVENUE
+  const B = 5; // le nom est formé
+  const C = 14.286; // la devise
+  const beat = 0.952;
+  const D = C + slogan.length * beat + 0.6; // retour au code
   return {
     loop: D + 3.2,
-    still: 9,
+    still: 10,
     draw(g, t, env) {
       if (t > D + 0.6) return 0; // le code de la photo reprend la main
       backdrop(g, t, 0.6 + 0.4 * smooth(t, 0.6, 2));
@@ -312,7 +313,7 @@ export function intro({ welcome, name, roles, slogan }: Intro): Program {
         setDisplay(g, env, s1);
         glowText(g, word, CX, y1, s1);
         shine(word, y1, (t - 1.8) / 1.1);
-        const v = span(t, 1.7, 2.7);
+        const v = span(t, 1.6, 3.1);
         mono(g, env, typed(line, v) + (v < 1 || t % 0.9 < 0.5 ? "▌" : " "), CX, y1 + 108, 31, `rgb(${CYAN})`);
       }
 
@@ -346,7 +347,7 @@ export function intro({ welcome, name, roles, slogan }: Intro): Program {
         // Métiers : chaque ligne monte derrière un cache
         roles.forEach((role, i) => {
           const text = role.toUpperCase();
-          const k = outCubic(span(t, B + 0.45 + i * 0.28, B + 1.15 + i * 0.28));
+          const k = outCubic(span(t, B + 1.45 + i * 1.65, B + 1.95 + i * 1.65));
           const size = fit(g, text, env.display, 500, 560, 47);
           const ry = ly + 42 + i * 55;
           g.save();
@@ -373,9 +374,10 @@ export function intro({ welcome, name, roles, slogan }: Intro): Program {
         g.save();
         g.globalAlpha = clamp(u * 9);
         g.translate(CX, CY + 6);
-        g.scale(1.7 - 0.7 * k + u * 0.02, 1.7 - 0.7 * k + u * 0.02);
+        const z = 1.7 - 0.7 * k + u * 0.02;
+        g.scale(z, z);
         setDisplay(g, env, size);
-        const sh = 14 * (1 - span(u, 0.05, 0.45));
+        const sh = 14 * (1 - span(u, 0.05, 0.4));
         if (sh > 0.4) {
           g.globalCompositeOperation = "lighter";
           g.fillStyle = "rgba(60,90,255,0.8)";

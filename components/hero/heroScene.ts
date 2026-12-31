@@ -77,6 +77,8 @@ type Options = {
   hold: boolean;
   /** Présentation affichée dans la visière. */
   show: Intro;
+  /** Horloge de la voix off : la présentation la suit tant que le son joue (null sinon). */
+  clock: () => number | null;
   onStep: (step: number) => void;
   onLost: () => void;
 };
@@ -194,7 +196,7 @@ const TALL: Panel[] = [
 
 // ---------------------------------------------------------------- Scène
 
-export async function createHeroScene({ canvas, poster, root, still, seen, hold, show: talk, onStep, onLost }: Options): Promise<HeroScene> {
+export async function createHeroScene({ canvas, poster, root, still, seen, hold, show: talk, clock, onStep, onLost }: Options): Promise<HeroScene> {
   const renderer = new WebGLRenderer({ canvas, antialias: false, alpha: false, powerPreference: "high-performance" });
   renderer.autoClear = false;
   renderer.setClearColor(0x050608, 1);
@@ -831,8 +833,15 @@ export async function createHeroScene({ canvas, poster, root, still, seen, hold,
     ringU.uRing.value = smooth(3.8, 5, t) * (1 - 0.62 * smooth(6, 7.6, t)) * (1 + 0.8 * wake * smooth(6, 7.6, t));
 
     // Le message naît quand le code a fini de s'écrire ; 30 images par seconde lui suffisent.
-    if (t > 3.95) {
-      said += dt;
+    const voice = clock();
+    if (voice !== null && !still) {
+      // L'audio avance par petits sauts : on le suit en douceur, sauf s'il s'éloigne vraiment.
+      said = Math.abs(voice - said) > 0.15 ? voice : said + dt + (voice - said - dt) * 0.12;
+      odd = !odd;
+      if (said < 0) P.uMsg.value = ease(P.uMsg.value, 0, 9, dt);
+      else if (odd) speak(said);
+    } else if (t > 3.95) {
+      said = Math.max(0, said + dt);
       odd = !odd;
       if (odd) speak(still ? show.still : said);
     }

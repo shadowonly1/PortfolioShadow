@@ -2,9 +2,13 @@
 
 import { useEffect, useRef, useState } from "react";
 import { endSplash, isHeroReady, isSplashOn, reveal, SPLASH_SCRIPT, SPLASH_SEEN } from "@/lib/splash";
+import { heroSound } from "@/lib/heroSound";
 import { boot, GLASS } from "@/lib/visor/screen";
 
-type Text = { focus: string; enter: string; skip: string };
+type Text = { focus: string; enter: string; skip: string; loud: string; quiet: string };
+
+/** Temps laissé pour choisir, en secondes. */
+const WAIT = 7;
 
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
 const smooth = (a: number, b: number, v: number) => {
@@ -22,9 +26,10 @@ const image = (src: string) =>
 /**
  * Écran d'ouverture : le visiteur enfile le casque. Il s'allume dans le noir, ses deux lentilles font
  * la mise au point pendant que l'accueil se charge, puis on plonge dans la vitre et le site apparaît.
+ * À la fin, le visiteur choisit d'entrer avec la voix off ou en silence ; sans réponse, il entre en silence.
  * Un clic, une touche, la molette ou « Passer » écourtent l'intro.
  */
-export function Splash({ text, name }: { text: Text; name: string }) {
+export function Splash({ text, name, sound }: { text: Text; name: string; sound: string }) {
   const [gone, setGone] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const body = useRef<HTMLDivElement>(null);
@@ -87,8 +92,12 @@ export function Splash({ text, name }: { text: Text; name: string }) {
       // La mise au point suit le vrai chargement ; au bout de 6 secondes on entre quoi qu'il arrive.
       const goal = Math.min(smooth(0.55, 2.35, t), isHeroReady() || t > 6 ? 1 : 0.86);
       p = Math.max(p, p + (goal - p) * (1 - Math.exp(-9 * dt)));
-      if (!done && p > 0.992) done = t;
-      if (!dive && done && t > done + 0.72) dive = t;
+      if (!done && p > 0.992) {
+        done = t;
+        el.dataset.ready = "";
+      }
+      if (!dive && done && t > done + WAIT) dive = t;
+      if (dive) delete el.dataset.ready;
       const k = dive ? clamp((t - dive) / (quick ? 0.7 : 1.05)) : 0;
 
       // Allumage : la lumière fait le tour de la monture
@@ -128,12 +137,21 @@ export function Splash({ text, name }: { text: Text; name: string }) {
       }
       if (dive) return;
       if (!start) return finish();
-      quick = true;
+      // « Entrer avec le son », ou le casque lui-même une fois prêt : la voix part avec la plongée.
+      const on = e.type === "click" && (e.target as Element).closest("[data-loud]");
+      if (on && (done || on instanceof HTMLButtonElement)) void heroSound.start(sound);
+      quick = !done;
       dive = (last - start) / 1000;
     };
+    heroSound.preload(sound);
     const events = ["wheel", "touchmove", "click"] as const;
     events.forEach((n) => el.addEventListener(n, skip, { passive: false }));
-    window.addEventListener("keydown", skip);
+    const key = (e: KeyboardEvent) => {
+      // Tabulation et validation d'un bouton restent à leur place.
+      if (e.key === "Tab" || ((e.key === "Enter" || e.key === " ") && (e.target as Element).closest?.("button"))) return;
+      skip(e);
+    };
+    window.addEventListener("keydown", key);
     window.addEventListener("resize", size);
 
     const late = window.setTimeout(() => !mask && finish(), 3500); // réseau trop lent : pas d'intro. Onglet en arrière-plan : elle attend.
@@ -153,10 +171,10 @@ export function Splash({ text, name }: { text: Text; name: string }) {
       clearTimeout(late);
       html.style.overflow = "";
       events.forEach((n) => el.removeEventListener(n, skip));
-      window.removeEventListener("keydown", skip);
+      window.removeEventListener("keydown", key);
       window.removeEventListener("resize", size);
     };
-  }, []);
+  }, [sound]);
 
   if (gone) return null;
   return (
@@ -165,7 +183,7 @@ export function Splash({ text, name }: { text: Text; name: string }) {
       <script dangerouslySetInnerHTML={{ __html: SPLASH_SCRIPT }} />
       <div ref={root} className="splash" data-nofx>
         <div ref={flash} aria-hidden className="splash-flash" />
-        <div ref={body} aria-hidden className="splash-body">
+        <div ref={body} aria-hidden data-loud className="splash-body">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/visor/headset.webp" alt="" width={1352} height={790} className="splash-off" fetchPriority="high" draggable={false} />
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -175,6 +193,14 @@ export function Splash({ text, name }: { text: Text; name: string }) {
         <p aria-hidden className="splash-name">
           {name}
         </p>
+        <div className="splash-choice">
+          <button type="button" data-loud className="btn btn-solid">
+            {text.loud}
+          </button>
+          <button type="button" className="btn btn-line">
+            {text.quiet}
+          </button>
+        </div>
         <button type="button" className="splash-skip">
           {text.skip}
         </button>
