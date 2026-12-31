@@ -29,7 +29,7 @@ export function SelectedWork({ lang }: { lang: Lang }) {
 
   const featured = scenes.flatMap((s) => {
     const p = projects.find((x) => x.slug === s.slug);
-    return p ? [{ slug: p.slug, href: href(p.slug), title: name(p.slug, p.name), category: projectCategory[p.slug], summary: p.summary, alt: p.imageAlt, facts: keyFacts[p.slug] ?? [] }] : [];
+    return p ? [{ slug: p.slug, href: href(p.slug), title: name(p.slug, p.name), category: projectCategory[p.slug], summary: p.summary, alt: p.imageAlt, facts: keyFacts[p.slug] ?? [], light: s.light.split(" ").join(",") }] : [];
   });
   const rank = (slug: string) => (indexOrder.includes(slug) ? indexOrder.indexOf(slug) : indexOrder.length);
   const rows = projects
@@ -48,7 +48,7 @@ export function SelectedWork({ lang }: { lang: Lang }) {
   return (
     <section id="work" data-theme="ink" className="relative bg-background text-foreground">
       <Container className="pb-4 pt-14 sm:pb-24 sm:pt-32 lg:pt-44">
-        <ChapterIntro lang={lang} n={2} label={t.label} title={t.title} />
+        <ChapterIntro lang={lang} n={2} label={t.label} title={t.title} show={{ kind: "neon", live: getDictionary(lang).visor.live, items: featured.map((f) => ({ name: f.title, light: f.light })) }} />
       </Container>
       <ProjectScenes items={featured} total={projects.length} caseStudy={t.caseStudy} goTo={t.scenes} />
       <Container className="relative bg-background pb-16 pt-12 sm:py-32 lg:py-44">

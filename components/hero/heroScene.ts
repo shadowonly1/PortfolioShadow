@@ -27,6 +27,7 @@ import {
   WebGLRenderer,
   type Texture,
 } from "three";
+import { GLASS, welcome } from "@/lib/visor/screen";
 
 /*
  * Accueil interactif. La photo d'Elimane reste telle quelle (aucune déformation, aucun pixel redessiné) :
@@ -70,6 +71,9 @@ type Options = {
   still: boolean;
   /** Visite déjà commencée : l'ouverture se joue en accéléré. */
   seen: boolean;
+  /** Message d'accueil affiché dans la visière. */
+  word: string;
+  line: string;
   onStep: (step: number) => void;
   onLost: () => void;
 };
@@ -187,7 +191,7 @@ const TALL: Panel[] = [
 
 // ---------------------------------------------------------------- Scène
 
-export async function createHeroScene({ canvas, poster, root, still, seen, onStep, onLost }: Options): Promise<HeroScene> {
+export async function createHeroScene({ canvas, poster, root, still, seen, word, line, onStep, onLost }: Options): Promise<HeroScene> {
   const renderer = new WebGLRenderer({ canvas, antialias: false, alpha: false, powerPreference: "high-performance" });
   renderer.autoClear = false;
   renderer.setClearColor(0x050608, 1);
@@ -201,9 +205,10 @@ export async function createHeroScene({ canvas, poster, root, still, seen, onSte
   let photo: Texture;
   let mask: Texture;
   const mono = getComputedStyle(document.documentElement).getPropertyValue("--font-jb").trim() || "monospace";
+  const grotesk = getComputedStyle(document.documentElement).getPropertyValue("--font-grotesk").trim() || "sans-serif";
   try {
     [photo, mask] = await Promise.all([loader.loadAsync("/hero/portrait.webp"), loader.loadAsync("/hero/mask.webp")]);
-    await document.fonts?.load(`500 21px ${mono}`).catch(() => undefined);
+    await Promise.allSettled([document.fonts?.load(`500 21px ${mono}`), document.fonts?.load(`700 90px ${grotesk}`)]);
   } catch (e) {
     canvas.removeEventListener("webglcontextlost", lost);
     renderer.dispose();
@@ -363,6 +368,26 @@ export async function createHeroScene({ canvas, poster, root, still, seen, onSte
   const world = new Scene();
   const cam = new PerspectiveCamera(30, 1, 10, 8000);
 
+  // Message de la visière, dessiné sur un canevas puis plaqué derrière la vitre
+  const show = welcome(word, line);
+  const screenCv = document.createElement("canvas");
+  screenCv.width = light ? 760 : 1180;
+  screenCv.height = Math.round((screenCv.width * GLASS.h) / GLASS.w);
+  const screenG = screenCv.getContext("2d")!;
+  const screenT = new CanvasTexture(screenCv);
+  screenT.generateMipmaps = false;
+  screenT.minFilter = LinearFilter;
+  let said = 0;
+  let odd = false;
+  const speak = (time: number) => {
+    const k = screenCv.width / GLASS.w;
+    screenG.setTransform(k, 0, 0, k, 0, 0);
+    P.uMsg.value = show.draw(screenG, time % show.loop, { display: grotesk, mono }) ?? 1;
+    screenG.globalAlpha = 1;
+    screenG.shadowBlur = 0;
+    screenT.needsUpdate = true;
+  };
+
   // Portrait : la photo, son éclairage de contour et sa visière.
   const P = {
     map: { value: photo },
@@ -370,6 +395,8 @@ export async function createHeroScene({ canvas, poster, root, still, seen, onSte
     uT: U.uT,
     uRise: U.uRise,
     uWake: U.uWake,
+    screen: { value: screenT as Texture },
+    uMsg: { value: 0 }, // part du message qui recouvre le code
     uCode: { value: 0 },
     uSign: { value: 0 },
     uCalm: { value: 0 },
@@ -385,7 +412,7 @@ export async function createHeroScene({ canvas, poster, root, still, seen, onSte
     blendDst: OneMinusSrcAlphaFactor,
     vertexShader: FLAT,
     fragmentShader: /* glsl */ `
-      uniform sampler2D map, mask; uniform vec2 uAt; uniform float uT, uRise, uWake, uCode, uSign, uCalm, uNear; varying vec2 vUv;
+      uniform sampler2D map, mask, screen; uniform float uMsg; uniform vec2 uAt; uniform float uT, uRise, uWake, uCode, uSign, uCalm, uNear; varying vec2 vUv;
       ${NOISE}
       void main(){
         vec4 s = texture2D(map, vUv);
@@ -423,6 +450,7 @@ export async function createHeroScene({ canvas, poster, root, still, seen, onSte
           float level = mix(mix(1., .62, uCalm), 1.3, uNear)*flick;
           float signLevel = mix(1.05, 1.35, uNear)*(1. + .06*sin(uT*2.1));
           vec3 lit = mix(dark, code*mix(level, signLevel, sign), on) + vec3(.4,.8,1.)*caret;
+          if (uMsg > .001) lit = mix(lit, texture2D(screen, vec2((px.x - 380.)/473., 1. - (px.y - 298.)/224.)).rgb*(1.02 + .25*uNear), uMsg);
           // Reflet et balayage qui suivent le pointeur.
           float sweep = exp(-pow((vUv.x - uAt.x + (vUv.y - uAt.y)*.35)*9., 2.));
           lit += vec3(.02,.16,.5)*sweep*(.25 + .5*uNear)*uWake;
@@ -798,6 +826,13 @@ export async function createHeroScene({ canvas, poster, root, still, seen, onSte
     panelU.uRest.value = smooth(5.7, 7.2, t);
     ringU.uRing.value = smooth(3.8, 5, t) * (1 - 0.62 * smooth(6, 7.6, t)) * (1 + 0.8 * wake * smooth(6, 7.6, t));
 
+    // Le message naît quand le code a fini de s'écrire ; 30 images par seconde lui suffisent.
+    if (t > 3.95) {
+      said += dt;
+      odd = !odd;
+      if (odd) speak(still ? show.still : said);
+    }
+
     // Portrait
     const back = window.scrollY / vh;
     portrait.rotation.set(-lean.y * 0.05, lean.x * 0.07, 0);
@@ -961,7 +996,7 @@ export async function createHeroScene({ canvas, poster, root, still, seen, onSte
       io.disconnect();
       document.removeEventListener("visibilitychange", run);
       canvas.removeEventListener("webglcontextlost", lost);
-      [simA, simB, fieldRT, photo, mask, ...texes, quad, unit, dustG, nodeG, lineG, ringBackG, ringFrontG, simM, fieldM, backM, portraitM, dustM, nodeM, lineM, ringM].forEach((d) => d.dispose());
+      [simA, simB, fieldRT, photo, mask, screenT, ...texes, quad, unit, dustG, nodeG, lineG, ringBackG, ringFrontG, simM, fieldM, backM, portraitM, dustM, nodeM, lineM, ringM].forEach((d) => d.dispose());
       cards.forEach((c) => c.mesh.material.dispose());
       renderer.dispose();
     },

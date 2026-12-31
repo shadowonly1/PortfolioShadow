@@ -3,6 +3,7 @@ import type { Lang } from "@/lib/i18n";
 import { Container } from "./Container";
 import { Marquee } from "./Marquee";
 import { RevealText } from "./Reveal";
+import { Headset } from "./visor/Headset";
 
 /** Organisations et marques pour lesquelles j'ai travaillé, en logotypes typographiques. */
 const CLIENTS: { name: string; caption?: string }[] = [
@@ -24,7 +25,8 @@ export function Clients({ lang }: { lang: Lang }) {
   const t = getDictionary(lang).clients;
   return (
     <section aria-label={t.label} data-theme="ink" className="overflow-hidden bg-background py-16 text-foreground sm:py-32">
-      <Container>
+      <Container className="flex flex-col gap-10 md:flex-row md:items-center md:justify-between">
+        <Headset show={{ kind: "thanks", word: getDictionary(lang).visor.thanks, names: CLIENTS.map((c) => c.name) }} className="mx-auto w-[min(78vw,21rem)] shrink-0 md:order-2 md:mx-0 md:w-[min(36vw,30rem)]" />
         <RevealText
           lines={t.title.map((line, i) => (
             <span key={i} className={i === 1 ? "text-foreground/40" : undefined}>

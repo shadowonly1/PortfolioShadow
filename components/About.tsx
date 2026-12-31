@@ -8,6 +8,7 @@ import { Container } from "./Container";
 import { Film } from "./Film";
 import { LightText } from "./LightText";
 import { ClipReveal, RevealText } from "./Reveal";
+import { VisorScreen } from "./visor/VisorScreen";
 
 const cvLinks = [
   { lang: "fr", href: "/cv/CV_Elimane_BA_FR.pdf", label: "CV — Français ↓" },
@@ -39,7 +40,7 @@ export function About({ lang }: { lang: Lang }) {
   return (
     <section id="about" data-theme="ink" className="relative bg-background text-foreground">
       <div className="relative flex h-[82svh] min-h-[30rem] flex-col lg:h-[100svh] lg:min-h-[34rem] justify-end overflow-hidden">
-        <Film name="film3" />
+        <Film name="film4" />
         <div aria-hidden className="absolute inset-0 bg-[linear-gradient(to_bottom,rgb(var(--background))_0%,transparent_22%,transparent_40%,rgb(var(--background)/0.85)_78%,rgb(var(--background))_100%)]" />
         <Container className="relative pb-10 sm:pb-14">
           <ChapterLabel lang={lang} n={1} label={t.label} />
@@ -54,6 +55,8 @@ export function About({ lang }: { lang: Lang }) {
           <div className="lg:col-span-4">
             <ClipReveal className="relative aspect-[4/5] w-full overflow-hidden bg-surface sm:w-1/2 lg:w-full">
               <Image src="/images/portrait.jpg" alt={`${t.portraitAlt} ${profile.name}`} fill sizes="(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw" className="object-cover object-top" />
+              {/* La vitre du casque, en % de la photo */}
+              <VisorScreen show={{ kind: "words", words: getDictionary(lang).visor.about }} className="absolute left-[27.351%] top-[22.888%] h-[17.204%] w-[45.393%]" />
               {/* Fondu vers le noir du site, sous le visage */}
               <span aria-hidden className="absolute inset-0 bg-[linear-gradient(to_top,rgb(var(--background)),transparent_30%)]" />
             </ClipReveal>

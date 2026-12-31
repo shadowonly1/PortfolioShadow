@@ -15,7 +15,7 @@ export function Hero({ lang }: { lang: Lang }) {
 
   return (
     <section id="top" aria-label={t.aria} data-theme="dark" data-nofx className="relative bg-background text-foreground">
-      <HeroStage alt={`${getDictionary(lang).about.portraitAlt} ${profile.name}`}>
+      <HeroStage welcome={getDictionary(lang).visor.welcome} alt={`${getDictionary(lang).about.portraitAlt} ${profile.name}`}>
         <div className="hero-copy">
           <p className="hero-slogan">
             {t.slogan.map((word, i) => (

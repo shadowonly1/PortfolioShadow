@@ -11,6 +11,7 @@ import { ChapterLabel } from "./ChapterIntro";
 import { Container } from "./Container";
 import { FloatingInput, FloatingTextarea } from "./FloatingField";
 import { EASE, Reveal, RevealText } from "./Reveal";
+import { VisorScreen } from "./visor/VisorScreen";
 
 type Status = "idle" | "submitting" | "success" | "error";
 
@@ -93,7 +94,12 @@ export function Contact({ lang }: { lang: Lang }) {
           transition={{ duration: 2.2, ease: EASE }}
           className="absolute inset-0 max-lg:bottom-auto max-lg:h-[62svh] max-lg:[mask-image:linear-gradient(black_62%,transparent)] lg:left-[41%] lg:right-[-13%] lg:[mask-image:linear-gradient(to_right,transparent,black_30%)]"
         >
-          <Image src="/images/portrait-scene.jpg" alt="" fill sizes="100vw" quality={85} className="object-cover object-top lg:object-[50%_6%]" />
+          <div className="visor-cover">
+            <div className="visor-cover-box">
+              <Image src="/images/portrait-scene.jpg" alt="" fill sizes="100vw" quality={85} />
+              <VisorScreen show={{ kind: "prompt", ...getDictionary(lang).visor.contact }} className="visor-cover-glass" />
+            </div>
+          </div>
         </motion.div>
         <div aria-hidden className="absolute inset-0 bg-[linear-gradient(to_top,rgb(var(--background))_8%,rgb(var(--background)/0.8)_42%,transparent_64%),linear-gradient(to_bottom,rgb(var(--background)),transparent_9%)] lg:bg-[linear-gradient(to_top,rgb(var(--background)),transparent_48%),linear-gradient(to_right,rgb(var(--background))_30%,rgb(var(--background)/0.35)_48%,transparent_60%),linear-gradient(to_bottom,rgb(var(--background)),transparent_16%)]" />
 

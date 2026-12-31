@@ -19,11 +19,12 @@ const SEEN = "hero-seen";
  * data-step (1 à 4) suit le storyboard ; la feuille de style s'en sert pour faire entrer les textes.
  * Sans WebGL, ou tant que la 3D charge, l'image de secours tient la place et les textes s'affichent.
  */
-export function HeroStage({ alt, children }: { alt: string; children: ReactNode }) {
+export function HeroStage({ alt, welcome, children }: { alt: string; welcome: string[]; children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const poster = useRef<HTMLDivElement>(null);
   const ring = useRef<HTMLSpanElement>(null);
+  const [word, line] = welcome;
 
   useEffect(() => {
     const el = root.current!;
@@ -52,6 +53,8 @@ export function HeroStage({ alt, children }: { alt: string; children: ReactNode 
           root: el,
           still,
           seen,
+          word,
+          line,
           onStep: (n) => {
             el.dataset.step = String(n);
             if (n === 4)
@@ -122,7 +125,7 @@ export function HeroStage({ alt, children }: { alt: string; children: ReactNode 
       el.removeEventListener("pointerdown", onDown);
       ["pointerleave", "pointerup", "pointercancel"].forEach((n) => el.removeEventListener(n, onEnd as EventListener));
     };
-  }, []);
+  }, [word, line]);
 
   return (
     <div ref={root} className="hero-stage" data-step="1" data-mode="wait">

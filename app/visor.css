@@ -1,0 +1,70 @@
+/* Le casque de la photo, posé seul à côté des titres (components/visor/Headset.tsx). */
+.headset {
+  --rx: 0deg;
+  --ry: 0deg;
+  position: relative;
+  perspective: 1100px;
+  pointer-events: none;
+}
+.headset::before {
+  content: "";
+  position: absolute;
+  inset: -22% -8% -34%;
+  background: radial-gradient(closest-side, rgb(0 87 255 / 0.34), rgb(0 60 220 / 0.12) 55%, transparent);
+}
+.headset-float {
+  position: relative;
+  animation: headset-float 7s ease-in-out infinite;
+}
+.headset-body {
+  position: relative;
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
+  filter: drop-shadow(0 26px 30px rgb(0 0 0 / 0.55));
+}
+.headset-body img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+/* La vitre dans l'image du casque (voir casque.py) */
+.headset-glass {
+  position: absolute;
+  left: 4.231%;
+  top: 17.763%;
+  width: 90.962%;
+  height: 73.684%;
+}
+@keyframes headset-float {
+  0%, 100% { transform: translate3d(0, -1.6%, 0) rotate(-0.7deg); }
+  50% { transform: translate3d(0, 2.4%, 0) rotate(0.7deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .headset-float { animation: none; }
+}
+
+/* Photo cadrée comme object-cover, dans une boîte qui garde ses proportions : la vitre suit toujours. */
+.visor-cover {
+  --y: 0;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  container-type: size;
+}
+.visor-cover-box {
+  --w: max(100cqw, 92.78cqh);
+  position: absolute;
+  width: var(--w);
+  aspect-ratio: 1208 / 1302;
+  left: calc((100cqw - var(--w)) / 2);
+  top: calc((100cqh - var(--w) * 1.0778) * var(--y));
+}
+.visor-cover-glass {
+  position: absolute;
+  left: 31.457%;
+  top: 22.888%;
+  width: 39.156%;
+  height: 17.204%;
+}
+@media (min-width: 1024px) {
+  .visor-cover { --y: 0.06; }
+}

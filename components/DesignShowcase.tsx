@@ -12,6 +12,7 @@ import { cn } from "@/lib/utils";
 import { ChapterLabel } from "./ChapterIntro";
 import { Container } from "./Container";
 import { EASE, Reveal } from "./Reveal";
+import { Headset } from "./visor/Headset";
 
 // Les PNG détourés sont des logos : présentés sur fond, sans recadrage.
 const isLogo = (src: string) => src.toLowerCase().endsWith(".png");
@@ -140,6 +141,7 @@ export function DesignShowcase({ lang }: { lang: Lang }) {
         <div className="mt-10 grid gap-10 sm:mt-14 lg:grid-cols-12 lg:gap-8">
           {/* Titre, texte et catégories */}
           <div className="flex min-w-0 flex-col lg:col-span-4">
+            <Headset show={{ kind: "vector", from: getDictionary(lang).visor.design[0], to: getDictionary(lang).visor.design[1] }} className="mx-auto mb-10 w-[min(78vw,21rem)] lg:mx-0 lg:mb-12 lg:w-full" />
             <Reveal>
               <h2 className="headline text-[clamp(2.6rem,5.4vw,5rem)]">
                 {t.title[0]}

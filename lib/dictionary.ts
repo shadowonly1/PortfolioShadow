@@ -21,6 +21,17 @@ const fr = {
     available: "Disponible",
     switchTo: "Read in English",
   },
+  /** Messages affichés dans le casque, section par section. */
+  visor: {
+    welcome: ["BIENVENUE", "dans mon univers digital"],
+    about: ["SERVEUR", "ÉCRAN", "LOGO", "LANCEMENT"],
+    live: "EN LIGNE",
+    crafts: ["Web", "Mobile", "Backend", "Design", "IA"],
+    action: "ACTION !",
+    design: ["Pixel", "& Identité"],
+    thanks: "MERCI",
+    contact: { lines: ["nouveau projet", "idée : la vôtre", "on en parle ?"], ask: "ON COMMENCE ?", yes: "OUI" },
+  },
   hero: {
     aria: "Présentation",
     h1: "Développeur Full-Stack, Web, Mobile & Backend",
@@ -237,6 +248,16 @@ const en: Dictionary = {
     mobileNav: "Mobile navigation",
     available: "Available",
     switchTo: "Lire en français",
+  },
+  visor: {
+    welcome: ["WELCOME", "to my digital universe"],
+    about: ["SERVER", "SCREEN", "LOGO", "LAUNCH"],
+    live: "LIVE",
+    crafts: ["Web", "Mobile", "Backend", "Design", "AI"],
+    action: "ACTION!",
+    design: ["Pixel", "& Identity"],
+    thanks: "THANK YOU",
+    contact: { lines: ["new project", "idea: yours", "let's talk?"], ask: "SHALL WE START?", yes: "YES" },
   },
   hero: {
     aria: "Introduction",

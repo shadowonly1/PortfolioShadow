@@ -13,7 +13,7 @@ export function Expertise({ lang }: { lang: Lang }) {
   return (
     <section id="services" data-theme="paper" className="section">
       <Container>
-        <ChapterIntro lang={lang} n={3} label={t.label} title={t.title} />
+        <ChapterIntro lang={lang} n={3} label={t.label} title={t.title} show={{ kind: "decode", words: getDictionary(lang).visor.crafts.map((name, i) => ({ name, hint: t.crafts[i].tools.slice(0, 3).join(", ") })) }} />
         <div className="mt-10 sm:mt-20 lg:mt-28">
           <CraftPanels crafts={t.crafts} open={t.open} />
         </div>

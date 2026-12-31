@@ -12,11 +12,11 @@ function pickVariant(): Variant {
 
 /**
  * Film plein cadre, sans son et sans texte incrusté (les titres sont en HTML, donc bilingues).
- * film3 : le portrait officiel, et ses vrais projets qui sortent de la visière en hologrammes (à propos).
+ * film4 : le portrait officiel, ses vrais projets défilent dans la visière puis en sortent en hologrammes (à propos).
  * Une image fixe (paysage / portrait) s'affiche tout de suite et reste pour les personnes qui ont
  * réduit les animations ; la vidéo ne se charge et ne joue que lorsqu'elle est proche de l'écran.
  */
-export function Film({ name, priority = false }: { name: "film3"; priority?: boolean }) {
+export function Film({ name, priority = false }: { name: "film4"; priority?: boolean }) {
   const prefersReduced = useReducedMotion();
   const videoRef = useRef<HTMLVideoElement>(null);
   const [variant, setVariant] = useState<Variant | null>(null);

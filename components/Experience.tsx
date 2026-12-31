@@ -30,7 +30,7 @@ export function Experience({ lang }: { lang: Lang }) {
   return (
     <section id="experience" data-theme="ink" className="section">
       <Container>
-        <ChapterIntro lang={lang} n={4} label={t.label} title={t.title} />
+        <ChapterIntro lang={lang} n={4} label={t.label} title={t.title} show={{ kind: "odometer", stops: items.map((i) => ({ year: Number(i.year), name: i.title })) }} />
         <Timeline items={items} />
       </Container>
     </section>

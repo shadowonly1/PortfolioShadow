@@ -9,6 +9,7 @@ import type { Lang } from "@/lib/i18n";
 import { useReducedMotion } from "@/lib/useReducedMotion";
 import { ChapterLabel } from "./ChapterIntro";
 import { Container } from "./Container";
+import { Headset } from "./visor/Headset";
 
 const I = "/images/";
 /** Quatre bandes de pellicule, en vraies captures et vraies créations. [source, largeur / hauteur] */
@@ -49,6 +50,7 @@ export function Showreel({ lang }: { lang: Lang }) {
 
         <Container className="relative flex h-full flex-col justify-between pb-12 pt-[calc(var(--header-h)+1.5rem)] sm:pb-14">
           <ChapterLabel lang={lang} n={5} label={t.label} />
+          <Headset show={{ kind: "leader", action: getDictionary(lang).visor.action }} className="mx-auto w-[min(84vw,24rem)] md:w-[min(46vw,72svh,44rem)]" />
           <p className="headline text-[clamp(1.9rem,8.6vw,3.8rem)] md:text-[clamp(3rem,6.4vw,7.2rem)]">
             <motion.span style={{ opacity: still ? 1 : first }} className="block text-foreground/45">
               {statement.first.join(" ")}
