@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Cloud, CodeXml, Laptop } from "lucide-react";
 import { SiFlutter, SiNextdotjs, SiNodedotjs, SiReact, SiTypescript } from "react-icons/si";
 import { VisorScreen } from "@/components/visor/VisorScreen";
+import { heroReady, isSplashOn, onReveal } from "@/lib/splash";
 import type { Intro } from "@/lib/visor/screen";
 import type { HeroScene } from "./heroScene";
 
@@ -34,6 +35,8 @@ export function HeroStage({ alt, show, children }: { alt: string; show: Intro; c
     const cv = canvas.current!;
     let scene: HeroScene | null = null;
     let gone = false;
+    let unhook = () => {};
+    const hold = isSplashOn();
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     let seen = false;
@@ -47,6 +50,7 @@ export function HeroStage({ alt, show, children }: { alt: string; show: Intro; c
       el.dataset.step = "4";
       el.dataset.mode = "still";
       setFlat(true);
+      heroReady();
     };
 
     import("./heroScene")
@@ -57,6 +61,7 @@ export function HeroStage({ alt, show, children }: { alt: string; show: Intro; c
           root: el,
           still,
           seen,
+          hold,
           show: talk.current,
           onStep: (n) => {
             el.dataset.step = String(n);
@@ -72,6 +77,8 @@ export function HeroStage({ alt, show, children }: { alt: string; show: Intro; c
         if (gone) return s.dispose();
         scene = s;
         el.dataset.mode = "live";
+        heroReady();
+        unhook = onReveal(() => s.play());
       })
       .catch(() => {
         if (!gone) fallback();
@@ -120,6 +127,7 @@ export function HeroStage({ alt, show, children }: { alt: string; show: Intro; c
 
     return () => {
       gone = true;
+      unhook();
       scene?.dispose();
       window.removeEventListener("scroll", skip);
       window.removeEventListener("keydown", skip);

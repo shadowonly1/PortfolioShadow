@@ -1111,3 +1111,130 @@ export function drawSlides(g: G, slides: Slide[], k: number, t: number, env: Env
   }
   finish(g, 0);
 }
+
+// ------------------------------------------------------------------ 11. Écran d'ouverture : la mise au point, puis la plongée
+
+export type Boot = {
+  t: number;
+  /** Mise au point (chargement), 0 à 1. */
+  p: number;
+  /** Secondes depuis la fin de la mise au point, -1 avant. */
+  ready: number;
+  /** Plongée dans la vitre, 0 à 1. */
+  dive: number;
+  focus: string;
+  enter: string;
+};
+export function boot(g: G, { t, p, ready, dive, focus, enter }: Boot, env: Env) {
+  g.fillStyle = "#01030d";
+  g.fillRect(0, 0, GLASS.w, GLASS.h);
+  // L'écran s'ouvre : un trait, puis toute la hauteur
+  const wide = outCubic(span(t, 0.45, 0.8));
+  const tall = inOut(span(t, 0.72, 1.12));
+  if (wide <= 0) return;
+  g.save();
+  g.beginPath();
+  g.rect(CX - 480 * wide, CY - 2 - 240 * tall, 960 * wide, 4 + 480 * tall);
+  g.clip();
+  backdrop(g, t, 0.4 + 0.3 * p + dive * 0.9);
+
+  const hit = ready >= 0 ? 1 - span(ready, 0, 0.5) : 0;
+  const gone = ready >= 0 ? smooth(ready, 0, 0.4) : 0;
+  // Deux lentilles qui se rejoignent
+  const gap = 232 * (1 - inOut(clamp(p)));
+  const R = 118 + outCubic(gone) * 330;
+  g.globalCompositeOperation = "lighter";
+  g.globalAlpha = (1 - gone) * (1 - smooth(dive, 0, 0.1));
+  [-1, 1].forEach((s) => {
+    const x = CX + s * gap;
+    const tint = s < 0 ? CYAN : "70,120,255";
+    const h = g.createRadialGradient(x, CY, 10, x, CY, R);
+    h.addColorStop(0, rgba(tint, 0.05));
+    h.addColorStop(0.86, rgba(tint, 0.13));
+    h.addColorStop(1, rgba(tint, 0));
+    g.fillStyle = h;
+    g.beginPath();
+    g.arc(x, CY, R, 0, TAU);
+    g.fill();
+    g.strokeStyle = rgba(tint, 0.95);
+    g.lineWidth = 3;
+    g.beginPath();
+    g.arc(x, CY, R, 0, TAU);
+    g.stroke();
+    // Bague graduée : elle tourne tant que l'image n'est pas nette
+    const turn = s * (1 - p) * 2.4 + s * t * 0.12;
+    g.lineWidth = 2;
+    for (let i = 0; i < 48; i++) {
+      const a = turn + (i / 48) * TAU;
+      const r0 = R + 8;
+      const r1 = r0 + (i % 4 ? 6 : 14);
+      g.strokeStyle = rgba(tint, i % 4 ? 0.35 : 0.8);
+      g.beginPath();
+      g.moveTo(x + Math.cos(a) * r0, CY + Math.sin(a) * r0);
+      g.lineTo(x + Math.cos(a) * r1, CY + Math.sin(a) * r1);
+      g.stroke();
+    }
+  });
+  g.globalCompositeOperation = "source-over";
+  if (gone < 1) {
+    // Valeur nette au centre, dédoublée tant que les lentilles sont écartées
+    const n = String(Math.round(p * 100));
+    setDisplay(g, env, 104);
+    const blur = gap * 0.09;
+    g.globalAlpha = (1 - gone) * (1 - smooth(dive, 0, 0.1));
+    if (blur > 0.6) {
+      g.globalCompositeOperation = "lighter";
+      g.fillStyle = "rgba(0,229,255,0.55)";
+      g.fillText(n, CX - blur, CY + 4);
+      g.fillStyle = "rgba(80,120,255,0.75)";
+      g.fillText(n, CX + blur, CY + 4);
+      g.globalCompositeOperation = "source-over";
+    } else glowText(g, n, CX, CY + 4, 104);
+    mono(g, env, focus, CX, CY + 160, 25, `rgb(${ICE})`);
+  }
+  if (hit > 0) {
+    g.globalAlpha = hit * 0.55;
+    g.fillStyle = "#dff0ff";
+    g.fillRect(0, 0, GLASS.w, GLASS.h);
+  }
+  // Tunnel de lumière : on entre
+  if (ready >= 0 || dive > 0) {
+    const speed = 0.35 + dive * dive * 5;
+    g.globalAlpha = 1;
+    g.globalCompositeOperation = "lighter";
+    for (let i = 0; i < 90; i++) {
+      const a = rnd(i) * TAU;
+      const u = (rnd(i + 40) + t * speed * (0.5 + rnd(i + 80))) % 1;
+      const r0 = 30 + u * u * 560;
+      const r1 = r0 + (14 + dive * 190) * (0.2 + u);
+      g.strokeStyle = rgba(i % 3 ? BLUE : CYAN, Math.min(1, u * 1.6) * Math.max(gone, dive) * 0.8);
+      g.lineWidth = 1.2 + u * 3;
+      g.beginPath();
+      g.moveTo(CX + Math.cos(a) * r0, CY + Math.sin(a) * r0 * 0.7);
+      g.lineTo(CX + Math.cos(a) * r1, CY + Math.sin(a) * r1 * 0.7);
+      g.stroke();
+    }
+    g.globalCompositeOperation = "source-over";
+  }
+  if (ready >= 0) {
+    const size = fit(g, enter, env.display, 700, SAFE - 40, 176);
+    const k = outCubic(span(ready, 0.05, 0.4));
+    g.save();
+    g.globalAlpha = clamp(span(ready, 0.05, 0.2)) * (1 - smooth(dive, 0.35, 0.7));
+    g.translate(CX, CY + 4);
+    g.scale(0.7 + 0.3 * k + dive * 0.5, 0.7 + 0.3 * k + dive * 0.5);
+    setDisplay(g, env, size);
+    glowText(g, enter, 0, 0, size, CYAN);
+    g.restore();
+  }
+  if (dive > 0) {
+    const f = g.createRadialGradient(CX, CY, 0, CX, CY, 60 + dive * 520);
+    f.addColorStop(0, rgba("235,246,255", smooth(dive, 0.3, 0.75)));
+    f.addColorStop(1, rgba("20,90,255", 0));
+    g.globalAlpha = 1;
+    g.fillStyle = f;
+    g.fillRect(0, 0, GLASS.w, GLASS.h);
+  }
+  finish(g, t);
+  g.restore();
+}

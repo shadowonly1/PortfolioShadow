@@ -21,6 +21,8 @@ const fr = {
     available: "Disponible",
     switchTo: "Read in English",
   },
+  /** Écran d'ouverture. */
+  splash: { focus: "mise au point", enter: "ENTREZ", skip: "Passer l'intro" },
   /** Messages affichés dans le casque, section par section. */
   visor: {
     welcome: ["BIENVENUE", "dans mon univers digital"],
@@ -249,6 +251,7 @@ const en: Dictionary = {
     available: "Available",
     switchTo: "Lire en français",
   },
+  splash: { focus: "focusing", enter: "STEP IN", skip: "Skip intro" },
   visor: {
     welcome: ["WELCOME", "to my digital universe"],
     about: ["SERVER", "SCREEN", "LOGO", "LAUNCH"],

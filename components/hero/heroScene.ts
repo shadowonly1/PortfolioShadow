@@ -55,6 +55,8 @@ export type HeroScene = {
   leave: () => void;
   /** Inclinaison du téléphone, de -1 à 1. */
   tilt: (x: number, y: number) => void;
+  /** Lance l'animation quand l'écran d'ouverture s'efface. */
+  play: () => void;
   /** Termine l'ouverture en accéléré. */
   skip: () => void;
   /** Ondulation au toucher ou au clic. */
@@ -71,6 +73,8 @@ type Options = {
   still: boolean;
   /** Visite déjà commencée : l'ouverture se joue en accéléré. */
   seen: boolean;
+  /** L'écran d'ouverture est encore devant : tout est prêt, mais rien ne bouge avant play(). */
+  hold: boolean;
   /** Présentation affichée dans la visière. */
   show: Intro;
   onStep: (step: number) => void;
@@ -190,7 +194,7 @@ const TALL: Panel[] = [
 
 // ---------------------------------------------------------------- Scène
 
-export async function createHeroScene({ canvas, poster, root, still, seen, show: talk, onStep, onLost }: Options): Promise<HeroScene> {
+export async function createHeroScene({ canvas, poster, root, still, seen, hold, show: talk, onStep, onLost }: Options): Promise<HeroScene> {
   const renderer = new WebGLRenderer({ canvas, antialias: false, alpha: false, powerPreference: "high-performance" });
   renderer.autoClear = false;
   renderer.setClearColor(0x050608, 1);
@@ -720,7 +724,8 @@ export async function createHeroScene({ canvas, poster, root, still, seen, show:
   let raf = 0;
   let last = 0;
   let t = 0;
-  let rate = seen ? 3.4 : 1;
+  let held = hold;
+  let rate = seen ? 3.4 : hold ? 1.5 : 1;
   let step = 0;
   let shown = true;
   let slow = 0;
@@ -929,6 +934,7 @@ export async function createHeroScene({ canvas, poster, root, still, seen, show:
     cancelAnimationFrame(raf);
     raf = 0;
     if (still || !shown || document.hidden) return;
+    if (held) return draw(1 / 60); // une image, pour que tout soit déjà en mémoire
     last = performance.now();
     raf = requestAnimationFrame(frame);
   };
@@ -981,8 +987,14 @@ export async function createHeroScene({ canvas, poster, root, still, seen, show:
       gyro.x = clamp(x, -1, 1);
       gyro.y = clamp(y, -1, 1);
     },
+    play() {
+      if (!held) return;
+      held = false;
+      t = 1.15; // on sort de la lumière : le visage est déjà éclairé
+      run();
+    },
     skip() {
-      if (t < END) rate = Math.max(rate, 6);
+      if (!held && t < END) rate = Math.max(rate, 6);
     },
     pulse(x, y) {
       at.x = prev.x = aim.x = x;

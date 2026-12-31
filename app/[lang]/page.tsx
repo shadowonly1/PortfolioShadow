@@ -11,9 +11,11 @@ import { Hero } from "@/components/Hero";
 import { MobileCta } from "@/components/MobileCta";
 import { SelectedWork } from "@/components/SelectedWork";
 import { Showreel } from "@/components/Showreel";
+import { Splash } from "@/components/Splash";
 import { TechBand } from "@/components/TechBand";
 import { Testimonials } from "@/components/Testimonials";
 import { TextFx } from "@/components/TextFx";
+import { getDictionary } from "@/lib/dictionary";
 import type { Lang } from "@/lib/i18n";
 
 // Récit en sept chapitres : ouverture → l'esprit → les projets → le métier → le parcours
@@ -22,6 +24,7 @@ export default function Home({ params }: { params: { lang: Lang } }) {
   const { lang } = params;
   return (
     <>
+      <Splash text={getDictionary(lang).splash} name={getDictionary(lang).hero.name.join(" ")} />
       <Header lang={lang} home />
       <main id="main-content">
         <Hero lang={lang} />

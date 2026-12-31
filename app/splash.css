@@ -1,0 +1,93 @@
+/* Écran d'ouverture (components/Splash.tsx). Sans data-splash sur <html>, il n'existe pas. */
+.splash {
+  display: none;
+}
+html[data-splash] .splash {
+  --ui: 0;
+  --out: 0;
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #010207;
+  cursor: pointer;
+  touch-action: none;
+  /* Script bloqué en route : l'écran s'efface seul. */
+  animation: splash-safety 0.5s ease 13s forwards;
+}
+@keyframes splash-safety {
+  to { opacity: 0; visibility: hidden; }
+}
+.splash::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(46% 42% at 50% 50%, rgb(0 72 255 / 0.3), rgb(0 40 170 / 0.1) 55%, transparent);
+  opacity: var(--ui);
+}
+.splash-body {
+  position: relative;
+  width: min(86vw, 118svh, max(46rem, 44vw));
+  /* Centre de la vitre : c'est là qu'on plonge. */
+  transform-origin: 49.7% 52%;
+  will-change: transform;
+}
+.splash-body img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.splash-off {
+  /* Visible avant le script : le casque dort, sa lueur respire. */
+  filter: brightness(0.16) saturate(0.5);
+  animation: splash-sleep 2.4s ease-in-out infinite;
+}
+@keyframes splash-sleep {
+  0%, 100% { opacity: 0.75; }
+  50% { opacity: 1; filter: brightness(0.26) saturate(0.6); }
+}
+.splash-lit {
+  --a: 0deg;
+  position: absolute;
+  inset: 0;
+  -webkit-mask-image: conic-gradient(from 200deg at 50% 55%, #000 calc(var(--a) - 40deg), transparent var(--a));
+  mask-image: conic-gradient(from 200deg at 50% 55%, #000 calc(var(--a) - 40deg), transparent var(--a));
+}
+.splash-flash {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  opacity: 0;
+  background: radial-gradient(closest-side, #e8f4ff, #58a4ff 24%, #0a49e6 56%, #03144f);
+}
+.splash-name,
+.splash-skip {
+  position: absolute;
+  bottom: max(1.8rem, env(safe-area-inset-bottom));
+  opacity: var(--ui);
+}
+.splash-name {
+  left: clamp(1.25rem, 4vw, 3rem);
+  font-weight: 600;
+  font-size: 1.05rem;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  line-height: 2.75rem;
+  opacity: calc(1 - var(--out));
+}
+.splash-skip {
+  right: clamp(1.25rem, 4vw, 3rem);
+  min-height: 2.75rem;
+  padding: 0 0.25rem;
+  font-size: 0.95rem;
+  color: rgb(var(--foreground) / 0.78);
+  text-decoration: underline;
+  text-decoration-color: rgb(var(--foreground) / 0.3);
+  text-underline-offset: 0.35em;
+}
+.splash-skip:hover {
+  color: rgb(var(--foreground));
+}
