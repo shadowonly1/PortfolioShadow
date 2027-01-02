@@ -14,3 +14,6 @@ tsconfig.tsbuildinfo
 
 # Sauvegardes locales des médias (hors site)
 /_archive/
+
+# Versions WebP créées à chaque build (scripts/images.mjs)
+/public/v/

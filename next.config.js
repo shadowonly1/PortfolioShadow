@@ -14,12 +14,17 @@ const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   images: {
-    // WebP seul : l'encodage AVIF à froid prend plusieurs secondes sur les grandes captures,
-    // le premier visiteur verrait des cadres vides dans la galerie de projets.
-    formats: ["image/webp"],
+    // Images préparées au build par scripts/images.mjs : aucun quota Vercel, aucune attente au premier affichage.
+    loader: "custom",
+    loaderFile: "./lib/image-loader.ts",
+    deviceSizes: [640, 828, 1200, 1920],
+    imageSizes: [128, 256, 384],
   },
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      { source: "/v/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }] },
+    ];
   },
   async redirects() {
     return [
