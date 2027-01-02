@@ -14,7 +14,7 @@ export const services = [
     title: "Applications mobiles",
     description: "Applications iOS & Android en Flutter, de la maquette aux stores.",
     stack: ["Flutter", "Dart", "Firebase"],
-    image: "/images/orbits-app-3.jpg",
+    image: "/images/orbits-passager-vehicule.jpg",
   },
   {
     title: "Systèmes backend",
@@ -87,7 +87,7 @@ export type ProjectCover = {
 
 /** Couvertures de la grille « Projets » : même scène pour tous, seuls les cadres changent. */
 export const projectCovers: Record<string, ProjectCover> = {
-  orbitsx: { frame: "portrait", kind: "phones", images: ["/images/orbits-app-1.jpg", "/images/orbits-app-3.jpg"] },
+  orbitsx: { frame: "portrait", kind: "phones", images: ["/images/orbits-passager-vehicule.jpg", "/images/orbits-chauffeur-gains.jpg"] },
   chezvous: { frame: "landscape", kind: "phones", images: ["/images/chezvous-1.jpg", "/images/chezvous-3.jpg"] },
   kasly: { frame: "landscape", kind: "browser", images: ["/images/kasly-dashboard.jpg"] },
   "shadow-ai": { frame: "landscape", kind: "browser", images: ["/images/shadow-ai-live-1.jpg"] },

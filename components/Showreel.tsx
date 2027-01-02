@@ -14,9 +14,9 @@ import { Headset } from "./visor/Headset";
 const I = "/images/";
 /** Quatre bandes de pellicule, en vraies captures et vraies créations. [source, largeur / hauteur] */
 const reels: [string, number][][] = [
-  [["orbits-rider-header.jpg", 2.33], ["shadow-ai-live-2.jpg", 1.95], ["aprosi-site-1.jpg", 1.76], ["dawiko-partner-dashboard.jpg", 1.6], ["galsen-shein-1.jpg", 1.76]],
-  [["kasly-brand.jpg", 2], ["ebm-desktop-1.jpg", 1.76], ["shadow-design-3.jpg", 2.28], ["orbits-pro-app-store.jpg", 1.5], ["nioro-1.png", 2.12]],
-  [["galsen-shein-brand.jpg", 1.9], ["kasly-dashboard.jpg", 1.5], ["shadow-ai-live-1.jpg", 1.95], ["orbits-pro-header.jpg", 2.33], ["aprosi-tickets-admin-1.jpg", 1.96]],
+  [["orbits-passager-banniere.jpg", 2.33], ["shadow-ai-live-2.jpg", 1.95], ["aprosi-site-1.jpg", 1.76], ["dawiko-partner-dashboard.jpg", 1.6], ["galsen-shein-1.jpg", 1.76]],
+  [["kasly-brand.jpg", 2], ["ebm-desktop-1.jpg", 1.76], ["shadow-design-3.jpg", 2.28], ["orbits-deux-apps.jpg", 1.5], ["nioro-1.png", 2.12]],
+  [["galsen-shein-brand.jpg", 1.9], ["kasly-dashboard.jpg", 1.5], ["shadow-ai-live-1.jpg", 1.95], ["orbits-pro-banniere.jpg", 2.33], ["aprosi-tickets-admin-1.jpg", 1.96]],
   [["shadow-design-1.jpg", 2.14], ["dawiko-brand-board.jpg", 1.33], ["aprosi-site-3.jpg", 1.76], ["shadow-ai-live-5.jpg", 1.95], ["fanyris-1.jpg", 2.01]],
 ];
 

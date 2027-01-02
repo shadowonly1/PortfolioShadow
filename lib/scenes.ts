@@ -37,9 +37,9 @@ export const scenes: Scene[] = [
     light: "214 24 52",
     from: "72% 40%",
     shots: [
-      phone(I + "orbits-app-2.jpg", 370 / 800, [46, 14, 84, -7], [4, 14, 74, -7], 0.6),
-      phone(I + "orbits-app-3.jpg", 370 / 800, [79, 10, 84, 7], [57, 18, 74, 7], 0.8),
-      phone(I + "orbits-app-1.jpg", 370 / 800, [61.5, 3, 100], [28, 4, 90], 1.3),
+      phone(I + "orbits-passager-connexion.jpg", 1320 / 2868, [46, 14, 84, -7], [4, 14, 74, -7], 0.6),
+      phone(I + "orbits-passager-vehicule.jpg", 1320 / 2868, [79, 10, 84, 7], [57, 18, 74, 7], 0.8),
+      phone(I + "orbits-chauffeur-gains.jpg", 1320 / 2868, [61.5, 3, 100], [28, 4, 90], 1.3),
     ],
   },
   {

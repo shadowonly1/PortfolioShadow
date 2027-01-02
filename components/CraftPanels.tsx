@@ -12,7 +12,7 @@ type Craft = { id: string; name: string; text: string; tools: string[] };
  */
 const visuals: Record<string, { src: string; pos?: string; ratio?: number; credit?: string }> = {
   web: { src: "/images/aprosi-site-1.jpg", ratio: 1440 / 816, credit: "aprosi.sn" },
-  mobile: { src: "/images/orbits-pro-app-store.jpg", ratio: 1920 / 1280, credit: "Orbits Pro" },
+  mobile: { src: "/images/orbits-deux-apps.jpg", ratio: 1920 / 1280, credit: "Orbits" },
   backend: { src: "/images/shad.png", pos: "object-[50%_22%]" },
   design: { src: "/images/logo/3f1cd391042f41bb0f95600a57bcd616.jpg", pos: "object-[50%_40%]" },
   ai: { src: "/images/shadow-ai-live-2.jpg", ratio: 2000 / 1028, credit: "Shadow AI" },
